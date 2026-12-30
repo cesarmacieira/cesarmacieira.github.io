@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>César Macieira, cientista de dados</title>
+<meta name="description" content="Projetos de aprendizado de máquina, visão computacional e otimização, com aplicativo, código e relatório abertos.">
+<link rel="canonical" href="https://cesarmacieira.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="César Macieira, cientista de dados">
+<meta property="og:description" content="Projetos de aprendizado de máquina, visão computacional e otimização, com aplicativo, código e relatório abertos.">
+<meta property="og:url" content="https://cesarmacieira.github.io/">
+<meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3bd1">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="faixa topo">
+  <a class="marca" href="/">César Macieira</a>
+  <nav aria-label="Principal">
+    <a href="/projetos/">Projetos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="abertura">
+  <div class="faixa apresentacao">
+    <h1>César Macieira</h1>
+    <div>
+      <p class="cargo">Cientista de dados em Belo Horizonte</p>
+      <p>Trabalho com aprendizado de máquina, visão computacional e otimização. Aqui estão projetos completos, do dado público ao aplicativo no ar, com o erro medido e escrito.</p>
+    </div>
+  </div>
+  <figure class="mapa" id="mapa">
+    <div class="tela">
+      <canvas id="grade" role="img" aria-label="Mapa de São José dos Campos em quadrados de 200 metros, com os domicílios do Censo 2022 à esquerda e os estimados pelo modelo à direita."></canvas>
+      <span class="rotulo censo">Contado pelo Censo 2022</span>
+      <span class="rotulo modelo">Estimado pelo modelo</span>
+      <input type="range" id="divisor" min="0" max="100" value="50" aria-label="Posição da divisão entre o Censo e a estimativa">
+    </div>
+    <figcaption class="faixa">
+      <span>Domicílios na área urbana de São José dos Campos, em quadrados de 200 m. Arraste para comparar. No total do município, a estimativa ficou 0,9% acima do Censo.</span>
+      <a href="/projetos/contagem-domicilios/">Ver como foi feito</a>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="faixa">
+  <div class="titulo-secao">
+    <h2>Projetos</h2>
+    <p>Cada um responde a uma pergunta de negócio com dados reais e públicos. Todos podem ser abertos e testados agora.</p>
+  </div>
+  <ul class="cartoes">
+<li class="cartao" data-tema="Cidades">
+  <a href="/projetos/contagem-domicilios/">
+    <img src="/img/apps/contagem-domicilios-p.webp" width="720" height="431" loading="lazy" alt="">
+    <p class="tema">Cidades</p>
+    <h3>Quantos domicílios há em cada parte da cidade, entre um Censo e outro</h3>
+    <p class="resumo">Estima os domicílios em quadrados de 200 m com imagens de satélite, ligações de energia e Censos.</p>
+    <p class="medida"><strong>8,4%</strong> <span>de erro em quadrados de 1 km, em seis cidades reservadas para a prova</span></p>
+  </a>
+</li>
+<li class="cartao" data-tema="Energia">
+  <a href="/projetos/cortes-geracao/">
+    <img src="/img/apps/cortes-geracao-p.webp" width="720" height="431" loading="lazy" alt="">
+    <p class="tema">Energia</p>
+    <h3>Em que horas de amanhã a usina eólica ou solar deve ser limitada</h3>
+    <p class="resumo">Avisa na véspera as horas de corte de cada usina e calcula quanto da energia uma bateria recuperaria.</p>
+    <p class="medida"><strong>94%</strong> <span>das horas com corte foram avisadas na véspera</span></p>
+  </a>
+</li>
+<li class="cartao" data-tema="Logística">
+  <a href="/projetos/fila-navios/">
+    <img src="/img/apps/fila-navios-p.webp" width="720" height="431" loading="lazy" alt="">
+    <p class="tema">Logística</p>
+    <h3>Qual navio atracar primeiro para a fila esperar menos</h3>
+    <p class="resumo">Prevê quantas horas cada navio vai ocupar o berço e sugere a ordem de atracação com menor espera.</p>
+    <p class="medida"><strong>−17,7%</strong> <span>de espera média na simulação de 12 portos</span></p>
+  </a>
+</li>
+<li class="cartao" data-tema="Segurança do trabalho">
+  <a href="/projetos/deteccao-epi/">
+    <img src="/img/apps/deteccao-epi-p.webp" width="720" height="431" loading="lazy" alt="">
+    <p class="tema">Segurança do trabalho</p>
+    <h3>Quem está sem capacete ou sem colete na foto da obra</h3>
+    <p class="resumo">Analisa fotos e vídeos curtos, liga cada equipamento a uma pessoa e aponta a falta só quando ela é visível.</p>
+    <p class="medida"><strong>86%</strong> <span>das fotos com alguma falta foram encontradas</span></p>
+  </a>
+</li>
+<li class="cartao" data-tema="Varejo e alimentos">
+  <a href="/projetos/producao-padaria/">
+    <img src="/img/apps/producao-padaria-p.webp" width="720" height="431" loading="lazy" alt="">
+    <p class="tema">Varejo e alimentos</p>
+    <h3>Quanto a padaria deve produzir de cada item no próximo dia</h3>
+    <p class="resumo">Lê as vendas da loja e indica a quantidade de cada item, com a sobra e a falta esperadas.</p>
+    <p class="medida"><strong>−26%</strong> <span>de sobra na rede de 35 lojas, com a mesma falta</span></p>
+  </a>
+</li>
+<li class="cartao" data-tema="Finanças">
+  <a href="/projetos/previsao-pagamentos/">
+    <img src="/img/apps/previsao-pagamentos-p.webp" width="720" height="431" loading="lazy" alt="">
+    <p class="tema">Finanças</p>
+    <h3>Quando cada fatura em aberto deve ser paga e quanto entra no caixa</h3>
+    <p class="resumo">Prevê a data de cada pagamento, o caixa das próximas quatro semanas e a ordem de cobrança.</p>
+    <p class="medida"><strong>2,6%</strong> <span>de erro no caixa da semana seguinte, contra 5,2% pelo vencimento</span></p>
+  </a>
+</li>
+<li class="cartao" data-tema="Varejo e alimentos">
+  <a href="/projetos/promocoes-margem/">
+    <img src="/img/apps/promocoes-margem-p.webp" width="720" height="431" loading="lazy" alt="">
+    <p class="tema">Varejo e alimentos</p>
+    <h3>A promoção vendeu mais, mas deu lucro?</h3>
+    <p class="resumo">Estima o que seria vendido sem o desconto, faz a conta da margem e simula campanhas antes do lançamento.</p>
+    <p class="medida"><strong>18,2%</strong> <span>de erro na venda sem desconto, contra 30,3% da média de 8 semanas</span></p>
+  </a>
+</li>
+<li class="cartao" data-tema="Compras">
+  <a href="/projetos/auditoria-precos/">
+    <img src="/img/apps/auditoria-precos-p.webp" width="720" height="431" loading="lazy" alt="">
+    <p class="tema">Compras</p>
+    <h3>Quais compras saíram caras e o que negociar primeiro</h3>
+    <p class="resumo">Calcula o preço esperado de cada compra, define um limite por item e lista o que vale renegociar.</p>
+    <p class="medida"><strong>62%</strong> <span>dos sobrepreços de 20% encontrados em itens de preço instável, contra 16% pelo último preço</span></p>
+  </a>
+</li>
+  </ul>
+</section>
+
+<section class="faixa escura">
+  <h2>Como trabalho</h2>
+  <ul class="principios">
+    <li><h3>Prova em dados que o modelo não viu</h3><p>Cidades, lojas ou meses inteiros ficam reservados para a medida final.</p></li>
+    <li><h3>Comparação com a regra simples</h3><p>Um modelo só vale a pena se errar menos que a conta que qualquer pessoa já faz.</p></li>
+    <li><h3>Limites por escrito</h3><p>Cada projeto diz onde falha, o que é simulado e o que não deve ser prometido.</p></li>
+    <li><h3>Resultado que se usa</h3><p>Todo estudo termina em um aplicativo aberto, com código público e relatório técnico.</p></li>
+  </ul>
+</section>
+
+<section class="faixa">
+  <div class="titulo-secao">
+    <h2>Técnicas e onde foram usadas</h2>
+  </div>
+  <dl class="tecnicas">
+    <div><dt>Árvores de decisão</dt><dd><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a><a href="/projetos/fila-navios/">Fila de navios</a><a href="/projetos/producao-padaria/">Fornada de amanhã</a><a href="/projetos/previsao-pagamentos/">Quando vão pagar</a><a href="/projetos/promocoes-margem/">Conta da promoção</a><a href="/projetos/auditoria-precos/">Auditoria de preços</a></dd></div>
+    <div><dt>Redes neurais</dt><dd><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a><a href="/projetos/deteccao-epi/">Detecção de EPI</a><a href="/projetos/producao-padaria/">Fornada de amanhã</a><a href="/projetos/promocoes-margem/">Conta da promoção</a><a href="/projetos/auditoria-precos/">Auditoria de preços</a></dd></div>
+    <div><dt>Séries temporais</dt><dd><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a><a href="/projetos/producao-padaria/">Fornada de amanhã</a><a href="/projetos/previsao-pagamentos/">Quando vão pagar</a><a href="/projetos/promocoes-margem/">Conta da promoção</a></dd></div>
+    <div><dt>Simulação</dt><dd><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a><a href="/projetos/fila-navios/">Fila de navios</a><a href="/projetos/promocoes-margem/">Conta da promoção</a></dd></div>
+    <div><dt>Otimização</dt><dd><a href="/projetos/fila-navios/">Fila de navios</a><a href="/projetos/producao-padaria/">Fornada de amanhã</a></dd></div>
+    <div><dt>Dados geográficos</dt><dd><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a></dd></div>
+    <div><dt>Detecção de anomalias</dt><dd><a href="/projetos/auditoria-precos/">Auditoria de preços</a></dd></div>
+    <div><dt>Visão computacional</dt><dd><a href="/projetos/deteccao-epi/">Detecção de EPI</a></dd></div>
+  </dl>
+</section>
+</main>
+<footer class="faixa rodape" id="contato">
+  <div>
+    <h2>Contato</h2>
+    <p>O código dos projetos está aberto no GitHub.</p>
+  </div>
+  <ul class="contatos">
+    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
+  </ul>
+  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
+</footer>
+<script src="/js/mapa.js" defer></script></body>
+</html>

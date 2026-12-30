@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conta da promoção, por César Macieira</title>
+<meta name="description" content="Estima o que seria vendido sem o desconto, faz a conta da margem e simula campanhas antes do lançamento.">
+<link rel="canonical" href="https://cesarmacieira.github.io/projetos/promocoes-margem/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Conta da promoção, por César Macieira">
+<meta property="og:description" content="Estima o que seria vendido sem o desconto, faz a conta da margem e simula campanhas antes do lançamento.">
+<meta property="og:url" content="https://cesarmacieira.github.io/projetos/promocoes-margem/">
+<meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3bd1">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="faixa topo">
+  <a class="marca" href="/">César Macieira</a>
+  <nav aria-label="Principal">
+    <a href="/projetos/" aria-current="page">Projetos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="faixa cabeca">
+  <p class="trilha"><a href="/projetos/">Projetos</a> / Varejo e alimentos</p>
+  <h1>A promoção vendeu mais, mas deu lucro?</h1>
+  <p>Conta da promoção. Estima o que seria vendido sem o desconto, faz a conta da margem e simula campanhas antes do lançamento.</p>
+  <p class="acoes">
+    <a class="botao" href="https://promocoes-margem.streamlit.app">Abrir o aplicativo</a>
+    <a class="botao vazado" href="https://github.com/cesarmacieira/promocoes-margem">Código</a>
+    <a class="botao vazado" href="https://github.com/cesarmacieira/promocoes-margem/blob/main/documentacao/relatorio_tecnico.pdf">Relatório técnico</a>
+  </p>
+</section>
+<ul class="faixa numeros">
+<li><strong>18,2%</strong><span>de erro na venda sem desconto, contra 30,3% da média de 8 semanas</span></li><li><strong>87.653</strong><span>promoções analisadas, de 2023 a 2025</span></li><li><strong>7,9 mi</strong><span>de registros diários de venda</span></li></ul>
+<div class="faixa corpo">
+  <section class="dupla">
+    <h2>O problema</h2>
+    <div><p>Uma promoção pode vender mais e, ainda assim, reduzir o lucro. Para saber, é preciso comparar a venda com o que seria vendido sem o desconto, um valor que ninguém observa.</p><p>O projeto estima esse valor e confere a estimativa em períodos sem desconto que o modelo não viu.</p></div>
+  </section>
+  <figure class="captura">
+    <a href="https://promocoes-margem.streamlit.app"><img src="/img/apps/promocoes-margem.webp" width="1440" height="862" alt="Tela inicial do aplicativo Conta da promoção"></a>
+    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
+  </figure>
+  <section class="dupla">
+    <h2>Como funciona</h2>
+    <ol class="passos"><li><h3>Venda sem desconto</h3><p>Uma rede neural e árvores de decisão estimam quanto o produto venderia pelo preço normal.</p></li><li><h3>Conferência possível</h3><p>A estimativa foi testada em 25.367 períodos sem desconto escondidos do modelo.</p></li><li><h3>Conta da margem</h3><p>Com o custo informado pelo usuário, o aplicativo mostra quanto cada promoção ganhou ou perdeu.</p></li><li><h3>Simulação de campanha</h3><p>Antes de lançar, dá para comparar descontos e ver quanto a venda precisaria subir.</p></li></ol>
+  </section>
+  <section class="dupla">
+    <h2>O resultado</h2>
+    <div>
+      <h3 id="barras-titulo">Erro na venda estimada sem desconto, por loja e período</h3>
+      <p class="leitura">Quanto menor, melhor.</p>
+      <ul class="barras" aria-labelledby="barras-titulo">
+        <li><span class="nome">Média de 8 semanas</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">30,3%</span></li>
+        <li><span class="nome">Só as árvores</span><span class="trilho"><span style="width:62.7%"></span></span><span class="valor">19%</span></li>
+        <li><span class="nome">Só a rede neural</span><span class="trilho"><span style="width:60.4%"></span></span><span class="valor">18,3%</span></li>
+        <li class="nosso"><span class="nome">Combinação das duas</span><span class="trilho"><span style="width:60.1%"></span></span><span class="valor">18,2%</span></li>
+      </ul>
+      <p class="nota">Produtos fora do treino, de janeiro a julho de 2025. Intervalo de 95% da combinação: 14,8% a 22,5%.</p>
+    </div>
+  </section>
+  <figure class="figura">
+    <div class="rolagem"><img src="/img/figuras/promocoes-margem.webp" loading="lazy" alt="Aumento de venda observado em cada faixa de desconto e aumento necessário para empatar com margem de 30%."></div>
+    <figcaption>Aumento de venda observado em cada faixa de desconto e aumento necessário para empatar com margem de 30%.</figcaption>
+  </figure>
+  <section class="dupla limites">
+    <h2>O que ele não faz</h2>
+    <ul><li>Nenhuma das bases traz o custo dos produtos. A margem depende do custo que o usuário informa.</li><li>A venda tirada de produtos parecidos e a compra adiantada pelo cliente não entram na conta.</li><li>Não há dados brasileiros no treino.</li></ul>
+  </section>
+  <section class="ficha">
+    <div><h2>Dados</h2><ul><li>Vendas de um varejista de alimentos frescos da China</li><li>Um ano de compras de um supermercado dos Estados Unidos</li></ul></div>
+    <div><h2>Técnicas</h2><ul><li>Árvores de decisão</li><li>Redes neurais</li><li>Séries temporais</li><li>Simulação</li></ul></div>
+    <div><h2>Ferramentas</h2><ul><li>Python</li><li>LightGBM</li><li>PyTorch</li><li>ONNX</li><li>Polars</li><li>Streamlit</li></ul></div>
+  </section>
+</div>
+<nav class="faixa vizinhos" aria-label="Outros projetos">
+  <a href="/projetos/previsao-pagamentos/"><span>Projeto anterior</span>Quando vão pagar</a>
+  <a href="/projetos/auditoria-precos/"><span>Próximo projeto</span>Auditoria de preços</a>
+</nav>
+</main>
+<footer class="faixa rodape" id="contato">
+  <div>
+    <h2>Contato</h2>
+    <p>O código dos projetos está aberto no GitHub.</p>
+  </div>
+  <ul class="contatos">
+    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
+  </ul>
+  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
+</footer>
+</body>
+</html>

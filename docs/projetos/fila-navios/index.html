@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fila de navios, por César Macieira</title>
+<meta name="description" content="Prevê quantas horas cada navio vai ocupar o berço e sugere a ordem de atracação com menor espera.">
+<link rel="canonical" href="https://cesarmacieira.github.io/projetos/fila-navios/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Fila de navios, por César Macieira">
+<meta property="og:description" content="Prevê quantas horas cada navio vai ocupar o berço e sugere a ordem de atracação com menor espera.">
+<meta property="og:url" content="https://cesarmacieira.github.io/projetos/fila-navios/">
+<meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3bd1">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="faixa topo">
+  <a class="marca" href="/">César Macieira</a>
+  <nav aria-label="Principal">
+    <a href="/projetos/" aria-current="page">Projetos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="faixa cabeca">
+  <p class="trilha"><a href="/projetos/">Projetos</a> / Logística</p>
+  <h1>Qual navio atracar primeiro para a fila esperar menos</h1>
+  <p>Fila de navios. Prevê quantas horas cada navio vai ocupar o berço e sugere a ordem de atracação com menor espera.</p>
+  <p class="acoes">
+    <a class="botao" href="https://fila-navios.streamlit.app">Abrir o aplicativo</a>
+    <a class="botao vazado" href="https://github.com/cesarmacieira/fila-navios">Código</a>
+    <a class="botao vazado" href="https://github.com/cesarmacieira/fila-navios/blob/main/documentacao/relatorio_tecnico.pdf">Relatório técnico</a>
+  </p>
+</section>
+<ul class="faixa numeros">
+<li><strong>−17,7%</strong><span>de espera média na simulação de 12 portos</span></li><li><strong>25,1%</strong><span>de erro nas horas de berço, contra 32,8% da regra habitual</span></li><li><strong>226.895</strong><span>escalas de navios, de 2018 a 2025</span></li></ul>
+<div class="faixa corpo">
+  <section class="dupla">
+    <h2>O problema</h2>
+    <div><p>Quando os berços estão ocupados, os navios esperam ao largo, e quem alugou o navio paga por dia de atraso. A fila costuma seguir a ordem de chegada, e um navio demorado na frente faz todos os outros esperarem.</p><p>Para escolher uma ordem melhor, é preciso saber antes quanto tempo cada navio vai ocupar o berço.</p></div>
+  </section>
+  <figure class="captura">
+    <a href="https://fila-navios.streamlit.app"><img src="/img/apps/fila-navios.webp" width="1440" height="862" alt="Tela inicial do aplicativo Fila de navios"></a>
+    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
+  </figure>
+  <section class="dupla">
+    <h2>Como funciona</h2>
+    <ol class="passos"><li><h3>Previsão na chegada</h3><p>O modelo usa a carga, o berço e o ritmo das escalas que já tinham terminado quando o navio chegou.</p></li><li><h3>Faixa provável</h3><p>Cada previsão vem com um mínimo e um máximo, que contiveram 80% dos navios no teste.</p></li><li><h3>Busca da melhor ordem</h3><p>O programa muda um navio de lugar por vez, centenas de vezes, e guarda a troca quando a espera total diminui.</p></li><li><h3>Limite de espera</h3><p>Quem espera além do limite passa para o começo da fila, para ninguém ser esquecido.</p></li></ol>
+  </section>
+  <section class="dupla">
+    <h2>O resultado</h2>
+    <div>
+      <h3 id="barras-titulo">Espera média simulada por navio, em horas</h3>
+      <p class="leitura">Quanto menor, melhor.</p>
+      <ul class="barras" aria-labelledby="barras-titulo">
+        <li><span class="nome">Ordem de chegada</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">59,3 h</span></li>
+        <li class="nosso"><span class="nome">Ordem sugerida</span><span class="trilho"><span style="width:82.3%"></span></span><span class="valor">48,8 h</span></li>
+      </ul>
+      <p class="nota">13.370 navios em 12 portos, de janeiro de 2024 a maio de 2025. Intervalo de 95% da queda: 15,0% a 20,4%.</p>
+    </div>
+  </section>
+  <figure class="figura">
+    <div class="rolagem"><img src="/img/figuras/fila-navios.webp" loading="lazy" alt="Espera média simulada em cada porto, em horas, na ordem de chegada e na ordem sugerida."></div>
+    <figcaption>Espera média simulada em cada porto, em horas, na ordem de chegada e na ordem sugerida.</figcaption>
+  </figure>
+  <section class="dupla limites">
+    <h2>O que ele não faz</h2>
+    <ul><li>O ganho é simulado e não foi testado na operação de um porto.</li><li>A simulação supõe que todo navio esteja pronto ao chegar. A espera real também depende de documentos, maré, contratos e prioridades.</li><li>O comprimento e o calado do navio não são verificados.</li></ul>
+  </section>
+  <section class="ficha">
+    <div><h2>Dados</h2><ul><li>Estatístico Aquaviário, da Agência Nacional de Transportes Aquaviários (ANTAQ)</li></ul></div>
+    <div><h2>Técnicas</h2><ul><li>Árvores de decisão</li><li>Otimização</li><li>Simulação</li></ul></div>
+    <div><h2>Ferramentas</h2><ul><li>Python</li><li>LightGBM</li><li>Polars</li><li>Numba</li><li>Streamlit</li></ul></div>
+  </section>
+</div>
+<nav class="faixa vizinhos" aria-label="Outros projetos">
+  <a href="/projetos/cortes-geracao/"><span>Projeto anterior</span>Cortes de geração eólica e solar</a>
+  <a href="/projetos/deteccao-epi/"><span>Próximo projeto</span>Detecção de EPI</a>
+</nav>
+</main>
+<footer class="faixa rodape" id="contato">
+  <div>
+    <h2>Contato</h2>
+    <p>O código dos projetos está aberto no GitHub.</p>
+  </div>
+  <ul class="contatos">
+    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
+  </ul>
+  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contagem de domicílios, por César Macieira</title>
+<meta name="description" content="Estima os domicílios em quadrados de 200 m com imagens de satélite, ligações de energia e Censos.">
+<link rel="canonical" href="https://cesarmacieira.github.io/projetos/contagem-domicilios/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Contagem de domicílios, por César Macieira">
+<meta property="og:description" content="Estima os domicílios em quadrados de 200 m com imagens de satélite, ligações de energia e Censos.">
+<meta property="og:url" content="https://cesarmacieira.github.io/projetos/contagem-domicilios/">
+<meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3bd1">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="faixa topo">
+  <a class="marca" href="/">César Macieira</a>
+  <nav aria-label="Principal">
+    <a href="/projetos/" aria-current="page">Projetos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="faixa cabeca">
+  <p class="trilha"><a href="/projetos/">Projetos</a> / Cidades</p>
+  <h1>Quantos domicílios há em cada parte da cidade, entre um Censo e outro</h1>
+  <p>Contagem de domicílios. Estima os domicílios em quadrados de 200 m com imagens de satélite, ligações de energia e Censos.</p>
+  <p class="acoes">
+    <a class="botao" href="https://contagem-domicilios.streamlit.app">Abrir o aplicativo</a>
+    <a class="botao vazado" href="https://github.com/cesarmacieira/contagem-domicilios">Código</a>
+    <a class="botao vazado" href="https://github.com/cesarmacieira/contagem-domicilios/blob/main/documentos/relatorio-tecnico.pdf">Relatório técnico</a>
+  </p>
+</section>
+<ul class="faixa numeros">
+<li><strong>8,4%</strong><span>de erro em quadrados de 1 km, em seis cidades reservadas para a prova</span></li><li><strong>+0,5%</strong><span>de diferença no total dessas seis cidades</span></li><li><strong>43</strong><span>municípios paulistas no estudo</span></li></ul>
+<div class="faixa corpo">
+  <section class="dupla">
+    <h2>O problema</h2>
+    <div><p>O Censo conta os domicílios do país a cada dez anos ou mais. Nesse intervalo, bairros surgem, crescem e ganham prédios. Prefeituras e empresas de água e de energia precisam saber onde estão os domicílios para dimensionar redes e encontrar áreas sem atendimento.</p><p>O projeto mostra até onde os dados públicos permitem estimar esse número em cada parte da cidade, com erro conhecido.</p></div>
+  </section>
+  <figure class="captura">
+    <a href="https://contagem-domicilios.streamlit.app"><img src="/img/apps/contagem-domicilios.webp" width="1440" height="862" alt="Tela inicial do aplicativo Contagem de domicílios"></a>
+    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
+  </figure>
+  <section class="dupla">
+    <h2>Como funciona</h2>
+    <ol class="passos"><li><h3>Uma grade única</h3><p>Mapas de construções, ligações de energia e Censos foram levados para 575.637 quadrados de 200 m.</p></li><li><h3>Uma conta de partida</h3><p>As ligações de energia são repartidas entre as construções próximas de cada poste.</p></li><li><h3>Dois modelos que corrigem a conta</h3><p>Árvores de decisão e uma rede neural convolucional erram de formas diferentes, e a média das duas erra menos que cada uma.</p></li><li><h3>Prova em cidades reservadas</h3><p>Atibaia, Jacareí, Jundiaí, Limeira, São Roque e Ubatuba não participaram de nenhuma escolha.</p></li></ol>
+  </section>
+  <section class="dupla">
+    <h2>O resultado</h2>
+    <div>
+      <h3 id="barras-titulo">Erro em quadrados de 1 km, nas seis cidades da prova</h3>
+      <p class="leitura">Quanto menor, melhor.</p>
+      <ul class="barras" aria-labelledby="barras-titulo">
+        <li><span class="nome">Só satélite</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">18,2%</span></li>
+        <li><span class="nome">Soma simples das ligações</span><span class="trilho"><span style="width:56.0%"></span></span><span class="valor">10,2%</span></li>
+        <li class="nosso"><span class="nome">Modelo final</span><span class="trilho"><span style="width:46.2%"></span></span><span class="valor">8,4%</span></li>
+      </ul>
+      <p class="nota">Erro absoluto percentual ponderado. Intervalo de 95% do modelo final: 7,8% a 9,2%.</p>
+    </div>
+  </section>
+  <figure class="figura">
+    <div class="rolagem"><img src="/img/figuras/contagem-domicilios.webp" loading="lazy" alt="Domicílios por quadrado de 200 m em São José dos Campos, em 2022: à esquerda, o Censo; à direita, a estimativa."></div>
+    <figcaption>Domicílios por quadrado de 200 m em São José dos Campos, em 2022: à esquerda, o Censo; à direita, a estimativa.</figcaption>
+  </figure>
+  <section class="dupla limites">
+    <h2>O que ele não faz</h2>
+    <ul><li>Onde mais de 75% dos domicílios são apartamentos, a estimativa fica cerca de 16% abaixo do Censo.</li><li>O erro em um único quadrado de 200 m é alto. O uso indicado é em somas de 1 km² ou mais.</li><li>A evolução depois de 2022 não pôde ser conferida, porque não há contagem oficial posterior.</li><li>O estudo cobre só municípios paulistas. Outros estados exigem nova avaliação.</li></ul>
+  </section>
+  <section class="ficha">
+    <div><h2>Dados</h2><ul><li>Open Buildings 2.5D Temporal, do Google Research</li><li>Base de Dados Geográfica da Distribuidora, da ANEEL</li><li>Censos Demográficos de 2010 e 2022, do IBGE</li></ul></div>
+    <div><h2>Técnicas</h2><ul><li>Árvores de decisão</li><li>Redes neurais</li><li>Dados geográficos</li></ul></div>
+    <div><h2>Ferramentas</h2><ul><li>Python</li><li>LightGBM</li><li>PyTorch</li><li>GeoPandas</li><li>Rasterio</li><li>Streamlit</li></ul></div>
+  </section>
+</div>
+<nav class="faixa vizinhos" aria-label="Outros projetos">
+  <a href="/projetos/auditoria-precos/"><span>Projeto anterior</span>Auditoria de preços</a>
+  <a href="/projetos/cortes-geracao/"><span>Próximo projeto</span>Cortes de geração eólica e solar</a>
+</nav>
+</main>
+<footer class="faixa rodape" id="contato">
+  <div>
+    <h2>Contato</h2>
+    <p>O código dos projetos está aberto no GitHub.</p>
+  </div>
+  <ul class="contatos">
+    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
+  </ul>
+  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
+</footer>
+</body>
+</html>

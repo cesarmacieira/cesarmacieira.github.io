@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fornada de amanhã, por César Macieira</title>
+<meta name="description" content="Lê as vendas da loja e indica a quantidade de cada item, com a sobra e a falta esperadas.">
+<link rel="canonical" href="https://cesarmacieira.github.io/projetos/producao-padaria/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Fornada de amanhã, por César Macieira">
+<meta property="og:description" content="Lê as vendas da loja e indica a quantidade de cada item, com a sobra e a falta esperadas.">
+<meta property="og:url" content="https://cesarmacieira.github.io/projetos/producao-padaria/">
+<meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3bd1">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="faixa topo">
+  <a class="marca" href="/">César Macieira</a>
+  <nav aria-label="Principal">
+    <a href="/projetos/" aria-current="page">Projetos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="faixa cabeca">
+  <p class="trilha"><a href="/projetos/">Projetos</a> / Varejo e alimentos</p>
+  <h1>Quanto a padaria deve produzir de cada item no próximo dia</h1>
+  <p>Fornada de amanhã. Lê as vendas da loja e indica a quantidade de cada item, com a sobra e a falta esperadas.</p>
+  <p class="acoes">
+    <a class="botao" href="https://fornada-de-amanha.streamlit.app">Abrir o aplicativo</a>
+    <a class="botao vazado" href="https://github.com/cesarmacieira/producao-padaria">Código</a>
+    <a class="botao vazado" href="https://github.com/cesarmacieira/producao-padaria/blob/main/documentacao/relatorio_tecnico.pdf">Relatório técnico</a>
+  </p>
+</section>
+<ul class="faixa numeros">
+<li><strong>−26%</strong><span>de sobra na rede de 35 lojas, com a mesma falta</span></li><li><strong>18,1%</strong><span>de erro por item e dia nessa rede</span></li><li><strong>3</strong><span>bases reais: uma rede, uma padaria e um restaurante</span></li></ul>
+<div class="faixa corpo">
+  <section class="dupla">
+    <h2>O problema</h2>
+    <div><p>Padarias e rotisserias decidem todo dia quanto produzir sem saber quanto vão vender. Produzir demais gera descarte, e produzir de menos perde venda.</p><p>O aplicativo recebe a planilha da própria loja, ajusta o modelo a ela e devolve a ficha de produção do próximo dia aberto.</p></div>
+  </section>
+  <figure class="captura">
+    <a href="https://fornada-de-amanha.streamlit.app"><img src="/img/apps/producao-padaria.webp" width="1440" height="862" alt="Tela inicial do aplicativo Fornada de amanhã"></a>
+    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
+  </figure>
+  <section class="dupla">
+    <h2>Como funciona</h2>
+    <ol class="passos"><li><h3>Correção dos dias com falta</h3><p>Quando o item acaba antes do fechamento, a venda subestima a procura. A correção reduziu esse erro de 33% para 16%.</p></li><li><h3>Previsão da procura</h3><p>A média de árvores de decisão e de uma rede neural estima a venda de cada item.</p></li><li><h3>Ajuste à loja</h3><p>O modelo geral aprende com as vendas do arquivo enviado.</p></li><li><h3>Da previsão à quantidade</h3><p>O usuário escolhe a chance de o item bastar para o dia, e a produção sai dessa escolha.</p></li></ol>
+  </section>
+  <section class="dupla">
+    <h2>O resultado</h2>
+    <div>
+      <h3 id="barras-titulo">Erro por item e dia na rede de lojas</h3>
+      <p class="leitura">Quanto menor, melhor.</p>
+      <ul class="barras" aria-labelledby="barras-titulo">
+        <li><span class="nome">Mesmo dia da semana passada</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">24,4%</span></li>
+        <li><span class="nome">Média com ritmo recente</span><span class="trilho"><span style="width:88.9%"></span></span><span class="valor">21,7%</span></li>
+        <li><span class="nome">Média de 4 semanas</span><span class="trilho"><span style="width:85.2%"></span></span><span class="valor">20,8%</span></li>
+        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:74.2%"></span></span><span class="valor">18,1%</span></li>
+      </ul>
+      <p class="nota">Lojas que ficaram fora do treino. Na padaria francesa, o modelo errou 22,9%, e no restaurante, 24,5%.</p>
+    </div>
+  </section>
+  <figure class="figura">
+    <div class="rolagem"><img src="/img/figuras/producao-padaria.webp" loading="lazy" alt="Sobra e falta no teste, conforme a margem de segurança escolhida."></div>
+    <figcaption>Sobra e falta no teste, conforme a margem de segurança escolhida.</figcaption>
+  </figure>
+  <section class="dupla limites">
+    <h2>O que ele não faz</h2>
+    <ul><li>As bases são europeias. Ainda não houve teste em loja brasileira.</li><li>Encomendas, promoções e limites de forno e de equipe não entram na conta.</li><li>Em mudanças rápidas de movimento, como o início da alta temporada, a falta passa do esperado.</li></ul>
+  </section>
+  <section class="ficha">
+    <div><h2>Dados</h2><ul><li>Vendas de uma rede alemã com 35 lojas</li><li>Vendas de uma padaria francesa</li><li>Vendas de um restaurante de pratos prontos</li><li>Produtos frescos de lojas da China, para medir a correção dos dias com falta</li></ul></div>
+    <div><h2>Técnicas</h2><ul><li>Árvores de decisão</li><li>Redes neurais</li><li>Séries temporais</li><li>Otimização</li></ul></div>
+    <div><h2>Ferramentas</h2><ul><li>Python</li><li>LightGBM</li><li>PyTorch</li><li>Streamlit</li></ul></div>
+  </section>
+</div>
+<nav class="faixa vizinhos" aria-label="Outros projetos">
+  <a href="/projetos/deteccao-epi/"><span>Projeto anterior</span>Detecção de EPI</a>
+  <a href="/projetos/previsao-pagamentos/"><span>Próximo projeto</span>Quando vão pagar</a>
+</nav>
+</main>
+<footer class="faixa rodape" id="contato">
+  <div>
+    <h2>Contato</h2>
+    <p>O código dos projetos está aberto no GitHub.</p>
+  </div>
+  <ul class="contatos">
+    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
+  </ul>
+  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
+</footer>
+</body>
+</html>

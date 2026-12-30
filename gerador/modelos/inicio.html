@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "_cartao.html" import cartao %}
+{% block titulo %}{{ perfil.nome }}, cientista de dados{% endblock %}
+{% block descricao %}Projetos de aprendizado de máquina, visão computacional e otimização, com aplicativo, código e relatório abertos.{% endblock %}
+{% block conteudo %}
+<section class="abertura">
+  <div class="faixa apresentacao">
+    <h1>{{ perfil.nome }}</h1>
+    <div>
+      <p class="cargo">{{ perfil.cargo }} em {{ perfil.cidade }}</p>
+      <p>{{ perfil.apresentacao }}</p>
+    </div>
+  </div>
+  <figure class="mapa" id="mapa">
+    <div class="tela">
+      <canvas id="grade" role="img" aria-label="Mapa de São José dos Campos em quadrados de 200 metros, com os domicílios do Censo 2022 à esquerda e os estimados pelo modelo à direita."></canvas>
+      <span class="rotulo censo">Contado pelo Censo 2022</span>
+      <span class="rotulo modelo">Estimado pelo modelo</span>
+      <input type="range" id="divisor" min="0" max="100" value="50" aria-label="Posição da divisão entre o Censo e a estimativa">
+    </div>
+    <figcaption class="faixa">
+      <span>Domicílios na área urbana de São José dos Campos, em quadrados de 200 m. Arraste para comparar. No total do município, a estimativa ficou 0,9% acima do Censo.</span>
+      <a href="/projetos/contagem-domicilios/">Ver como foi feito</a>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="faixa">
+  <div class="titulo-secao">
+    <h2>Projetos</h2>
+    <p>Cada um responde a uma pergunta de negócio com dados reais e públicos. Todos podem ser abertos e testados agora.</p>
+  </div>
+  <ul class="cartoes">
+    {% for p in projetos %}{{ cartao(p) }}{% endfor %}
+  </ul>
+</section>
+
+<section class="faixa escura">
+  <h2>Como trabalho</h2>
+  <ul class="principios">
+    {% for t, d in principios %}
+    <li><h3>{{ t }}</h3><p>{{ d }}</p></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="faixa">
+  <div class="titulo-secao">
+    <h2>Técnicas e onde foram usadas</h2>
+  </div>
+  <dl class="tecnicas">
+    {% for t, ps in tecnicas.items() %}
+    <div><dt>{{ t }}</dt><dd>{% for p in ps %}<a href="/projetos/{{ p.slug }}/">{{ p.nome }}</a>{% endfor %}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+{% endblock %}
+{% block script %}<script src="/js/mapa.js" defer></script>{% endblock %}

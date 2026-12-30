@@ -1,0 +1,73 @@
+"""Gera as páginas do site em docs/ a partir de conteudo.py.
+
+Uso: python gerador/gerar.py
+"""
+import shutil
+from datetime import date
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+
+import conteudo as c
+
+RAIZ = Path(__file__).resolve().parents[1]
+SAIDA = RAIZ / "docs"
+
+
+def numero(v):
+    """Escreve o número com vírgula decimal, sem zeros sobrando."""
+    casas = 3 if v < 1 else 1
+    texto = f"{v:.{casas}f}"
+    return (texto if v < 1 else texto.removesuffix(".0")).replace(".", ",")
+
+
+def principal():
+    amb = Environment(loader=FileSystemLoader(RAIZ / "gerador" / "modelos"), autoescape=True,
+                      undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
+    amb.filters["numero"] = numero
+    tecnicas = {}
+    for p in c.PROJETOS:
+        for t in p["tecnicas"]:
+            tecnicas.setdefault(t, []).append(p)
+    tecnicas = dict(sorted(tecnicas.items(), key=lambda kv: (-len(kv[1]), kv[0])))
+    temas = sorted({p["tema"] for p in c.PROJETOS})
+    tem_trajetoria = any(c.PERFIL[k] for k in ("sobre", "experiencia", "formacao", "outros"))
+    comum = dict(perfil=c.PERFIL, projetos=c.PROJETOS, github=c.GITHUB, endereco=c.ENDERECO, principios=c.PRINCIPIOS,
+                 tecnicas=tecnicas, temas=temas, tem_trajetoria=tem_trajetoria, ano=date.today().year)
+
+    paginas = []
+
+    def escrever(modelo, caminho, **extra):
+        destino = SAIDA / caminho
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        url = "/" + caminho.removesuffix("index.html")
+        destino.write_text(amb.get_template(modelo).render(**comum, url=url, **extra), encoding="utf-8", newline="\n")
+        if caminho != "404.html":
+            paginas.append(url)
+
+    shutil.rmtree(SAIDA / "projetos", ignore_errors=True)
+    shutil.rmtree(SAIDA / "trajetoria", ignore_errors=True)
+    escrever("inicio.html", "index.html")
+    escrever("projetos.html", "projetos/index.html")
+    for i, p in enumerate(c.PROJETOS):
+        escrever("projeto.html", f"projetos/{p['slug']}/index.html", p=p,
+                 anterior=c.PROJETOS[i - 1], proximo=c.PROJETOS[(i + 1) % len(c.PROJETOS)])
+    if tem_trajetoria:
+        escrever("trajetoria.html", "trajetoria/index.html")
+    escrever("404.html", "404.html")
+
+    urls = "".join(f"<url><loc>{c.ENDERECO}{u}</loc></url>" for u in paginas)
+    (SAIDA / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
+    (SAIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {c.ENDERECO}/sitemap.xml\n", encoding="utf-8")
+    (SAIDA / ".nojekyll").touch()
+    cname = SAIDA / "CNAME"
+    if c.DOMINIO:
+        cname.write_text(c.DOMINIO + "\n", encoding="utf-8")
+    elif cname.exists():
+        cname.unlink()
+    print(f"{len(paginas)} páginas geradas em {SAIDA}")
+
+
+if __name__ == "__main__":
+    principal()

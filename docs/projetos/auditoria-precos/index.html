@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoria de preços, por César Macieira</title>
+<meta name="description" content="Calcula o preço esperado de cada compra, define um limite por item e lista o que vale renegociar.">
+<link rel="canonical" href="https://cesarmacieira.github.io/projetos/auditoria-precos/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Auditoria de preços, por César Macieira">
+<meta property="og:description" content="Calcula o preço esperado de cada compra, define um limite por item e lista o que vale renegociar.">
+<meta property="og:url" content="https://cesarmacieira.github.io/projetos/auditoria-precos/">
+<meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3bd1">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="faixa topo">
+  <a class="marca" href="/">César Macieira</a>
+  <nav aria-label="Principal">
+    <a href="/projetos/" aria-current="page">Projetos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="faixa cabeca">
+  <p class="trilha"><a href="/projetos/">Projetos</a> / Compras</p>
+  <h1>Quais compras saíram caras e o que negociar primeiro</h1>
+  <p>Auditoria de preços. Calcula o preço esperado de cada compra, define um limite por item e lista o que vale renegociar.</p>
+  <p class="acoes">
+    <a class="botao" href="https://auditoria-precos.streamlit.app">Abrir o aplicativo</a>
+    <a class="botao vazado" href="https://github.com/cesarmacieira/auditoria-precos">Código</a>
+    <a class="botao vazado" href="https://github.com/cesarmacieira/auditoria-precos/blob/main/documentacao/relatorio_tecnico.pdf">Relatório técnico</a>
+  </p>
+</section>
+<ul class="faixa numeros">
+<li><strong>62%</strong><span>dos sobrepreços de 20% encontrados em itens de preço instável, contra 16% pelo último preço</span></li><li><strong>3,1%</strong><span>de erro mediano no preço de tubos, só pela ficha técnica</span></li><li><strong>93.874</strong><span>compras repetidas analisadas</span></li></ul>
+<div class="faixa corpo">
+  <section class="dupla">
+    <h2>O problema</h2>
+    <div><p>Empresas que compram milhares de itens não conseguem conferir o preço de todos. Olhar só o último preço pago funciona quando o preço é estável e falha quando ele oscila.</p><p>O projeto calcula quanto cada compra deveria custar e separa a variação normal do que merece uma conversa com o fornecedor.</p></div>
+  </section>
+  <figure class="captura">
+    <a href="https://auditoria-precos.streamlit.app"><img src="/img/apps/auditoria-precos.webp" width="1440" height="862" alt="Tela inicial do aplicativo Auditoria de preços"></a>
+    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
+  </figure>
+  <section class="dupla">
+    <h2>Como funciona</h2>
+    <ol class="passos"><li><h3>Itens comprados mais de uma vez</h3><p>O histórico do próprio item define o preço esperado.</p></li><li><h3>Peças sem compra anterior</h3><p>Para tubos montados, bastam a ficha técnica e a quantidade.</p></li><li><h3>Limite de cada item</h3><p>A diferença é dividida pelo erro típico daquele item, para não acusar o que sempre oscilou.</p></li><li><h3>Lista de negociação</h3><p>A planilha volta com o que passou do limite e quanto há para negociar.</p></li></ol>
+  </section>
+  <section class="dupla">
+    <h2>O resultado</h2>
+    <div>
+      <h3 id="barras-titulo">Sobrepreços de 20% encontrados em itens de preço instável</h3>
+      <p class="leitura">Quanto maior, melhor.</p>
+      <ul class="barras" aria-labelledby="barras-titulo">
+        <li><span class="nome">Último preço pago</span><span class="trilho"><span style="width:25.8%"></span></span><span class="valor">16%</span></li>
+        <li><span class="nome">Mediana dos oito últimos</span><span class="trilho"><span style="width:27.4%"></span></span><span class="valor">17%</span></li>
+        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">62%</span></li>
+      </ul>
+      <p class="nota">Olhando as 10% de compras mais suspeitas, com sobrepreço simulado em 5% das compras. Intervalo de 95% do modelo: 57% a 68%.</p>
+    </div>
+  </section>
+  <figure class="figura">
+    <div class="rolagem"><img src="/img/figuras/auditoria-precos.webp" loading="lazy" alt="Parte dos sobrepreços de cada tamanho encontrada pelo aplicativo e pela regra simples."></div>
+    <figcaption>Parte dos sobrepreços de cada tamanho encontrada pelo aplicativo e pela regra simples.</figcaption>
+  </figure>
+  <section class="dupla limites">
+    <h2>O que ele não faz</h2>
+    <ul><li>O sobrepreço dos testes é simulado. A economia real depende da negociação e não foi medida.</li><li>A partir de 2021, com preços mais agitados, a parte encontrada nos itens instáveis caiu para 41%.</li><li>Ainda não houve teste com compras de uma empresa brasileira.</li></ul>
+  </section>
+  <section class="ficha">
+    <div><h2>Dados</h2><ul><li>Compras da cidade de Austin, nos Estados Unidos, de 2009 a 2026</li><li>Cotações de 8.855 tubos montados, da base pública da Kaggle</li></ul></div>
+    <div><h2>Técnicas</h2><ul><li>Árvores de decisão</li><li>Redes neurais</li><li>Detecção de anomalias</li></ul></div>
+    <div><h2>Ferramentas</h2><ul><li>Python</li><li>LightGBM</li><li>PyTorch</li><li>Streamlit</li></ul></div>
+  </section>
+</div>
+<nav class="faixa vizinhos" aria-label="Outros projetos">
+  <a href="/projetos/promocoes-margem/"><span>Projeto anterior</span>Conta da promoção</a>
+  <a href="/projetos/contagem-domicilios/"><span>Próximo projeto</span>Contagem de domicílios</a>
+</nav>
+</main>
+<footer class="faixa rodape" id="contato">
+  <div>
+    <h2>Contato</h2>
+    <p>O código dos projetos está aberto no GitHub.</p>
+  </div>
+  <ul class="contatos">
+    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
+  </ul>
+  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
+</footer>
+</body>
+</html>

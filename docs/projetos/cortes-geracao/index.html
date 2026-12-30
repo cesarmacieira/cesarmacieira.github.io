@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cortes de geração eólica e solar, por César Macieira</title>
+<meta name="description" content="Avisa na véspera as horas de corte de cada usina e calcula quanto da energia uma bateria recuperaria.">
+<link rel="canonical" href="https://cesarmacieira.github.io/projetos/cortes-geracao/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Cortes de geração eólica e solar, por César Macieira">
+<meta property="og:description" content="Avisa na véspera as horas de corte de cada usina e calcula quanto da energia uma bateria recuperaria.">
+<meta property="og:url" content="https://cesarmacieira.github.io/projetos/cortes-geracao/">
+<meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3bd1">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="faixa topo">
+  <a class="marca" href="/">César Macieira</a>
+  <nav aria-label="Principal">
+    <a href="/projetos/" aria-current="page">Projetos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="faixa cabeca">
+  <p class="trilha"><a href="/projetos/">Projetos</a> / Energia</p>
+  <h1>Em que horas de amanhã a usina eólica ou solar deve ser limitada</h1>
+  <p>Cortes de geração eólica e solar. Avisa na véspera as horas de corte de cada usina e calcula quanto da energia uma bateria recuperaria.</p>
+  <p class="acoes">
+    <a class="botao" href="https://cortes-geracao.streamlit.app">Abrir o aplicativo</a>
+    <a class="botao vazado" href="https://github.com/cesarmacieira/cortes-geracao">Código</a>
+    <a class="botao vazado" href="https://github.com/cesarmacieira/cortes-geracao/blob/main/documentacao/relatorio_tecnico.pdf">Relatório técnico</a>
+  </p>
+</section>
+<ul class="faixa numeros">
+<li><strong>94%</strong><span>das horas com corte foram avisadas na véspera</span></li><li><strong>68%</strong><span>dos avisos se confirmaram</span></li><li><strong>149</strong><span>dias de teste, de agosto a dezembro de 2026</span></li></ul>
+<div class="faixa corpo">
+  <section class="dupla">
+    <h2>O problema</h2>
+    <div><p>Usinas eólicas e solares nem sempre podem entregar tudo o que conseguiriam gerar. Quando há energia demais ou uma linha chega ao limite, o Operador Nacional do Sistema Elétrico (ONS) manda reduzir a geração.</p><p>Nos 12 meses até 27 de dezembro de 2026, as usinas estudadas perderam 28,7 TWh. Saber as horas de corte na véspera ajuda a programar a operação, e o histórico mostra onde uma bateria faria diferença.</p></div>
+  </section>
+  <figure class="captura">
+    <a href="https://cortes-geracao.streamlit.app"><img src="/img/apps/cortes-geracao.webp" width="1440" height="862" alt="Tela inicial do aplicativo Cortes de geração eólica e solar"></a>
+    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
+  </figure>
+  <section class="dupla">
+    <h2>Como funciona</h2>
+    <ol class="passos"><li><h3>Só o que se sabe na véspera</h3><p>Entram a programação do ONS, cinco previsões públicas do tempo e os cortes medidos até dois dias antes.</p></li><li><h3>Geração possível de cada usina</h3><p>Um modelo estima quanto a usina geraria sem limite nenhum.</p></li><li><h3>Chance de corte em cada hora</h3><p>Árvores de decisão transformam essas informações em uma chance, e o aviso sai a partir de 23%.</p></li><li><h3>Simulação da bateria</h3><p>Com os cortes que já aconteceram, a conta mostra quanta energia seria guardada e devolvida depois.</p></li></ol>
+  </section>
+  <section class="dupla">
+    <h2>O resultado</h2>
+    <div>
+      <h3 id="barras-titulo">Horas com corte que cada método avisou</h3>
+      <p class="leitura">Quanto maior, melhor.</p>
+      <ul class="barras" aria-labelledby="barras-titulo">
+        <li><span class="nome">Programação do ONS</span><span class="trilho"><span style="width:64.9%"></span></span><span class="valor">61%</span></li>
+        <li><span class="nome">Repetir o último dia medido</span><span class="trilho"><span style="width:69.1%"></span></span><span class="valor">65%</span></li>
+        <li><span class="nome">Média dos últimos 7 dias</span><span class="trilho"><span style="width:90.4%"></span></span><span class="valor">85%</span></li>
+        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">94%</span></li>
+      </ul>
+      <p class="nota">Precisão dos avisos: 73%, 65%, 62% e 68%, na mesma ordem. Teste com 244 usinas ou conjuntos.</p>
+    </div>
+  </section>
+  <figure class="figura">
+    <div class="rolagem"><img src="/img/figuras/cortes-geracao.webp" loading="lazy" alt="Parte das horas com corte relevante, por hora do dia, de 28 de dezembro de 2025 a 28 de dezembro de 2026."></div>
+    <figcaption>Parte das horas com corte relevante, por hora do dia, de 28 de dezembro de 2025 a 28 de dezembro de 2026.</figcaption>
+  </figure>
+  <section class="dupla limites">
+    <h2>O que ele não faz</h2>
+    <ul><li>Cerca de três em cada dez avisos são alarmes falsos. Em dezembro de 2026, foram quatro em cada dez.</li><li>A energia perdida por usina e dia tem erro de 45% e não deve ser usada como promessa.</li><li>A simulação da bateria não estima o efeito de muitas baterias juntas sobre a rede.</li></ul>
+  </section>
+  <section class="ficha">
+    <div><h2>Dados</h2><ul><li>Dados abertos do ONS: 4,3 milhões de registros horários de 267 usinas ou conjuntos</li><li>Previsões do tempo GFS (NOAA), IFS e AIFS (ECMWF)</li></ul></div>
+    <div><h2>Técnicas</h2><ul><li>Árvores de decisão</li><li>Séries temporais</li><li>Simulação</li></ul></div>
+    <div><h2>Ferramentas</h2><ul><li>Python</li><li>scikit-learn</li><li>Polars</li><li>Streamlit</li></ul></div>
+  </section>
+</div>
+<nav class="faixa vizinhos" aria-label="Outros projetos">
+  <a href="/projetos/contagem-domicilios/"><span>Projeto anterior</span>Contagem de domicílios</a>
+  <a href="/projetos/fila-navios/"><span>Próximo projeto</span>Fila de navios</a>
+</nav>
+</main>
+<footer class="faixa rodape" id="contato">
+  <div>
+    <h2>Contato</h2>
+    <p>O código dos projetos está aberto no GitHub.</p>
+  </div>
+  <ul class="contatos">
+    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
+  </ul>
+  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
+</footer>
+</body>
+</html>

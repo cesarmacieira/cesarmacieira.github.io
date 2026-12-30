@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}{% endblock %}</title>
+<meta name="description" content="{% block descricao %}{% endblock %}">
+<link rel="canonical" href="{{ endereco }}{{ url }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{{ self.titulo() }}">
+<meta property="og:description" content="{{ self.descricao() }}">
+<meta property="og:url" content="{{ endereco }}{{ url }}">
+<meta property="og:image" content="{{ endereco }}{% block imagem %}/img/compartilhar.png{% endblock %}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3bd1">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="faixa topo">
+  <a class="marca" href="/">{{ perfil.nome }}</a>
+  <nav aria-label="Principal">
+    <a href="/projetos/"{% if url.startswith('/projetos') %} aria-current="page"{% endif %}>Projetos</a>
+    {% if tem_trajetoria %}<a href="/trajetoria/"{% if url.startswith('/trajetoria') %} aria-current="page"{% endif %}>Trajetória</a>{% endif %}
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+<main id="conteudo">
+{% block conteudo %}{% endblock %}
+</main>
+<footer class="faixa rodape" id="contato">
+  <div>
+    <h2>Contato</h2>
+    <p>O código dos projetos está aberto no GitHub.</p>
+  </div>
+  <ul class="contatos">
+    {% if perfil.linkedin %}<li><a href="{{ perfil.linkedin }}">LinkedIn</a></li>{% endif %}
+    <li><a href="{{ github }}">GitHub</a></li>
+    {% if perfil.email %}<li><a href="mailto:{{ perfil.email }}">{{ perfil.email }}</a></li>{% endif %}
+  </ul>
+  <p class="assinatura">{{ perfil.nome }}, {{ perfil.cidade }}, {{ ano }}</p>
+</footer>
+{% block script %}{% endblock %}
+</body>
+</html>

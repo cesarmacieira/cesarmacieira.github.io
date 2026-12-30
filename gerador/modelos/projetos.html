@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_cartao.html" import cartao %}
+{% block titulo %}Projetos de {{ perfil.nome }}{% endblock %}
+{% block descricao %}Oito projetos de ciência de dados em energia, logística, varejo, finanças, compras, segurança e cidades, com aplicativo e código abertos.{% endblock %}
+{% block conteudo %}
+<section class="faixa cabeca">
+  <h1>Projetos</h1>
+  <p>Aplicativos abertos, feitos com dados públicos. Cada página traz o problema, o método, o resultado medido e os limites.</p>
+</section>
+<section class="faixa">
+  <div class="filtros" role="group" aria-label="Filtrar por tema">
+    <button type="button" aria-pressed="true" data-filtro="">Todos</button>
+    {% for t in temas %}<button type="button" aria-pressed="false" data-filtro="{{ t }}">{{ t }}</button>{% endfor %}
+  </div>
+  <p id="quantos" class="quantos" role="status">{{ projetos|length }} projetos</p>
+  <ul class="cartoes" id="lista">
+    {% for p in projetos %}{{ cartao(p, 2) }}{% endfor %}
+  </ul>
+</section>
+{% endblock %}
+{% block script %}<script src="/js/filtro.js" defer></script>{% endblock %}

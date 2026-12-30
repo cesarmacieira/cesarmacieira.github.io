@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block titulo %}{{ p.nome }}, por {{ perfil.nome }}{% endblock %}
+{% block descricao %}{{ p.resumo }}{% endblock %}
+{% block conteudo %}
+{% set repo = github ~ "/" ~ p.slug %}
+{% set maximo = p.barras["itens"]|map(attribute=1)|max %}
+<section class="faixa cabeca">
+  <p class="trilha"><a href="/projetos/">Projetos</a> / {{ p.tema }}</p>
+  <h1>{{ p.achado }}</h1>
+  <p>{{ p.nome }}. {{ p.resumo }}</p>
+  <p class="acoes">
+    <a class="botao" href="{{ p.app }}">Abrir o aplicativo</a>
+    <a class="botao vazado" href="{{ repo }}">Código</a>
+    <a class="botao vazado" href="{{ repo }}/blob/main/{{ p.pdf }}">Relatório técnico</a>
+  </p>
+</section>
+<ul class="faixa numeros">
+  {% for n, d in p.numeros %}<li><strong>{{ n }}</strong><span>{{ d }}</span></li>{% endfor %}
+</ul>
+<div class="faixa corpo">
+  <section class="dupla">
+    <h2>O problema</h2>
+    <div>{% for t in p.problema %}<p>{{ t }}</p>{% endfor %}</div>
+  </section>
+  <figure class="captura">
+    <a href="{{ p.app }}"><img src="/img/apps/{{ p.slug }}.webp" width="1440" height="862" alt="Tela inicial do aplicativo {{ p.nome }}"></a>
+    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
+  </figure>
+  <section class="dupla">
+    <h2>Como funciona</h2>
+    <ol class="passos">{% for t, d in p.passos %}<li><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ol>
+  </section>
+  <section class="dupla">
+    <h2>O resultado</h2>
+    <div>
+      <h3 id="barras-titulo">{{ p.barras.titulo }}</h3>
+      <p class="leitura">{{ "Quanto menor, melhor." if p.barras.melhor == "menor" else "Quanto maior, melhor." }}</p>
+      <ul class="barras" aria-labelledby="barras-titulo">
+        {% for nome, v in p.barras["itens"] %}
+        <li{% if loop.last %} class="nosso"{% endif %}><span class="nome">{{ nome }}</span><span class="trilho"><span style="width:{{ (v / maximo * 100)|round(1) }}%"></span></span><span class="valor">{{ v|numero }}{{ p.barras.unidade }}</span></li>
+        {% endfor %}
+      </ul>
+      <p class="nota">{{ p.barras.nota }}</p>
+    </div>
+  </section>
+  <figure class="figura">
+    <div class="rolagem"><img src="/img/figuras/{{ p.slug }}.webp" loading="lazy" alt="{{ p.figura }}"></div>
+    <figcaption>{{ p.figura }}</figcaption>
+  </figure>
+  <section class="dupla limites">
+    <h2>O que ele não faz</h2>
+    <ul>{% for t in p.limites %}<li>{{ t }}</li>{% endfor %}</ul>
+  </section>
+  <section class="ficha">
+    <div><h2>Dados</h2><ul>{% for t in p.dados %}<li>{{ t }}</li>{% endfor %}</ul></div>
+    <div><h2>Técnicas</h2><ul>{% for t in p.tecnicas %}<li>{{ t }}</li>{% endfor %}</ul></div>
+    <div><h2>Ferramentas</h2><ul>{% for t in p.ferramentas %}<li>{{ t }}</li>{% endfor %}</ul></div>
+  </section>
+</div>
+<nav class="faixa vizinhos" aria-label="Outros projetos">
+  <a href="/projetos/{{ anterior.slug }}/"><span>Projeto anterior</span>{{ anterior.nome }}</a>
+  <a href="/projetos/{{ proximo.slug }}/"><span>Próximo projeto</span>{{ proximo.nome }}</a>
+</nav>
+{% endblock %}

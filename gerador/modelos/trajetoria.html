@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Trajetória de {{ perfil.nome }}{% endblock %}
+{% block descricao %}Experiência profissional e formação de {{ perfil.nome }}, cientista de dados em {{ perfil.cidade }}.{% endblock %}
+{% block conteudo %}
+<section class="faixa cabeca">
+  <h1>Trajetória</h1>
+  {% for t in perfil.sobre %}<p>{{ t }}</p>{% endfor %}
+</section>
+<div class="faixa corpo">
+  {% if perfil.experiencia %}
+  <section class="dupla">
+    <h2>Experiência</h2>
+    <ol class="linha">
+      {% for e in perfil.experiencia %}
+      <li><p class="periodo">{{ e.periodo }}</p><div><h3>{{ e.cargo }}</h3><p class="onde">{{ e.empresa }}{% if e.local %}, {{ e.local }}{% endif %}</p>
+        {% if e["itens"] %}<ul>{% for i in e["itens"] %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</div></li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+  {% if perfil.formacao %}
+  <section class="dupla">
+    <h2>Formação</h2>
+    <ol class="linha">
+      {% for f in perfil.formacao %}
+      <li><p class="periodo">{{ f.periodo }}</p><div><h3>{{ f.curso }}</h3><p class="onde">{{ f.instituicao }}</p>{% if f.detalhe %}<p>{{ f.detalhe }}</p>{% endif %}</div></li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+  {% for o in perfil.outros %}
+  <section class="dupla"><h2>{{ o.titulo }}</h2><ul>{% for i in o["itens"] %}<li>{{ i }}</li>{% endfor %}</ul></section>
+  {% endfor %}
+</div>
+{% endblock %}

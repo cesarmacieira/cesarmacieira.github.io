@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cesarmacieira.github.io/sitemap.xml
