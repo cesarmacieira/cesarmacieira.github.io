@@ -62,6 +62,7 @@ def principal():
                  anterior=c.PROJETOS[i - 1], proximo=c.PROJETOS[(i + 1) % len(c.PROJETOS)])
     escrever("ia.html", "inteligencia-artificial/index.html")
     escrever("trajetoria.html", "trajetoria/index.html")
+    escrever("publicacoes.html", "publicacoes/index.html")
     escrever("404.html", "404.html")
 
     urls = "".join(f"<url><loc>{c.ENDERECO}{u}</loc></url>" for u in paginas)

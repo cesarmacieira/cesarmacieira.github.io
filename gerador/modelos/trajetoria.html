@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block titulo %}Trajetória de {{ perfil.nome }}{% endblock %}
-{% block descricao %}Experiência profissional, formação, competências e publicações de {{ perfil.nome }}, cientista de dados e IA em {{ perfil.cidade }}.{% endblock %}
+{% block descricao %}Experiência profissional, formação e competências de {{ perfil.nome }}, cientista de dados e IA em {{ perfil.cidade }}.{% endblock %}
 {% macro linha(periodo, titulo, onde, itens=[], url="") %}
 <li><p class="periodo">{{ periodo }}</p><div><h3>{% if url %}<a href="{{ url }}">{{ titulo }}</a>{% else %}{{ titulo }}{% endif %}</h3><p class="onde">{{ onde }}</p>{% if itens %}<ul>{% for i in itens %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</div></li>
 {% endmacro %}
@@ -18,12 +18,20 @@
 </style>
 {% endblock %}
 {% block conteudo %}
-<section class="larg cabeca"><h1>Trajetória</h1><p class="chamada">{{ perfil.sobre|join(" ") }}</p>
+<section class="larg cabeca"><h1>Trajetória</h1>
   <nav class="atalhos-cv" aria-label="Nesta página">
-    <a href="#competencias">Competências</a><a href="#experiencia">Experiência</a>
-    <a href="#formacao">Formação</a><a href="#publicacoes">Publicações</a><a href="#pesquisa">Pesquisa e ensino</a>
+    <a href="#experiencia">Experiência</a><a href="#formacao">Formação</a><a href="#competencias">Competências</a>
   </nav>
 </section>
+<div class="larg estudo">
+  <aside class="ficha" id="formacao" aria-label="Formação">
+    <img class="mini-foto" src="/img/cesar-macieira.jpg" alt="César Macieira" width="112" height="112"><p class="cv"><a href="{{ perfil.orcid }}">ORCID ↗</a> · <a href="{{ perfil.lattes }}">Lattes ↗</a></p><h2>Formação</h2>
+    <dl>{% for f in perfil.formacao %}<div><dt>{{ f.periodo }}</dt><dd><strong>{{ f.curso }}</strong>UFMG</dd></div>{% endfor %}</dl>
+  </aside>
+  <div class="texto">
+    <section id="experiencia"><h2>Experiência</h2><ol class="linhas">{% for e in perfil.experiencia %}{{ linha(e.periodo, e.empresa, e.cargo, e["itens"]) }}{% endfor %}</ol></section>
+  </div>
+</div>
 <section class="larg habilidades" id="competencias">
   <h2>Competências</h2>
   <ul>
@@ -34,15 +42,5 @@
     {% endfor %}
   </ul>
 </section>
-<div class="larg estudo">
-  <aside class="ficha" id="formacao" aria-label="Formação">
-    <img class="mini-foto" src="/img/cesar-macieira.jpg" alt="César Macieira" width="112" height="112"><p class="cv"><a href="{{ perfil.orcid }}">ORCID ↗</a> · <a href="{{ perfil.lattes }}">Lattes ↗</a></p><h2>Formação</h2>
-    <dl>{% for f in perfil.formacao %}<div><dt>{{ f.periodo }}</dt><dd><strong>{{ f.curso }}</strong>UFMG</dd></div>{% endfor %}</dl>
-  </aside>
-  <div class="texto">
-    <section id="experiencia"><h2>Experiência</h2><ol class="linhas">{% for e in perfil.experiencia %}{{ linha(e.periodo, e.empresa, e.cargo, e["itens"]) }}{% endfor %}</ol></section>
-    <section id="publicacoes"><h2>Publicações</h2><ol class="linhas">{% for p in perfil.publicacoes %}{{ linha(p.tipo ~ ", " ~ p.ano, p.titulo, p.onde, [], p.url) }}{% endfor %}</ol></section>
-    <section id="pesquisa"><h2>Pesquisa, ensino e eventos</h2><ol class="linhas">{% for p in perfil.pesquisa %}{{ linha(p.periodo, p.titulo, p.onde) }}{% endfor %}</ol></section>
-  </div>
-</div>
 {% endblock %}
+{% block script %}<script>if(location.hash === "#publicacoes") location.replace("/publicacoes/")</script>{% endblock %}

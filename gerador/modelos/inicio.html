@@ -14,7 +14,7 @@
       <a href="{{ perfil.orcid }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><text x="4" y="17" font-family="Arial" font-size="15" fill="#020d19">iD</text></svg>ORCID</a>
       <a href="{{ perfil.lattes }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8 12 3l11 5-11 5zm4 4 7 3 7-3v5q-7 5-14 0zm16-2h1.5v8H21z"/></svg>Lattes</a>
     </div>
-    <a class="trajeto" href="/trajetoria/"><span aria-hidden="true">↓</span> Conheça minha trajetória</a>
+    <a class="trajeto" href="/trajetoria/">Conheça minha trajetória <span aria-hidden="true">→</span></a>
   </div>
   <figure class="retrato">
     <img class="onda" src="/img/onda.svg" alt="">
@@ -25,14 +25,20 @@
   <div><p class="sobretitulo">Pesquisa</p><h2>Publicações</h2><a class="seguir" href="{{ perfil.orcid }}">Meu perfil no ORCID ↗</a></div>
   <div class="leituras">
     {% for p in perfil.publicacoes[:3] %}<a href="{{ p.url }}"><small>{{ p.onde.split('al. ')[-1].split(',')[0] }} · {{ p.ano }}</small>{{ p.titulo }}</a>{% endfor %}
-    <a class="seguir" href="/trajetoria/#publicacoes">Outras publicações →</a>
+    <a class="seguir" href="/publicacoes/">Outras publicações →</a>
   </div>
 </section>
-<section class="larg bloco-bio selecao">
-  <div><p class="sobretitulo">Na prática</p><h2>Projetos selecionados</h2><a class="seguir" href="/projetos/">Ver todos os projetos →</a></div>
-  <div class="leituras">{% for slug in destaques[:3] %}{% set p = por_slug[slug] %}
-    <a href="/projetos/{{ slug }}/"><small>{{ p.tema }}</small>{{ p.nome }}</a>
-  {% endfor %}</div>
+<section class="larg vitrine">
+  <div><h2>Projetos</h2><a href="/projetos/">Ver todos os projetos →</a></div>
+  <ul>
+    {% for slug in ['chat-inteligente','contagem-domicilios','promocoes-margem','deteccao-epi','cortes-geracao'] %}
+    {% set p = por_slug[slug] %}
+    <li><a href="/projetos/{{ slug }}/">
+      <img src="/img/apps/{{ slug }}-p.webp" alt="" loading="lazy">
+      <small>{{ p.tema }}</small><h3>{{ p.nome }}</h3>
+    </a></li>
+    {% endfor %}
+  </ul>
 </section>
 <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Person","name":perfil.nome,"url":endereco,"image":endereco~"/img/cesar-macieira.jpg","jobTitle":perfil.cargo,"sameAs":[perfil.linkedin,github,perfil.orcid,perfil.lattes],"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidade Federal de Minas Gerais"}}|tojson }}</script>
 {% endblock %}

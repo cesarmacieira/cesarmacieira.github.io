@@ -28,7 +28,7 @@
     <nav aria-label="Principal">
       <a href="/"{% if url == '/' %} aria-current="page"{% endif %}>Sobre</a>
       <a href="/trajetoria/"{% if url.startswith('/trajetoria') %} aria-current="page"{% endif %}>Trajetória</a>
-      <a href="/trajetoria/#publicacoes">Publicações</a>
+      <a href="/publicacoes/"{% if url.startswith('/publicacoes') %} aria-current="page"{% endif %}>Publicações</a>
       <a href="/projetos/"{% if url.startswith('/projetos') %} aria-current="page"{% endif %}>Projetos</a>
       <a href="/inteligencia-artificial/"{% if url.startswith('/inteligencia') %} aria-current="page"{% endif %}><span>Métodos<span class="sufixo"> de IA</span></span></a>
     </nav>

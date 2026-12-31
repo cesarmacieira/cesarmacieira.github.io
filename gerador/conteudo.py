@@ -60,6 +60,19 @@ PERFIL = {
     ],
     # participação como coautor; "url" é opcional
     "publicacoes": [
+        {"tipo": "Artigo", "ano": "2026", "titulo": "Performance of Large Language Model-Based Chatbots in Primary Health Care Teleconsultations: A Comparison Between Human and Artificial Intelligence-Generated Responses", "onde": "Telemedicine and e-Health", "url": "https://doi.org/10.1177/15305627261471706"},
+        {"tipo": "Artigo", "ano": "2026", "titulo": "Incorporação de tecnologias de informação e comunicação e estruturação da atenção primária à saúde no Brasil", "onde": "Cadernos de Saúde Pública, 42", "url": "https://www.scielosp.org/article/csp/2026.v42suppl2/e00235925/pt/"},
+        {"tipo": "Artigo", "ano": "2026", "titulo": "Organização das ações de imunização na Atenção Primária à Saúde e sua associação com a hesitação vacinal", "onde": "Ciência & Saúde Coletiva, 31", "url": "https://pubmed.ncbi.nlm.nih.gov/43209723/"},
+        {"tipo": "Artigo", "ano": "2026", "titulo": "Assessing the Quality of Telehealth Services in Latin America Using ISO/TS 13131: 2021", "onde": "Telemedicine and e-Health", "url": "https://doi.org/10.1177/15305627261443158"},
+        {"tipo": "Artigo", "ano": "2025", "titulo": "Association between hospitalisations for ambulatory care-sensitive conditions and primary healthcare physician specialisation: a longitudinal ecological study in Belo Horizonte, Brazil", "onde": "BMJ Open, 15", "url": "https://doi.org/10.1136/bmjopen-2024-086694"},
+        {"tipo": "Artigo", "ano": "2025", "titulo": "Adjuvant hyperbaric oxygen therapy reduces the duration of sporotrichosis treatment", "onde": "PLOS Neglected Tropical Diseases, 19", "url": "https://doi.org/10.1371/journal.pntd.0013659"},
+        {"tipo": "Artigo", "ano": "2025", "titulo": "Determinantes da força da atenção primária à saúde nas capitais brasileiras: um modelo de equações estruturais", "onde": "Revista Gestão & Tecnologia, 25", "url": "https://revistagt.fpl.emnuvens.com.br/get/article/view/3146"},
+        {"tipo": "Artigo", "ano": "2023", "titulo": "Associação entre internações por condições sensíveis e qualidade da atenção primária", "onde": "Revista de Saúde Pública, 57", "url": "https://www.scielo.br/j/rsp/a/m45SpHRM9DVpgkndNDZBsxm/?lang=pt"},
+        {"tipo": "Artigo", "ano": "2023", "titulo": "Use of Telehealth Resources in Primary Care and Its Association with Facing the COVID-19 Pandemic in Minas Gerais, Brazil", "onde": "Telemedicine and e-Health, 29", "url": "https://doi.org/10.1089/tmj.2022.0441"},
+        {"tipo": "Artigo", "ano": "2022", "titulo": "Qualidade dos componentes pré-hospitalares fixos da Rede de Urgência e Emergência no Brasil: um estudo a partir de dados do PMAQ-AB e PNASS", "onde": "Cadernos de Saúde Pública, 38", "url": "https://www.scielosp.org/article/csp/2022.v38n8/e00009922/pt/"},
+        {"tipo": "Capítulo", "ano": "2025", "titulo": "Saúde Digital e Inovações Tecnológicas nas UBS brasileiras", "onde": "Panorama da APS no SUS, Censo Nacional das UBS", "url": "https://cee.fiocruz.br/wp-content/uploads/2026/10/ebook_Panorama-da-APS-no-SUS-Censo-Nacional-das-UBS-2024.pdf#page=71"},
+        {"tipo": "Pós-graduação", "ano": "2026", "titulo": "Inferência em modelos geográficos de múltiplos clusters", "onde": "Tese de doutorado em Estatística, UFMG", "url": "https://repositorio.ufmg.br/items/943b34cf-9e6b-4ba1-a2fb-692dc67012ab"},
+        {"tipo": "Pós-graduação", "ano": "2021", "titulo": "Estimação em modelos de redes de afinidade", "onde": "Dissertação de mestrado em Estatística, UFMG", "url": "https://repositorio.ufmg.br/items/4af5a316-8fcc-4982-a10c-4bbff6bf16e8"},
         {"tipo": "Artigo", "ano": "2025", "titulo": "Estrutura da Atenção Primária à Saúde e as coberturas vacinais nos municípios brasileiros",
          "onde": "Revista de Saúde Pública, v. 59, e12.", "url": "https://doi.org/10.11606/s1518-8787.2025059006279"},
         {"tipo": "Artigo", "ano": "2022", "titulo": "Avaliação da coordenação do cuidado na atenção primária à saúde: comparando o PMAQ-AB (Brasil) e referências internacionais",
@@ -76,14 +89,44 @@ PERFIL = {
          "onde": "LOPES, Érica A. S. et al.", "url": ""},
     ],
     "competencias": [
+        ("Ciência de dados", [
+            "Análise exploratória, qualidade dos dados e tratamento de valores ausentes",
+            "Engenharia e seleção de variáveis, balanceamento de classes e prevenção de vazamento de dados",
+            "Interpretação de modelos com SHAP e gráficos de dependência parcial",
+        ]),
+        ("Modelagem estatística", [
+            "Inferência clássica e bayesiana, máxima verossimilhança e métodos de Monte Carlo",
+            "Modelos lineares generalizados, hierárquicos e de efeitos mistos",
+            "Análise multivariada, análise fatorial e equações estruturais",
+        ]),
+        ("Experimentação e testes A/B", [
+            "Desenho de experimentos, randomização e definição de métricas",
+            "Poder estatístico, tamanho de amostra e efeito mínimo detectável",
+            "Testes de hipóteses, comparações múltiplas e inferência causal",
+        ]),
+        ("Clusterização e redução de dimensionalidade", [
+            "K-means, agrupamento hierárquico e misturas gaussianas",
+            "DBSCAN, HDBSCAN e avaliação de grupos por silhueta e estabilidade",
+            "Componentes principais (PCA), t-SNE e UMAP",
+        ]),
+        ("Busca semântica e RAG", [
+            "Segmentação de documentos, embeddings e bancos de dados vetoriais",
+            "Busca híbrida, reordenação de resultados e geração aumentada por recuperação (RAG)",
+            "Avaliação da recuperação e da fidelidade das respostas às fontes",
+        ]),
+        ("Agentes e ajuste de LLMs", [
+            "Engenharia de prompts, saídas estruturadas e chamadas de funções",
+            "Orquestração de agentes e ferramentas com LangChain e LlamaIndex",
+            "Ajuste fino com LoRA e QLoRA, quantização e avaliação de respostas",
+        ]),
         ("Aprendizado de máquina", [
             "Classificação, regressão, detecção de anomalias e combinação de modelos",
             "Árvores de decisão, Random Forest, Extra Trees e gradient boosting",
             "scikit-learn, XGBoost, LightGBM e CatBoost",
         ]),
         ("Redes neurais e aprendizado profundo", [
-            "Redes convolucionais (CNN) e residuais",
-            "Transformers, atenção multicabeça e embeddings",
+            "Perceptrons multicamadas, redes convolucionais (CNN), residuais e autoencoders",
+            "Redes recorrentes (LSTM e GRU), Transformers, atenção multicabeça e embeddings",
             "Treinamento e ajuste fino com PyTorch e TorchVision",
         ]),
         ("Visão computacional", [
@@ -133,7 +176,7 @@ PERFIL = {
         ]),
         ("Nuvem e implantação de modelos", [
             "Azure e Databricks",
-            "Docker, Git e GitHub",
+            "Docker, Git, GitHub, versionamento de modelos e monitoramento de deriva",
             "Exportação de modelos em ONNX e inferência com ONNX Runtime",
         ]),
     ],

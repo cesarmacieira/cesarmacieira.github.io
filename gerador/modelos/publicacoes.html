@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Publicações de {{ perfil.nome }}{% endblock %}
+{% block descricao %}Artigos científicos, capítulos de livros, tese, dissertação e resumos de {{ perfil.nome }}.{% endblock %}
+{% block conteudo %}
+<header class="larg cabeca">
+  <h1>Publicações</h1>
+  <p><a href="https://scholar.google.com.br/scholar?hl=pt-BR&amp;q=author%3A%22C%C3%A9sar+Macieira%22">Buscar no Google Acadêmico ↗</a> · <a href="{{ perfil.orcid }}">ORCID ↗</a></p>
+</header>
+{% for tipo, nome in [('Artigo','Artigos'), ('Capítulo','Capítulos de livros'), ('Pós-graduação','Tese e dissertação'), ('Resumo','Resumos em congressos')] %}
+<section class="larg bibliografia">
+  <h2>{{ nome }}</h2>
+  <ol class="linhas">
+    {% for p in perfil.publicacoes|selectattr('tipo','equalto',tipo)|sort(attribute='ano', reverse=true) %}
+    <li><p class="periodo">{{ p.ano }}</p><div>
+      <h3>{% if p.url %}<a href="{{ p.url }}">{{ p.titulo }}</a>{% else %}{{ p.titulo }}{% endif %}</h3>
+      <p class="onde">{{ p.onde }}</p>
+    </div></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
+{% endblock %}
