@@ -1,11 +1,10 @@
 {% macro cartao(p, nivel=3) %}
-<li class="cartao" data-tema="{{ p.tema }}">
-  <a href="/projetos/{{ p.slug }}/">
-    <img src="/img/apps/{{ p.slug }}-p.webp" width="720" height="431" loading="lazy" alt="">
-    <p class="tema">{{ p.tema }}</p>
-    <h{{ nivel }}>{{ p.achado }}</h{{ nivel }}>
-    <p class="resumo">{{ p.resumo }}</p>
-    <p class="medida"><strong>{{ p.numeros[0][0] }}</strong> <span>{{ p.numeros[0][1] }}</span></p>
-  </a>
+<li class="cartao" data-tecnicas="{{ p.tecnicas|join('|') }}" data-ferramentas="{{ p.ferramentas|join('|') }}">
+  <a class="tela" href="/projetos/{{ p.slug }}/" tabindex="-1" aria-hidden="true"><img src="/img/apps/{{ p.slug }}-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">{{ p.tema }}</p><h{{ nivel }}><a href="/projetos/{{ p.slug }}/">{{ p.nome }}</a></h{{ nivel }}><p>{{ p.achado }}</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>{{ p.ficha.metrica }}</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>{{ p.ficha.modelos[:3]|map(attribute=0)|join("; ") }}</p>
+  <p class="linha-ficha"><span>Dados</span>{{ p.ficha.volume }}</p>
+  <ul class="etiquetas" aria-label="Tecnologias">{% for f in p.ferramentas if f != "Python" %}{% if loop.index <= 5 %}<li>{{ f }}</li>{% endif %}{% endfor %}</ul>
 </li>
 {% endmacro %}

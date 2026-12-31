@@ -1,21 +1,21 @@
 {% extends "base.html" %}
 {% from "_cartao.html" import cartao %}
 {% block titulo %}Projetos de {{ perfil.nome }}{% endblock %}
-{% block descricao %}Projetos de ciência de dados e inteligência artificial em energia, logística, varejo, finanças, segurança, agropecuária e cidades, com código aberto.{% endblock %}
+{% block descricao %}Projetos de ciência de dados e inteligência artificial, com filtro por técnica e tecnologia. Cada um traz modelos, dados, validação e resultado.{% endblock %}
 {% block conteudo %}
-<section class="faixa cabeca">
-  <h1>Projetos</h1>
-  <p>Feitos com dados públicos e código aberto, oito deles com aplicativo no ar. Cada página traz o problema, o método, o resultado medido e os limites.</p>
-</section>
-<section class="faixa">
-  <div class="filtros" role="group" aria-label="Filtrar por tema">
-    <button type="button" aria-pressed="true" data-filtro="">Todos</button>
-    {% for t in temas %}<button type="button" aria-pressed="false" data-filtro="{{ t }}">{{ t }}</button>{% endfor %}
+<section class="larg cabeca"><h1>Projetos</h1><p class="chamada">Filtre pela técnica ou pela tecnologia para ver onde e como cada uma foi usada.</p></section>
+<section class="larg secao junto">
+  <div class="filtros">
+    <div role="group" aria-label="Filtrar por técnica" class="botoes">
+      <button type="button" aria-pressed="true" data-tecnica="">Todas as técnicas</button>
+      {% for t in tecnicas %}<button type="button" aria-pressed="false" data-tecnica="{{ t }}">{{ t }}</button>{% endfor %}
+    </div>
+    <label for="tecnologia">Tecnologia
+      <select id="tecnologia"><option value="">Todas</option>{% for g, itens in pilha %}<optgroup label="{{ g }}">{% for f, n in itens %}<option value="{{ f }}">{{ f }} ({{ n }})</option>{% endfor %}</optgroup>{% endfor %}</select></label>
   </div>
   <p id="quantos" class="quantos" role="status">{{ projetos|length }} projetos</p>
-  <ul class="cartoes" id="lista">
-    {% for p in projetos %}{{ cartao(p, 2) }}{% endfor %}
-  </ul>
+  <div id="vazio" class="vazio" hidden><p>Nenhum projeto junta essa técnica com essa tecnologia.</p><button type="button" id="limpar" class="botao">Limpar filtros</button></div>
+  <ul class="cartoes" id="lista">{% for p in projetos %}{{ cartao(p, 2) }}{% endfor %}</ul>
 </section>
 {% endblock %}
-{% block script %}<script src="/js/filtro.js" defer></script>{% endblock %}
+{% block script %}<script src="/js/filtro.js?v={{ versao }}" defer></script>{% endblock %}

@@ -4,163 +4,165 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projetos de César Macieira</title>
-<meta name="description" content="Projetos de ciência de dados e inteligência artificial em energia, logística, varejo, finanças, segurança, agropecuária e cidades, com código aberto.">
+<meta name="description" content="Projetos de ciência de dados e inteligência artificial, com filtro por técnica e tecnologia. Cada um traz modelos, dados, validação e resultado.">
 <link rel="canonical" href="https://cesarmacieira.github.io/projetos/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Projetos de César Macieira">
-<meta property="og:description" content="Projetos de ciência de dados e inteligência artificial em energia, logística, varejo, finanças, segurança, agropecuária e cidades, com código aberto.">
+<meta property="og:description" content="Projetos de ciência de dados e inteligência artificial, com filtro por técnica e tecnologia. Cada um traz modelos, dados, validação e resultado.">
 <meta property="og:url" content="https://cesarmacieira.github.io/projetos/">
 <meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d3bd1">
+<meta name="theme-color" content="#0a4f57">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=c4f7806c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a4dc65ea">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
-<header class="faixa topo">
-  <a class="marca" href="/">César Macieira</a>
-  <nav aria-label="Principal">
-    <a href="/projetos/" aria-current="page">Projetos</a>
-    <a href="/inteligencia-artificial/"><span class="longo">Inteligência artificial</span><abbr class="curto" title="Inteligência artificial">IA</abbr></a>
-<a href="/trajetoria/">Trajetória</a>    <a href="#contato">Contato</a>
-  </nav>
+<header class="topo">
+  <div class="larg">
+    <a class="marca" href="/">César Macieira</a>
+    <nav aria-label="Principal">
+      <a href="/projetos/" aria-current="page">Projetos</a>
+      <a href="/inteligencia-artificial/">Métodos de IA</a>
+      <a href="/trajetoria/">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
 </header>
 <main id="conteudo">
-<section class="faixa cabeca">
-  <h1>Projetos</h1>
-  <p>Feitos com dados públicos e código aberto, oito deles com aplicativo no ar. Cada página traz o problema, o método, o resultado medido e os limites.</p>
-</section>
-<section class="faixa">
-  <div class="filtros" role="group" aria-label="Filtrar por tema">
-    <button type="button" aria-pressed="true" data-filtro="">Todos</button>
-<button type="button" aria-pressed="false" data-filtro="Agropecuária">Agropecuária</button><button type="button" aria-pressed="false" data-filtro="Cidades">Cidades</button><button type="button" aria-pressed="false" data-filtro="Clientes">Clientes</button><button type="button" aria-pressed="false" data-filtro="Compras">Compras</button><button type="button" aria-pressed="false" data-filtro="Consumo">Consumo</button><button type="button" aria-pressed="false" data-filtro="Energia">Energia</button><button type="button" aria-pressed="false" data-filtro="Finanças">Finanças</button><button type="button" aria-pressed="false" data-filtro="Logística">Logística</button><button type="button" aria-pressed="false" data-filtro="Segurança do trabalho">Segurança do trabalho</button><button type="button" aria-pressed="false" data-filtro="Varejo e alimentos">Varejo e alimentos</button>  </div>
-  <p id="quantos" class="quantos" role="status">12 projetos</p>
-  <ul class="cartoes" id="lista">
-<li class="cartao" data-tema="Cidades">
-  <a href="/projetos/contagem-domicilios/">
-    <img src="/img/apps/contagem-domicilios-p.webp" width="720" height="431" loading="lazy" alt="">
-    <p class="tema">Cidades</p>
-    <h2>Quantos domicílios há em cada parte da cidade, entre um Censo e outro</h2>
-    <p class="resumo">Estima os domicílios em quadrados de 200 m com imagens de satélite, ligações de energia e Censos.</p>
-    <p class="medida"><strong>8,4%</strong> <span>de erro em quadrados de 1 km, em seis cidades reservadas para a prova</span></p>
-  </a>
+<section class="larg cabeca"><h1>Projetos</h1><p class="chamada">Filtre pela técnica ou pela tecnologia para ver onde e como cada uma foi usada.</p></section>
+<section class="larg secao junto">
+  <div class="filtros">
+    <div role="group" aria-label="Filtrar por técnica" class="botoes">
+      <button type="button" aria-pressed="true" data-tecnica="">Todas as técnicas</button>
+<button type="button" aria-pressed="false" data-tecnica="Árvores de decisão">Árvores de decisão</button><button type="button" aria-pressed="false" data-tecnica="Redes neurais">Redes neurais</button><button type="button" aria-pressed="false" data-tecnica="Séries temporais">Séries temporais</button><button type="button" aria-pressed="false" data-tecnica="Otimização e decisão">Otimização e decisão</button><button type="button" aria-pressed="false" data-tecnica="Simulação">Simulação</button><button type="button" aria-pressed="false" data-tecnica="Visão computacional">Visão computacional</button><button type="button" aria-pressed="false" data-tecnica="Análise de sobrevivência">Análise de sobrevivência</button><button type="button" aria-pressed="false" data-tecnica="Dados geográficos">Dados geográficos</button><button type="button" aria-pressed="false" data-tecnica="Detecção de anomalias">Detecção de anomalias</button><button type="button" aria-pressed="false" data-tecnica="Modelos de linguagem">Modelos de linguagem</button>    </div>
+    <label for="tecnologia">Tecnologia
+      <select id="tecnologia"><option value="">Todas</option><optgroup label="Modelagem"><option value="PyTorch">PyTorch (7)</option><option value="LightGBM">LightGBM (6)</option><option value="scikit-learn">scikit-learn (5)</option><option value="SciPy">SciPy (3)</option><option value="XGBoost">XGBoost (2)</option><option value="CatBoost">CatBoost (1)</option><option value="lifelines">lifelines (1)</option><option value="Numba">Numba (1)</option></optgroup><optgroup label="Imagem e linguagem"><option value="ONNX">ONNX (2)</option><option value="OpenCV">OpenCV (2)</option><option value="Albumentations">Albumentations (1)</option><option value="Groq">Groq (1)</option><option value="Ollama">Ollama (1)</option><option value="RF-DETR">RF-DETR (1)</option><option value="Ultralytics YOLO">Ultralytics YOLO (1)</option></optgroup><optgroup label="Dados"><option value="Python">Python (13)</option><option value="pandas">pandas (8)</option><option value="Polars">Polars (3)</option><option value="GeoPandas">GeoPandas (2)</option><option value="DuckDB">DuckDB (1)</option><option value="ecCodes">ecCodes (1)</option><option value="Rasterio">Rasterio (1)</option><option value="sqlglot">sqlglot (1)</option><option value="SQLite">SQLite (1)</option></optgroup><optgroup label="Aplicativos"><option value="Streamlit">Streamlit (11)</option><option value="Plotly">Plotly (8)</option><option value="Docker">Docker (1)</option><option value="PyDeck">PyDeck (1)</option></optgroup></select></label>
+  </div>
+  <p id="quantos" class="quantos" role="status">13 projetos</p>
+  <div id="vazio" class="vazio" hidden><p>Nenhum projeto junta essa técnica com essa tecnologia.</p><button type="button" id="limpar" class="botao">Limpar filtros</button></div>
+  <ul class="cartoes" id="lista"><li class="cartao" data-tecnicas="Árvores de decisão|Redes neurais|Visão computacional|Dados geográficos" data-ferramentas="Python|LightGBM|PyTorch|scikit-learn|GeoPandas|Rasterio|SciPy|pandas|PyDeck|Plotly|Streamlit">
+  <a class="tela" href="/projetos/contagem-domicilios/" tabindex="-1" aria-hidden="true"><img src="/img/apps/contagem-domicilios-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">Cidades</p><h2><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a></h2><p>Quantos domicílios há em cada parte da cidade, entre um Censo e outro</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>WAPE de 8,4% por km²</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>LightGBM com perda de Poisson; LightGBM com erro absoluto; Rede convolucional em PyTorch</p>
+  <p class="linha-ficha"><span>Dados</span>575.637 quadrados de 200 m e 11 milhões de domicílios</p>
+  <ul class="etiquetas" aria-label="Tecnologias"><li>LightGBM</li><li>PyTorch</li><li>scikit-learn</li><li>GeoPandas</li><li>Rasterio</li></ul>
 </li>
-<li class="cartao" data-tema="Energia">
-  <a href="/projetos/cortes-geracao/">
-    <img src="/img/apps/cortes-geracao-p.webp" width="720" height="431" loading="lazy" alt="">
-    <p class="tema">Energia</p>
-    <h2>Em que horas de amanhã a usina eólica ou solar deve ser limitada</h2>
-    <p class="resumo">Avisa na véspera as horas de corte de cada usina e calcula quanto da energia uma bateria recuperaria.</p>
-    <p class="medida"><strong>94%</strong> <span>das horas com corte foram avisadas na véspera</span></p>
-  </a>
+<li class="cartao" data-tecnicas="Árvores de decisão|Séries temporais|Simulação" data-ferramentas="Python|scikit-learn|Polars|pandas|ecCodes|Plotly|Streamlit">
+  <a class="tela" href="/projetos/cortes-geracao/" tabindex="-1" aria-hidden="true"><img src="/img/apps/cortes-geracao-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">Energia</p><h2><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a></h2><p>Em que horas de amanhã a usina eólica ou solar deve ser limitada</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>Precisão de 68% e recall de 94%</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>Classificador de reforço de gradiente; Regressor da energia cortada; Regressor da geração possível</p>
+  <p class="linha-ficha"><span>Dados</span>4,3 milhões de registros horários de 267 usinas ou conjuntos</p>
+  <ul class="etiquetas" aria-label="Tecnologias"><li>scikit-learn</li><li>Polars</li><li>pandas</li><li>ecCodes</li><li>Plotly</li></ul>
 </li>
-<li class="cartao" data-tema="Logística">
-  <a href="/projetos/fila-navios/">
-    <img src="/img/apps/fila-navios-p.webp" width="720" height="431" loading="lazy" alt="">
-    <p class="tema">Logística</p>
-    <h2>Qual navio atracar primeiro para a fila esperar menos</h2>
-    <p class="resumo">Prevê quantas horas cada navio vai ocupar o berço e sugere a ordem de atracação com menor espera.</p>
-    <p class="medida"><strong>−17,7%</strong> <span>de espera média na simulação de 12 portos</span></p>
-  </a>
+<li class="cartao" data-tecnicas="Árvores de decisão|Otimização e decisão|Simulação" data-ferramentas="Python|LightGBM|Numba|Polars|Plotly|Streamlit">
+  <a class="tela" href="/projetos/fila-navios/" tabindex="-1" aria-hidden="true"><img src="/img/apps/fila-navios-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">Logística</p><h2><a href="/projetos/fila-navios/">Fila de navios</a></h2><p>Qual navio atracar primeiro para a fila esperar menos</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>WAPE de 25,1% nas horas de berço</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>LightGBM com perda de Huber; LightGBM de quantis; Busca local</p>
+  <p class="linha-ficha"><span>Dados</span>226.895 escalas, de 2018 a 2025</p>
+  <ul class="etiquetas" aria-label="Tecnologias"><li>LightGBM</li><li>Numba</li><li>Polars</li><li>Plotly</li><li>Streamlit</li></ul>
 </li>
-<li class="cartao" data-tema="Segurança do trabalho">
-  <a href="/projetos/deteccao-epi/">
-    <img src="/img/apps/deteccao-epi-p.webp" width="720" height="431" loading="lazy" alt="">
-    <p class="tema">Segurança do trabalho</p>
-    <h2>Quem está sem capacete ou sem colete na foto da obra</h2>
-    <p class="resumo">Analisa fotos e vídeos curtos, liga cada equipamento a uma pessoa e aponta a falta só quando ela é visível.</p>
-    <p class="medida"><strong>86%</strong> <span>das fotos com alguma falta foram encontradas</span></p>
-  </a>
+<li class="cartao" data-tecnicas="Visão computacional|Redes neurais" data-ferramentas="Python|PyTorch|RF-DETR|ONNX|OpenCV|Albumentations|Plotly|Streamlit">
+  <a class="tela" href="/projetos/deteccao-epi/" tabindex="-1" aria-hidden="true"><img src="/img/apps/deteccao-epi-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">Segurança do trabalho</p><h2><a href="/projetos/deteccao-epi/">Detecção de EPI</a></h2><p>Quem está sem capacete ou sem colete na foto da obra</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>mAP50 de 0,890</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>RF-DETR Medium; Limiar por classe; Regra de associação</p>
+  <p class="linha-ficha"><span>Dados</span>845 fotos reais e 1.000 sintéticas no treino</p>
+  <ul class="etiquetas" aria-label="Tecnologias"><li>PyTorch</li><li>RF-DETR</li><li>ONNX</li><li>OpenCV</li><li>Albumentations</li></ul>
 </li>
-<li class="cartao" data-tema="Varejo e alimentos">
-  <a href="/projetos/producao-padaria/">
-    <img src="/img/apps/producao-padaria-p.webp" width="720" height="431" loading="lazy" alt="">
-    <p class="tema">Varejo e alimentos</p>
-    <h2>Quanto a padaria deve produzir de cada item no próximo dia</h2>
-    <p class="resumo">Lê as vendas da loja e indica a quantidade de cada item, com a sobra e a falta esperadas.</p>
-    <p class="medida"><strong>−26%</strong> <span>de sobra na rede de 35 lojas, com a mesma falta</span></p>
-  </a>
+<li class="cartao" data-tecnicas="Árvores de decisão|Redes neurais|Séries temporais|Otimização e decisão" data-ferramentas="Python|LightGBM|PyTorch|scikit-learn|pandas|Plotly|Streamlit">
+  <a class="tela" href="/projetos/producao-padaria/" tabindex="-1" aria-hidden="true"><img src="/img/apps/producao-padaria-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">Varejo e alimentos</p><h2><a href="/projetos/producao-padaria/">Fornada de amanhã</a></h2><p>Quanto a padaria deve produzir de cada item no próximo dia</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>WAPE de 18,1% por item e dia</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>LightGBM com erro absoluto; Rede neural residual; Ajuste à loja</p>
+  <p class="linha-ficha"><span>Dados</span>13,2 milhões de unidades vendidas em 37 lojas</p>
+  <ul class="etiquetas" aria-label="Tecnologias"><li>LightGBM</li><li>PyTorch</li><li>scikit-learn</li><li>pandas</li><li>Plotly</li></ul>
 </li>
-<li class="cartao" data-tema="Finanças">
-  <a href="/projetos/previsao-pagamentos/">
-    <img src="/img/apps/previsao-pagamentos-p.webp" width="720" height="431" loading="lazy" alt="">
-    <p class="tema">Finanças</p>
-    <h2>Quando cada fatura em aberto deve ser paga e quanto entra no caixa</h2>
-    <p class="resumo">Prevê a data de cada pagamento, o caixa das próximas quatro semanas e a ordem de cobrança.</p>
-    <p class="medida"><strong>2,6%</strong> <span>de erro no caixa da semana seguinte, contra 5,2% pelo vencimento</span></p>
-  </a>
+<li class="cartao" data-tecnicas="Árvores de decisão|Séries temporais|Análise de sobrevivência" data-ferramentas="Python|XGBoost|LightGBM|CatBoost|PyTorch|pandas|Plotly|Streamlit">
+  <a class="tela" href="/projetos/previsao-pagamentos/" tabindex="-1" aria-hidden="true"><img src="/img/apps/previsao-pagamentos-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">Finanças</p><h2><a href="/projetos/previsao-pagamentos/">Quando vão pagar</a></h2><p>Quando cada fatura em aberto deve ser paga e quanto entra no caixa</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>2,6% de erro no caixa semanal</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>XGBoost em tempo discreto; Comparação de métodos; Modelo de cada empresa</p>
+  <p class="linha-ficha"><span>Dados</span>39.158 faturas de 1.056 clientes</p>
+  <ul class="etiquetas" aria-label="Tecnologias"><li>XGBoost</li><li>LightGBM</li><li>CatBoost</li><li>PyTorch</li><li>pandas</li></ul>
 </li>
-<li class="cartao" data-tema="Varejo e alimentos">
-  <a href="/projetos/promocoes-margem/">
-    <img src="/img/apps/promocoes-margem-p.webp" width="720" height="431" loading="lazy" alt="">
-    <p class="tema">Varejo e alimentos</p>
-    <h2>A promoção vendeu mais, mas deu lucro?</h2>
-    <p class="resumo">Estima o que seria vendido sem o desconto, faz a conta da margem e simula campanhas antes do lançamento.</p>
-    <p class="medida"><strong>18,2%</strong> <span>de erro na venda sem desconto, contra 30,3% da média de 8 semanas</span></p>
-  </a>
+<li class="cartao" data-tecnicas="Árvores de decisão|Redes neurais|Séries temporais|Simulação" data-ferramentas="Python|LightGBM|PyTorch|ONNX|Polars|SciPy|Plotly|Streamlit">
+  <a class="tela" href="/projetos/promocoes-margem/" tabindex="-1" aria-hidden="true"><img src="/img/apps/promocoes-margem-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">Varejo e alimentos</p><h2><a href="/projetos/promocoes-margem/">Conta da promoção</a></h2><p>A promoção vendeu mais, mas deu lucro?</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>WAPE de 18,2% na venda sem desconto</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>Rede neural com atenção; LightGBM com restrição; Média ponderada</p>
+  <p class="linha-ficha"><span>Dados</span>7,9 milhões de registros e 87.653 promoções</p>
+  <ul class="etiquetas" aria-label="Tecnologias"><li>LightGBM</li><li>PyTorch</li><li>ONNX</li><li>Polars</li><li>SciPy</li></ul>
 </li>
-<li class="cartao" data-tema="Compras">
-  <a href="/projetos/auditoria-precos/">
-    <img src="/img/apps/auditoria-precos-p.webp" width="720" height="431" loading="lazy" alt="">
-    <p class="tema">Compras</p>
-    <h2>Quais compras saíram caras e o que negociar primeiro</h2>
-    <p class="resumo">Calcula o preço esperado de cada compra, define um limite por item e lista o que vale renegociar.</p>
-    <p class="medida"><strong>62%</strong> <span>dos sobrepreços de 20% encontrados em itens de preço instável, contra 16% pelo último preço</span></p>
-  </a>
+<li class="cartao" data-tecnicas="Árvores de decisão|Redes neurais|Detecção de anomalias" data-ferramentas="Python|LightGBM|PyTorch|scikit-learn|pandas|Plotly|Streamlit">
+  <a class="tela" href="/projetos/auditoria-precos/" tabindex="-1" aria-hidden="true"><img src="/img/apps/auditoria-precos-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">Compras</p><h2><a href="/projetos/auditoria-precos/">Auditoria de preços</a></h2><p>Quais compras saíram caras e o que negociar primeiro</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>62% dos sobrepreços encontrados</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>LightGBM do preço esperado; LightGBM do erro típico; Rede neural residual</p>
+  <p class="linha-ficha"><span>Dados</span>93.874 compras repetidas e 30.213 cotações de tubos</p>
+  <ul class="etiquetas" aria-label="Tecnologias"><li>LightGBM</li><li>PyTorch</li><li>scikit-learn</li><li>pandas</li><li>Plotly</li></ul>
 </li>
-<li class="cartao" data-tema="Agropecuária">
-  <a href="/projetos/contagem-gado/">
-    <img src="/img/apps/contagem-gado-p.webp" width="720" height="431" loading="lazy" alt="">
-    <p class="tema">Agropecuária</p>
-    <h2>Quantos animais há na foto do drone ou do curral</h2>
-    <p class="resumo">Encontra e conta bovinos em imagens de drone, câmeras de curral e fotos comuns.</p>
-    <p class="medida"><strong>5,9%</strong> <span>de erro na contagem vista de cima, em instalação</span></p>
-  </a>
+<li class="cartao" data-tecnicas="Modelos de linguagem|Séries temporais|Detecção de anomalias" data-ferramentas="Python|Groq|Ollama|DuckDB|sqlglot|pandas|SciPy|Streamlit|Docker">
+  <a class="tela" href="/projetos/chat-inteligente/" tabindex="-1" aria-hidden="true"><img src="/img/apps/chat-inteligente-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">Indústria</p><h2><a href="/projetos/chat-inteligente/">Chat inteligente</a></h2><p>Perguntar em português e receber a resposta do banco de dados</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>97 séries consultáveis em português</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>Modelo de linguagem; Validação do SQL; Detecção de anomalias</p>
+  <p class="linha-ficha"><span>Dados</span>210.871 registros fictícios, de 2021 a 2026</p>
+  <ul class="etiquetas" aria-label="Tecnologias"><li>Groq</li><li>Ollama</li><li>DuckDB</li><li>sqlglot</li><li>pandas</li></ul>
 </li>
-<li class="cartao" data-tema="Cidades">
-  <a href="/projetos/precos-imoveis-bh-kaggle/">
-    <img src="/img/apps/precos-imoveis-bh-kaggle-p.webp" width="720" height="431" loading="lazy" alt="">
-    <p class="tema">Cidades</p>
-    <h2>Quanto a localização explica do preço de um imóvel em Belo Horizonte</h2>
-    <p class="resumo">Junta anúncios de casas e apartamentos a dados da prefeitura e do IBGE para estimar o preço.</p>
-    <p class="medida"><strong>19,8%</strong> <span>de erro percentual médio no preço anunciado</span></p>
-  </a>
+<li class="cartao" data-tecnicas="Visão computacional|Redes neurais" data-ferramentas="Python|PyTorch|Ultralytics YOLO|OpenCV|Streamlit">
+  <a class="tela" href="/projetos/contagem-gado/" tabindex="-1" aria-hidden="true"><img src="/img/apps/contagem-gado-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">Agropecuária</p><h2><a href="/projetos/contagem-gado/">Contagem de gado</a></h2><p>Quantos animais há na foto do drone ou do curral</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>WAPE de 19,3% e mAP50 de 0,878</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>YOLO11s; Detecção em quadros; Limiar por tipo de imagem</p>
+  <p class="linha-ficha"><span>Dados</span>6.802 imagens e 28.577 animais marcados</p>
+  <ul class="etiquetas" aria-label="Tecnologias"><li>PyTorch</li><li>Ultralytics YOLO</li><li>OpenCV</li><li>Streamlit</li></ul>
 </li>
-<li class="cartao" data-tema="Clientes">
-  <a href="/projetos/analise-de-sobrevivencia/">
-    <img src="/img/apps/analise-de-sobrevivencia-p.webp" width="720" height="431" loading="lazy" alt="">
-    <p class="tema">Clientes</p>
-    <h2>Quanto tempo um cliente fica antes de cancelar</h2>
-    <p class="resumo">Um guia em português, da definição ao modelo, com clientes de uma empresa de telefonia.</p>
-    <p class="medida"><strong>7.032</strong> <span>clientes acompanhados por até 72 meses</span></p>
-  </a>
+<li class="cartao" data-tecnicas="Árvores de decisão|Dados geográficos" data-ferramentas="Python|scikit-learn|XGBoost|GeoPandas">
+  <a class="tela" href="/projetos/precos-imoveis-bh-kaggle/" tabindex="-1" aria-hidden="true"><img src="/img/apps/precos-imoveis-bh-kaggle-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">Cidades</p><h2><a href="/projetos/precos-imoveis-bh-kaggle/">Preços de imóveis em BH</a></h2><p>Quanto a localização explica do preço de um imóvel em Belo Horizonte</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>MAPE de 19,8% e R² de 0,81</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>Extra Trees; Random Forest; XGBoost</p>
+  <p class="linha-ficha"><span>Dados</span>5.981 anúncios e 19 dados do entorno</p>
+  <ul class="etiquetas" aria-label="Tecnologias"><li>scikit-learn</li><li>XGBoost</li><li>GeoPandas</li></ul>
 </li>
-<li class="cartao" data-tema="Consumo">
-  <a href="/projetos/catalogo-carros/">
-    <img src="/img/apps/catalogo-carros-p.webp" width="720" height="431" loading="lazy" alt="">
-    <p class="tema">Consumo</p>
-    <h2>Qual carro 0 km combina com o que você procura</h2>
-    <p class="resumo">Reúne preços e fichas técnicas e ordena os carros pelo peso que a pessoa dá a cada critério.</p>
-    <p class="medida"><strong>352</strong> <span>versões de carros 0 km na base pública</span></p>
-  </a>
+<li class="cartao" data-tecnicas="Análise de sobrevivência" data-ferramentas="Python|lifelines|pandas">
+  <a class="tela" href="/projetos/analise-de-sobrevivencia/" tabindex="-1" aria-hidden="true"><img src="/img/apps/analise-de-sobrevivencia-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">Clientes</p><h2><a href="/projetos/analise-de-sobrevivencia/">Análise de sobrevivência</a></h2><p>Quanto tempo um cliente fica antes de cancelar</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>Concordância de 0,92</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>Kaplan-Meier; Exponencial, Weibull e log-normal; Cox</p>
+  <p class="linha-ficha"><span>Dados</span>7.032 clientes e 1.869 cancelamentos</p>
+  <ul class="etiquetas" aria-label="Tecnologias"><li>lifelines</li><li>pandas</li></ul>
 </li>
-  </ul>
+<li class="cartao" data-tecnicas="Otimização e decisão" data-ferramentas="Python|SQLite|pandas|Streamlit">
+  <a class="tela" href="/projetos/catalogo-carros/" tabindex="-1" aria-hidden="true"><img src="/img/apps/catalogo-carros-p.webp" width="720" height="431" loading="lazy" alt=""></a>
+  <div class="titulo"><p class="tema">Consumo</p><h2><a href="/projetos/catalogo-carros/">Catálogo de carros 0 km</a></h2><p>Qual carro 0 km combina com o que você procura</p></div>
+  <p class="linha-ficha"><span>Resultado</span><strong><mark>352 versões comparáveis</mark></strong></p>
+  <p class="linha-ficha"><span>Modelos</span>Aderência por pesos; Origem de cada dado</p>
+  <p class="linha-ficha"><span>Dados</span>352 versões de 57 marcas</p>
+  <ul class="etiquetas" aria-label="Tecnologias"><li>SQLite</li><li>pandas</li><li>Streamlit</li></ul>
+</li>
+</ul>
 </section>
 </main>
-<footer class="faixa rodape" id="contato">
-  <div>
-    <h2>Contato</h2>
-    <p>Escreva para conversar sobre projetos, dados e inteligência artificial.</p>
+<footer class="rodape" id="contato">
+  <div class="larg">
+    <div><h2>Contato</h2><p>Projetos, dados e inteligência artificial.</p></div>
+    <ul class="contatos">
+      <li><a href="mailto:macieiracesar@gmail.com"><span>E-mail</span>macieiracesar@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/cesarmacieira/"><span>LinkedIn</span>cesarmacieira</a></li>
+      <li><a href="https://github.com/cesarmacieira"><span>GitHub</span>cesarmacieira</a></li>
+      <li><a href="http://lattes.cnpq.br/5789298041489860"><span>Lattes</span>Currículo acadêmico</a></li>
+    </ul>
+    <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
   </div>
-  <ul class="contatos">
-<li><a href="mailto:macieiracesar@gmail.com">macieiracesar@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cesarmacieira/">LinkedIn</a></li>    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
-<li><a href="http://lattes.cnpq.br/5789298041489860">Lattes</a></li>  </ul>
-  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
 </footer>
-<script src="/js/filtro.js" defer></script></body>
+<script src="/js/filtro.js?v=a4dc65ea" defer></script></body>
 </html>

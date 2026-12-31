@@ -27,7 +27,7 @@
       const n = +(censo ? dados.censo : dados.modelo)[i];
       if (!n) continue;
       ctx.globalAlpha = 0.16 + 0.84 * (n / 9) ** 1.4;
-      ctx.fillStyle = censo ? '#ffffff' : '#ff6a3d';
+      ctx.fillStyle = censo ? '#ffffff' : '#ffc21a';
       ctx.fillRect(x, y, lado * 0.88, lado * 0.88);
     }
     ctx.globalAlpha = 1;

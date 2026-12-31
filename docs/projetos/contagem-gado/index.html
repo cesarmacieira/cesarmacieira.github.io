@@ -13,87 +13,77 @@
 <meta property="og:url" content="https://cesarmacieira.github.io/projetos/contagem-gado/">
 <meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d3bd1">
+<meta name="theme-color" content="#0a4f57">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=c4f7806c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a4dc65ea">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
-<header class="faixa topo">
-  <a class="marca" href="/">César Macieira</a>
-  <nav aria-label="Principal">
-    <a href="/projetos/" aria-current="page">Projetos</a>
-    <a href="/inteligencia-artificial/"><span class="longo">Inteligência artificial</span><abbr class="curto" title="Inteligência artificial">IA</abbr></a>
-<a href="/trajetoria/">Trajetória</a>    <a href="#contato">Contato</a>
-  </nav>
+<header class="topo">
+  <div class="larg">
+    <a class="marca" href="/">César Macieira</a>
+    <nav aria-label="Principal">
+      <a href="/projetos/" aria-current="page">Projetos</a>
+      <a href="/inteligencia-artificial/">Métodos de IA</a>
+      <a href="/trajetoria/">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
 </header>
 <main id="conteudo">
-<section class="faixa cabeca">
+<section class="larg cabeca">
   <p class="trilha"><a href="/projetos/">Projetos</a> / Agropecuária</p>
-  <h1>Quantos animais há na foto do drone ou do curral</h1>
-  <p>Contagem de gado. Encontra e conta bovinos em imagens de drone, câmeras de curral e fotos comuns.</p>
+  <h1>Contagem de gado</h1>
+  <p class="chamada">Quantos animais há na foto do drone ou do curral. Encontra e conta bovinos em imagens de drone, câmeras de curral e fotos comuns.</p>
   <p class="acoes">
-    <a class="botao" href="https://github.com/cesarmacieira/contagem-gado">Código</a>
+    <a class="botao" href="https://github.com/cesarmacieira/contagem-gado">Ver o código</a>
   </p>
 </section>
-<ul class="faixa numeros">
-<li><strong>5,9%</strong><span>de erro na contagem vista de cima, em instalação</span></li><li><strong>19,3%</strong><span>de erro no teste completo, com 1.226 imagens</span></li><li><strong>28.577</strong><span>animais marcados em 6.802 imagens</span></li></ul>
-<div class="faixa corpo">
-  <section class="dupla">
-    <h2>O problema</h2>
-    <div><p>Contar o rebanho a olho é demorado, e os animais se movem e se escondem uns atrás dos outros.</p><p>O projeto treina um único detector com imagens de várias alturas e ângulos e mede o erro em cada situação, porque um número geral esconderia onde ele falha.</p></div>
-  </section>
-  <section class="dupla">
-    <h2>Como funciona</h2>
-    <ol class="passos"><li><h3>Seis tipos de imagem</h3><p>Drone em pasto, três câmeras de instalação, rampa de curral e fotos comuns, todas de bases públicas.</p></li><li><h3>Divisão sem repetição</h3><p>Imagens do mesmo voo, vídeo ou cena ficam no mesmo grupo, para o teste não repetir o treino.</p></li><li><h3>Imagem em pedaços</h3><p>A foto do drone é dividida em quadros de 1.024 pixels, e as marcações repetidas nas bordas são unidas.</p></li><li><h3>Erro por situação</h3><p>A contagem é comparada com a marcação humana em cada tipo de câmera.</p></li></ol>
-  </section>
-  <section class="dupla">
-    <h2>O resultado</h2>
-    <div>
-      <h3 id="barras-titulo">Erro na contagem, por tipo de imagem</h3>
-      <p class="leitura">Quanto menor, melhor.</p>
-      <ul class="barras" aria-labelledby="barras-titulo">
-        <li><span class="nome">Instalação, de cima</span><span class="trilho"><span style="width:15.6%"></span></span><span class="valor">5,9%</span></li>
-        <li><span class="nome">Instalação, de lado</span><span class="trilho"><span style="width:33.2%"></span></span><span class="valor">12,5%</span></li>
-        <li><span class="nome">Rampa de curral</span><span class="trilho"><span style="width:45.4%"></span></span><span class="valor">17,1%</span></li>
-        <li><span class="nome">Instalação, externa</span><span class="trilho"><span style="width:45.9%"></span></span><span class="valor">17,3%</span></li>
-        <li><span class="nome">Drone em pasto</span><span class="trilho"><span style="width:64.7%"></span></span><span class="valor">24,4%</span></li>
-        <li><span class="nome">Fotos comuns</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">37,7%</span></li>
-      </ul>
-      <p class="nota">Erro absoluto percentual ponderado. No total do teste, a contagem ficou 12,3% abaixo da real.</p>
-    </div>
-  </section>
-  <figure class="figura">
-    <div class="rolagem"><img src="/img/figuras/contagem-gado.webp" loading="lazy" alt="Um dos voos em que o modelo foi bem: 56 animais contados, de 57 marcados. Em outros voos do teste, com pasto diferente, ele achou menos da metade. Foto: Institut de l’Elevage e ICAERUS, CC BY 4.0, com marcações acrescentadas."></div>
-    <figcaption>Um dos voos em que o modelo foi bem: 56 animais contados, de 57 marcados. Em outros voos do teste, com pasto diferente, ele achou menos da metade. Foto: Institut de l’Elevage e ICAERUS, CC BY 4.0, com marcações acrescentadas.</figcaption>
-  </figure>
-  <section class="dupla limites">
-    <h2>O que ele não faz</h2>
-    <ul><li>O drone e as fotos comuns tendem a contar menos animais do que há.</li><li>O erro em gado Nelore e em pasto brasileiro ainda não foi medido neste teste.</li><li>Animais debaixo de árvores ou na sombra podem não ser vistos.</li><li>O sistema conta, mas não identifica cada animal.</li></ul>
-  </section>
-  <section class="ficha">
-    <div><h2>Dados</h2><ul><li>Imagens de drone do projeto ICAERUS, no Zenodo</li><li>COLO, com câmeras de instalação leiteira</li><li>CattleEyeView, com vídeos de rampa de curral</li><li>Open Images, com fotos comuns</li></ul></div>
-    <div><h2>Técnicas</h2><ul><li>Visão computacional</li><li>Redes neurais</li></ul></div>
-    <div><h2>Ferramentas</h2><ul><li>Python</li><li>PyTorch</li><li>Ultralytics YOLO</li><li>OpenCV</li><li>Streamlit</li></ul></div>
-  </section>
+<div class="faixa-numeros"><ul class="larg numeros"><li><strong>19,3%</strong><span>de erro na contagem, em 1.226 imagens de teste</span></li><li><strong>5,9%</strong><span>de erro na câmera vista de cima, em instalação</span></li><li><strong>28.577</strong><span>animais marcados em 6.802 imagens</span></li></ul></div>
+<div class="larg estudo">
+  <aside class="ficha" aria-label="Ficha técnica">
+    <h2>Ficha técnica</h2>
+    <dl>
+      <div><dt>Resultado principal</dt><dd><strong>WAPE de 19,3% e mAP50 de 0,878</strong></dd></div>
+      <div><dt>Volume</dt><dd>6.802 imagens e 28.577 animais marcados</dd></div>
+      <div><dt>Técnicas</dt><dd><ul><li><a href="/projetos/?tecnica=Vis%C3%A3o%20computacional">Visão computacional</a></li><li><a href="/projetos/?tecnica=Redes%20neurais">Redes neurais</a></li></ul></dd></div>
+      <div><dt>Tecnologias</dt><dd><ul class="etiquetas"><li><a href="/projetos/?tecnologia=Python">Python</a></li><li><a href="/projetos/?tecnologia=PyTorch">PyTorch</a></li><li><a href="/projetos/?tecnologia=Ultralytics%20YOLO">Ultralytics YOLO</a></li><li><a href="/projetos/?tecnologia=OpenCV">OpenCV</a></li><li><a href="/projetos/?tecnologia=Streamlit">Streamlit</a></li></ul></dd></div>
+      <div><dt>Fontes de dados</dt><dd><ul><li>Imagens de drone do projeto ICAERUS, no Zenodo</li><li>COLO, com câmeras de instalação leiteira</li><li>CattleEyeView, com vídeos de rampa de curral</li><li>Open Images, com fotos comuns</li></ul></dd></div>
+    </dl>
+  </aside>
+  <div class="texto">
+    <section><h2>Problema</h2><p>Contar o rebanho a olho é demorado, e os animais se movem e se escondem uns atrás dos outros.</p><p>O projeto treina um único detector com imagens de várias alturas e ângulos e mede o erro em cada situação, porque um número geral esconderia onde ele falha.</p></section>
+    <section><h2>Modelos e métodos aplicados</h2>
+      <dl class="modelos"><div><dt>YOLO11s</dt><dd>Ajustado em 60 épocas para uma classe, com quadros de 1.024 pixels.</dd></div><div><dt>Detecção em quadros</dt><dd>Divide a foto do drone com sobreposição e une as marcações repetidas.</dd></div><div><dt>Limiar por tipo de imagem</dt><dd>Cada câmera tem a sua confiança mínima, escolhida na validação.</dd></div></dl></section>
+    <section><h2>Caminho dos dados à resposta</h2>
+      <ol class="fluxo"><li><h3>Seis tipos de imagem</h3><p>Drone em pasto, três câmeras de instalação, rampa de curral e fotos comuns, todas de bases públicas.</p></li><li><h3>Divisão sem repetição</h3><p>Imagens do mesmo voo, vídeo ou cena ficam no mesmo grupo, para o teste não repetir o treino.</p></li><li><h3>Imagem em pedaços</h3><p>A foto do drone é dividida em quadros de 1.024 pixels, e as marcações repetidas nas bordas são unidas.</p></li><li><h3>Erro por situação</h3><p>A contagem é comparada com a marcação das bases em cada tipo de câmera.</p></li></ol></section>
+    <section><h2>Como o erro foi medido</h2><ul class="lista"><li>Mesmo voo, vídeo ou cena sempre no mesmo grupo.</li><li>1.226 imagens de teste, com 4.790 animais.</li><li>Erro separado em seis tipos de imagem.</li></ul></section>
+    <section><h2>Resultado</h2>
+      <h3 id="bt">Erro na contagem, por tipo de imagem</h3><p class="nota">Quanto menor, melhor.</p>
+      <ul class="barras" aria-labelledby="bt"><li><span class="nome">Instalação, de cima</span><span class="trilho"><span style="width:15.6%"></span></span><span class="valor">5,9%</span></li><li><span class="nome">Instalação, de lado</span><span class="trilho"><span style="width:33.2%"></span></span><span class="valor">12,5%</span></li><li><span class="nome">Rampa de curral</span><span class="trilho"><span style="width:45.4%"></span></span><span class="valor">17,1%</span></li><li><span class="nome">Instalação, externa</span><span class="trilho"><span style="width:45.9%"></span></span><span class="valor">17,3%</span></li><li><span class="nome">Drone em pasto</span><span class="trilho"><span style="width:64.7%"></span></span><span class="valor">24,4%</span></li><li><span class="nome">Fotos comuns</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">37,7%</span></li></ul>
+      <p class="nota">Erro absoluto percentual ponderado. No total do teste, a contagem ficou 12,3% abaixo da real.</p></section>
+<figure><div class="rolagem"><img src="/img/figuras/contagem-gado.webp" loading="lazy" alt="Um dos voos em que o modelo foi bem: 56 animais contados, de 57 marcados. Em outros voos do teste, com pasto diferente, ele achou menos da metade. Foto: Institut de l’Elevage e ICAERUS, CC BY 4.0, com marcações acrescentadas."></div><figcaption>Um dos voos em que o modelo foi bem: 56 animais contados, de 57 marcados. Em outros voos do teste, com pasto diferente, ele achou menos da metade. Foto: Institut de l’Elevage e ICAERUS, CC BY 4.0, com marcações acrescentadas.</figcaption></figure>    <section><h2>Limites</h2><ul class="lista"><li>O drone e as fotos comuns tendem a contar menos animais do que há.</li><li>O erro em gado Nelore e em pasto brasileiro ainda não foi medido neste teste.</li><li>Animais debaixo de árvores ou na sombra podem não ser vistos.</li><li>O sistema conta, mas não identifica cada animal.</li></ul></section>
+  </div>
 </div>
-<nav class="faixa vizinhos" aria-label="Outros projetos">
-  <a href="/projetos/auditoria-precos/"><span>Projeto anterior</span>Auditoria de preços</a>
+<nav class="larg vizinhos" aria-label="Outros projetos">
+  <a href="/projetos/chat-inteligente/"><span>Projeto anterior</span>Chat inteligente</a>
   <a href="/projetos/precos-imoveis-bh-kaggle/"><span>Próximo projeto</span>Preços de imóveis em BH</a>
 </nav>
 </main>
-<footer class="faixa rodape" id="contato">
-  <div>
-    <h2>Contato</h2>
-    <p>Escreva para conversar sobre projetos, dados e inteligência artificial.</p>
+<footer class="rodape" id="contato">
+  <div class="larg">
+    <div><h2>Contato</h2><p>Projetos, dados e inteligência artificial.</p></div>
+    <ul class="contatos">
+      <li><a href="mailto:macieiracesar@gmail.com"><span>E-mail</span>macieiracesar@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/cesarmacieira/"><span>LinkedIn</span>cesarmacieira</a></li>
+      <li><a href="https://github.com/cesarmacieira"><span>GitHub</span>cesarmacieira</a></li>
+      <li><a href="http://lattes.cnpq.br/5789298041489860"><span>Lattes</span>Currículo acadêmico</a></li>
+    </ul>
+    <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
   </div>
-  <ul class="contatos">
-<li><a href="mailto:macieiracesar@gmail.com">macieiracesar@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cesarmacieira/">LinkedIn</a></li>    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
-<li><a href="http://lattes.cnpq.br/5789298041489860">Lattes</a></li>  </ul>
-  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
 </footer>
 </body>
 </html>

@@ -13,89 +13,80 @@
 <meta property="og:url" content="https://cesarmacieira.github.io/projetos/promocoes-margem/">
 <meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d3bd1">
+<meta name="theme-color" content="#0a4f57">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=c4f7806c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a4dc65ea">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
-<header class="faixa topo">
-  <a class="marca" href="/">César Macieira</a>
-  <nav aria-label="Principal">
-    <a href="/projetos/" aria-current="page">Projetos</a>
-    <a href="/inteligencia-artificial/"><span class="longo">Inteligência artificial</span><abbr class="curto" title="Inteligência artificial">IA</abbr></a>
-<a href="/trajetoria/">Trajetória</a>    <a href="#contato">Contato</a>
-  </nav>
+<header class="topo">
+  <div class="larg">
+    <a class="marca" href="/">César Macieira</a>
+    <nav aria-label="Principal">
+      <a href="/projetos/" aria-current="page">Projetos</a>
+      <a href="/inteligencia-artificial/">Métodos de IA</a>
+      <a href="/trajetoria/">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
 </header>
 <main id="conteudo">
-<section class="faixa cabeca">
+<section class="larg cabeca">
   <p class="trilha"><a href="/projetos/">Projetos</a> / Varejo e alimentos</p>
-  <h1>A promoção vendeu mais, mas deu lucro?</h1>
-  <p>Conta da promoção. Estima o que seria vendido sem o desconto, faz a conta da margem e simula campanhas antes do lançamento.</p>
+  <h1>Conta da promoção</h1>
+  <p class="chamada">A promoção vendeu mais, mas deu lucro?. Estima o que seria vendido sem o desconto, faz a conta da margem e simula campanhas antes do lançamento.</p>
   <p class="acoes">
-<a class="botao" href="https://promocoes-margem.streamlit.app">Abrir o aplicativo</a>    <a class="botao vazado" href="https://github.com/cesarmacieira/promocoes-margem">Código</a>
+<a class="botao" href="https://promocoes-margem.streamlit.app">Abrir o aplicativo</a>    <a class="botao vazado" href="https://github.com/cesarmacieira/promocoes-margem">Ver o código</a>
 <a class="botao vazado" href="https://github.com/cesarmacieira/promocoes-margem/blob/main/documentacao/relatorio_tecnico.pdf">Relatório técnico</a>  </p>
 </section>
-<ul class="faixa numeros">
-<li><strong>18,2%</strong><span>de erro na venda sem desconto, contra 30,3% da média de 8 semanas</span></li><li><strong>87.653</strong><span>promoções analisadas, de 2023 a 2025</span></li><li><strong>7,9 mi</strong><span>de registros diários de venda</span></li></ul>
-<div class="faixa corpo">
-  <section class="dupla">
-    <h2>O problema</h2>
-    <div><p>Uma promoção pode vender mais e, ainda assim, reduzir o lucro. Para saber, é preciso comparar a venda com o que seria vendido sem o desconto, um valor que ninguém observa.</p><p>O projeto estima esse valor e confere a estimativa em períodos sem desconto que o modelo não viu.</p></div>
-  </section>
-  <figure class="captura">
-    <a href="https://promocoes-margem.streamlit.app"><img src="/img/apps/promocoes-margem.webp" width="1440" height="862" alt="Tela inicial do aplicativo Conta da promoção"></a>
-    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
-  </figure>
-  <section class="dupla">
-    <h2>Como funciona</h2>
-    <ol class="passos"><li><h3>Venda sem desconto</h3><p>Uma rede neural e árvores de decisão estimam quanto o produto venderia pelo preço normal.</p></li><li><h3>Conferência possível</h3><p>A estimativa foi testada em 25.367 períodos sem desconto escondidos do modelo.</p></li><li><h3>Conta da margem</h3><p>Com o custo informado pelo usuário, o aplicativo mostra quanto cada promoção ganhou ou perdeu.</p></li><li><h3>Simulação de campanha</h3><p>Antes de lançar, dá para comparar descontos e ver quanto a venda precisaria subir.</p></li></ol>
-  </section>
-  <section class="dupla">
-    <h2>O resultado</h2>
-    <div>
-      <h3 id="barras-titulo">Erro na venda estimada sem desconto, por loja e período</h3>
-      <p class="leitura">Quanto menor, melhor.</p>
-      <ul class="barras" aria-labelledby="barras-titulo">
-        <li><span class="nome">Média de 8 semanas</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">30,3%</span></li>
-        <li><span class="nome">Só as árvores</span><span class="trilho"><span style="width:62.7%"></span></span><span class="valor">19%</span></li>
-        <li><span class="nome">Só a rede neural</span><span class="trilho"><span style="width:60.4%"></span></span><span class="valor">18,3%</span></li>
-        <li class="nosso"><span class="nome">Combinação das duas</span><span class="trilho"><span style="width:60.1%"></span></span><span class="valor">18,2%</span></li>
-      </ul>
-      <p class="nota">Produtos fora do treino, de janeiro a julho de 2025. Intervalo de 95% da combinação: 14,8% a 22,5%.</p>
-    </div>
-  </section>
-  <figure class="figura">
-    <div class="rolagem"><img src="/img/figuras/promocoes-margem.webp" loading="lazy" alt="Aumento de venda observado em cada faixa de desconto e aumento necessário para empatar com margem de 30%."></div>
-    <figcaption>Aumento de venda observado em cada faixa de desconto e aumento necessário para empatar com margem de 30%.</figcaption>
-  </figure>
-  <section class="dupla limites">
-    <h2>O que ele não faz</h2>
-    <ul><li>Nenhuma das bases traz o custo dos produtos. A margem depende do custo que o usuário informa.</li><li>A venda tirada de produtos parecidos e a compra adiantada pelo cliente não entram na conta.</li><li>Não há dados brasileiros no treino.</li></ul>
-  </section>
-  <section class="ficha">
-    <div><h2>Dados</h2><ul><li>Vendas de um varejista de alimentos frescos da China</li><li>Um ano de compras de um supermercado dos Estados Unidos</li></ul></div>
-    <div><h2>Técnicas</h2><ul><li>Árvores de decisão</li><li>Redes neurais</li><li>Séries temporais</li><li>Simulação</li></ul></div>
-    <div><h2>Ferramentas</h2><ul><li>Python</li><li>LightGBM</li><li>PyTorch</li><li>ONNX</li><li>Polars</li><li>Streamlit</li></ul></div>
-  </section>
+<div class="faixa-numeros"><ul class="larg numeros"><li><strong>18,2%</strong><span>de erro na venda sem desconto, contra 30,3% da média de 8 semanas</span></li><li><strong>87.653</strong><span>promoções analisadas, de 2023 a 2025</span></li><li><strong>7,9 mi</strong><span>de registros diários de venda</span></li></ul></div>
+<div class="larg estudo">
+  <aside class="ficha" aria-label="Ficha técnica">
+    <h2>Ficha técnica</h2>
+    <dl>
+      <div><dt>Resultado principal</dt><dd><strong>WAPE de 18,2% na venda sem desconto</strong></dd></div>
+      <div><dt>Volume</dt><dd>7,9 milhões de registros e 87.653 promoções</dd></div>
+      <div><dt>Técnicas</dt><dd><ul><li><a href="/projetos/?tecnica=%C3%81rvores%20de%20decis%C3%A3o">Árvores de decisão</a></li><li><a href="/projetos/?tecnica=Redes%20neurais">Redes neurais</a></li><li><a href="/projetos/?tecnica=S%C3%A9ries%20temporais">Séries temporais</a></li><li><a href="/projetos/?tecnica=Simula%C3%A7%C3%A3o">Simulação</a></li></ul></dd></div>
+      <div><dt>Tecnologias</dt><dd><ul class="etiquetas"><li><a href="/projetos/?tecnologia=Python">Python</a></li><li><a href="/projetos/?tecnologia=LightGBM">LightGBM</a></li><li><a href="/projetos/?tecnologia=PyTorch">PyTorch</a></li><li><a href="/projetos/?tecnologia=ONNX">ONNX</a></li><li><a href="/projetos/?tecnologia=Polars">Polars</a></li><li><a href="/projetos/?tecnologia=SciPy">SciPy</a></li><li><a href="/projetos/?tecnologia=Plotly">Plotly</a></li><li><a href="/projetos/?tecnologia=Streamlit">Streamlit</a></li></ul></dd></div>
+      <div><dt>Fontes de dados</dt><dd><ul><li>Vendas de um varejista de alimentos frescos da China</li><li>Um ano de compras de um supermercado dos Estados Unidos</li></ul></dd></div>
+    </dl>
+  </aside>
+  <div class="texto">
+    <section><h2>Problema</h2><p>Uma promoção pode vender mais e, ainda assim, reduzir o lucro. Para saber, é preciso comparar a venda com o que seria vendido sem o desconto, um valor que ninguém observa.</p><p>O projeto estima esse valor e confere a estimativa em períodos sem desconto que o modelo não viu.</p></section>
+    <figure>
+<a href="https://promocoes-margem.streamlit.app"><img class="borda" src="/img/apps/promocoes-margem.webp" width="1440" height="862" alt="Tela do aplicativo Conta da promoção"></a>      <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
+    </figure>
+    <section><h2>Modelos e métodos aplicados</h2>
+      <dl class="modelos"><div><dt>Rede neural com atenção</dt><dd>Cinco camadas e oito cabeças sobre uma janela de 64 semanas, com perda de Tweedie.</dd></div><div><dt>LightGBM com restrição</dt><dd>Impedido de prever menos venda quando o desconto aumenta.</dd></div><div><dt>Média ponderada</dt><dd>A rede pesa 30% na venda sem desconto e 70% na campanha futura.</dd></div></dl></section>
+    <section><h2>Caminho dos dados à resposta</h2>
+      <ol class="fluxo"><li><h3>Venda sem desconto</h3><p>Uma rede neural e árvores de decisão estimam quanto o produto venderia pelo preço normal.</p></li><li><h3>Conferência possível</h3><p>A estimativa foi testada em 25.367 períodos sem desconto escondidos do modelo.</p></li><li><h3>Conta da margem</h3><p>Com o custo informado pelo usuário, o aplicativo mostra quanto cada promoção ganhou ou perdeu.</p></li><li><h3>Simulação de campanha</h3><p>Antes de lançar, dá para comparar descontos e ver quanto a venda precisaria subir.</p></li></ol></section>
+    <section><h2>Como o erro foi medido</h2><ul class="lista"><li>25.367 períodos sem desconto escondidos do modelo.</li><li>Produtos em cinco grupos, medidos por modelos treinados sem eles.</li><li>Teste de janeiro a julho de 2025.</li></ul></section>
+    <section><h2>Resultado</h2>
+      <h3 id="bt">Erro na venda estimada sem desconto, por loja e período</h3><p class="nota">Quanto menor, melhor.</p>
+      <ul class="barras" aria-labelledby="bt"><li><span class="nome">Média de 8 semanas</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">30,3%</span></li><li><span class="nome">Só as árvores</span><span class="trilho"><span style="width:62.7%"></span></span><span class="valor">19%</span></li><li><span class="nome">Só a rede neural</span><span class="trilho"><span style="width:60.4%"></span></span><span class="valor">18,3%</span></li><li class="nosso"><span class="nome">Combinação das duas</span><span class="trilho"><span style="width:60.1%"></span></span><span class="valor">18,2%</span></li></ul>
+      <p class="nota">Produtos fora do treino, de janeiro a julho de 2025. Intervalo de 95% da combinação: 14,8% a 22,5%.</p></section>
+<figure><div class="rolagem"><img src="/img/figuras/promocoes-margem.webp" loading="lazy" alt="Aumento de venda observado em cada faixa de desconto e aumento necessário para empatar com margem de 30%."></div><figcaption>Aumento de venda observado em cada faixa de desconto e aumento necessário para empatar com margem de 30%.</figcaption></figure>    <section><h2>Limites</h2><ul class="lista"><li>Nenhuma das bases traz o custo dos produtos. A margem depende do custo que o usuário informa.</li><li>A venda tirada de produtos parecidos e a compra adiantada pelo cliente não entram na conta.</li><li>Não há dados brasileiros no treino.</li></ul></section>
+  </div>
 </div>
-<nav class="faixa vizinhos" aria-label="Outros projetos">
+<nav class="larg vizinhos" aria-label="Outros projetos">
   <a href="/projetos/previsao-pagamentos/"><span>Projeto anterior</span>Quando vão pagar</a>
   <a href="/projetos/auditoria-precos/"><span>Próximo projeto</span>Auditoria de preços</a>
 </nav>
 </main>
-<footer class="faixa rodape" id="contato">
-  <div>
-    <h2>Contato</h2>
-    <p>Escreva para conversar sobre projetos, dados e inteligência artificial.</p>
+<footer class="rodape" id="contato">
+  <div class="larg">
+    <div><h2>Contato</h2><p>Projetos, dados e inteligência artificial.</p></div>
+    <ul class="contatos">
+      <li><a href="mailto:macieiracesar@gmail.com"><span>E-mail</span>macieiracesar@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/cesarmacieira/"><span>LinkedIn</span>cesarmacieira</a></li>
+      <li><a href="https://github.com/cesarmacieira"><span>GitHub</span>cesarmacieira</a></li>
+      <li><a href="http://lattes.cnpq.br/5789298041489860"><span>Lattes</span>Currículo acadêmico</a></li>
+    </ul>
+    <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
   </div>
-  <ul class="contatos">
-<li><a href="mailto:macieiracesar@gmail.com">macieiracesar@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cesarmacieira/">LinkedIn</a></li>    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
-<li><a href="http://lattes.cnpq.br/5789298041489860">Lattes</a></li>  </ul>
-  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
 </footer>
 </body>
 </html>

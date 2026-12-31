@@ -13,39 +13,40 @@
 <meta property="og:url" content="{{ endereco }}{{ url }}">
 <meta property="og:image" content="{{ endereco }}{% block imagem %}/img/compartilhar.png{% endblock %}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d3bd1">
+<meta name="theme-color" content="#0a4f57">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
 <link rel="stylesheet" href="/css/site.css?v={{ versao }}">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
-<header class="faixa topo">
-  <a class="marca" href="/">{{ perfil.nome }}</a>
-  <nav aria-label="Principal">
-    <a href="/projetos/"{% if url.startswith('/projetos') %} aria-current="page"{% endif %}>Projetos</a>
-    <a href="/inteligencia-artificial/"{% if url.startswith('/inteligencia') %} aria-current="page"{% endif %}><span class="longo">Inteligência artificial</span><abbr class="curto" title="Inteligência artificial">IA</abbr></a>
-    {% if tem_trajetoria %}<a href="/trajetoria/"{% if url.startswith('/trajetoria') %} aria-current="page"{% endif %}>Trajetória</a>{% endif %}
-    <a href="#contato">Contato</a>
-  </nav>
+<header class="topo">
+  <div class="larg">
+    <a class="marca" href="/">{{ perfil.nome }}</a>
+    <nav aria-label="Principal">
+      <a href="/projetos/"{% if url.startswith('/projetos') %} aria-current="page"{% endif %}>Projetos</a>
+      <a href="/inteligencia-artificial/"{% if url.startswith('/inteligencia') %} aria-current="page"{% endif %}>Métodos de IA</a>
+      <a href="/trajetoria/"{% if url.startswith('/trajetoria') %} aria-current="page"{% endif %}>Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
 </header>
 <main id="conteudo">
 {% block conteudo %}{% endblock %}
 </main>
-<footer class="faixa rodape" id="contato">
-  <div>
-    <h2>Contato</h2>
-    <p>Escreva para conversar sobre projetos, dados e inteligência artificial.</p>
+<footer class="rodape" id="contato">
+  <div class="larg">
+    <div><h2>Contato</h2><p>Projetos, dados e inteligência artificial.</p></div>
+    <ul class="contatos">
+      <li><a href="mailto:{{ perfil.email }}"><span>E-mail</span>{{ perfil.email }}</a></li>
+      <li><a href="{{ perfil.linkedin }}"><span>LinkedIn</span>cesarmacieira</a></li>
+      <li><a href="{{ github }}"><span>GitHub</span>cesarmacieira</a></li>
+      <li><a href="{{ perfil.lattes }}"><span>Lattes</span>Currículo acadêmico</a></li>
+    </ul>
+    <p class="assinatura">{{ perfil.nome }}, {{ perfil.cidade }}, {{ ano }}</p>
   </div>
-  <ul class="contatos">
-    {% if perfil.email %}<li><a href="mailto:{{ perfil.email }}">{{ perfil.email }}</a></li>{% endif %}
-    {% if perfil.linkedin %}<li><a href="{{ perfil.linkedin }}">LinkedIn</a></li>{% endif %}
-    <li><a href="{{ github }}">GitHub</a></li>
-    {% if perfil.lattes %}<li><a href="{{ perfil.lattes }}">Lattes</a></li>{% endif %}
-  </ul>
-  <p class="assinatura">{{ perfil.nome }}, {{ perfil.cidade }}, {{ ano }}</p>
 </footer>
 {% block script %}{% endblock %}
 </body>

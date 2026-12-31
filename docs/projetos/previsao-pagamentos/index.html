@@ -13,89 +13,80 @@
 <meta property="og:url" content="https://cesarmacieira.github.io/projetos/previsao-pagamentos/">
 <meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d3bd1">
+<meta name="theme-color" content="#0a4f57">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=c4f7806c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a4dc65ea">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
-<header class="faixa topo">
-  <a class="marca" href="/">César Macieira</a>
-  <nav aria-label="Principal">
-    <a href="/projetos/" aria-current="page">Projetos</a>
-    <a href="/inteligencia-artificial/"><span class="longo">Inteligência artificial</span><abbr class="curto" title="Inteligência artificial">IA</abbr></a>
-<a href="/trajetoria/">Trajetória</a>    <a href="#contato">Contato</a>
-  </nav>
+<header class="topo">
+  <div class="larg">
+    <a class="marca" href="/">César Macieira</a>
+    <nav aria-label="Principal">
+      <a href="/projetos/" aria-current="page">Projetos</a>
+      <a href="/inteligencia-artificial/">Métodos de IA</a>
+      <a href="/trajetoria/">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
 </header>
 <main id="conteudo">
-<section class="faixa cabeca">
+<section class="larg cabeca">
   <p class="trilha"><a href="/projetos/">Projetos</a> / Finanças</p>
-  <h1>Quando cada fatura em aberto deve ser paga e quanto entra no caixa</h1>
-  <p>Quando vão pagar. Prevê a data de cada pagamento, o caixa das próximas quatro semanas e a ordem de cobrança.</p>
+  <h1>Quando vão pagar</h1>
+  <p class="chamada">Quando cada fatura em aberto deve ser paga e quanto entra no caixa. Prevê a data de cada pagamento, o caixa das próximas quatro semanas e a ordem de cobrança.</p>
   <p class="acoes">
-<a class="botao" href="https://quando-vao-pagar.streamlit.app">Abrir o aplicativo</a>    <a class="botao vazado" href="https://github.com/cesarmacieira/previsao-pagamentos">Código</a>
+<a class="botao" href="https://quando-vao-pagar.streamlit.app">Abrir o aplicativo</a>    <a class="botao vazado" href="https://github.com/cesarmacieira/previsao-pagamentos">Ver o código</a>
 <a class="botao vazado" href="https://github.com/cesarmacieira/previsao-pagamentos/blob/main/documentacao/relatorio_tecnico.pdf">Relatório técnico</a>  </p>
 </section>
-<ul class="faixa numeros">
-<li><strong>2,6%</strong><span>de erro no caixa da semana seguinte, contra 5,2% pelo vencimento</span></li><li><strong>2,3 dias</strong><span>de erro médio na data de cada fatura, contra 3,8</span></li><li><strong>39.158</strong><span>faturas de 1.056 clientes</span></li></ul>
-<div class="faixa corpo">
-  <section class="dupla">
-    <h2>O problema</h2>
-    <div><p>A data de vencimento sozinha engana: uns clientes pagam antes, outros atrasam, e muitos concentram pagamentos em certos dias.</p><p>Saber quando cada um vai pagar ajuda a planejar o caixa e a escolher quem cobrar primeiro.</p></div>
-  </section>
-  <figure class="captura">
-    <a href="https://quando-vao-pagar.streamlit.app"><img src="/img/apps/previsao-pagamentos.webp" width="1440" height="862" alt="Tela inicial do aplicativo Quando vão pagar"></a>
-    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
-  </figure>
-  <section class="dupla">
-    <h2>Como funciona</h2>
-    <ol class="passos"><li><h3>Chance em cada dia útil</h3><p>O modelo estima a chance de cada fatura ser paga em cada dia, só com o que se sabia na data da previsão.</p></li><li><h3>Caixa das próximas semanas</h3><p>As chances de todas as faturas são somadas, com uma faixa provável.</p></li><li><h3>Ordem de cobrança</h3><p>A lista considera o valor e a chance de atraso.</p></li><li><h3>Treino em cada empresa</h3><p>O aplicativo aprende com o arquivo enviado e informa o erro medido nele.</p></li></ol>
-  </section>
-  <section class="dupla">
-    <h2>O resultado</h2>
-    <div>
-      <h3 id="barras-titulo">Erro no caixa da semana seguinte</h3>
-      <p class="leitura">Quanto menor, melhor.</p>
-      <ul class="barras" aria-labelledby="barras-titulo">
-        <li><span class="nome">Hábito de cada cliente</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">13,3%</span></li>
-        <li><span class="nome">Data de vencimento</span><span class="trilho"><span style="width:39.1%"></span></span><span class="valor">5,2%</span></li>
-        <li><span class="nome">Vencimento mais atraso mediano</span><span class="trilho"><span style="width:36.8%"></span></span><span class="valor">4,9%</span></li>
-        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:19.5%"></span></span><span class="valor">2,6%</span></li>
-      </ul>
-      <p class="nota">18 semanas fora do treino. Intervalo de 95% do modelo: 1,7% a 3,5%.</p>
-    </div>
-  </section>
-  <figure class="figura">
-    <div class="rolagem"><img src="/img/figuras/previsao-pagamentos.webp" loading="lazy" alt="Caixa previsto e recebido na semana seguinte, ao longo do teste."></div>
-    <figcaption>Caixa previsto e recebido na semana seguinte, ao longo do teste.</figcaption>
-  </figure>
-  <section class="dupla limites">
-    <h2>O que ele não faz</h2>
-    <ul><li>O modelo pronto falhou na segunda base. Por isso, o aplicativo treina com o histórico de cada empresa.</li><li>A base só traz faturas que acabaram pagas, então a chance de calote não é medida.</li><li>Ainda não houve teste com faturas brasileiras.</li></ul>
-  </section>
-  <section class="ficha">
-    <div><h2>Dados</h2><ul><li>Faturas pagas entre janeiro de 2019 e maio de 2020, em base pública</li><li>Pagamentos de órgãos públicos da Colômbia, como segunda base</li></ul></div>
-    <div><h2>Técnicas</h2><ul><li>Árvores de decisão</li><li>Séries temporais</li></ul></div>
-    <div><h2>Ferramentas</h2><ul><li>Python</li><li>XGBoost</li><li>pandas</li><li>Plotly</li><li>Streamlit</li></ul></div>
-  </section>
+<div class="faixa-numeros"><ul class="larg numeros"><li><strong>2,6%</strong><span>de erro no caixa da semana seguinte, contra 5,2% pelo vencimento</span></li><li><strong>2,3 dias</strong><span>de erro médio na data de cada fatura, contra 3,8</span></li><li><strong>39.158</strong><span>faturas de 1.056 clientes</span></li></ul></div>
+<div class="larg estudo">
+  <aside class="ficha" aria-label="Ficha técnica">
+    <h2>Ficha técnica</h2>
+    <dl>
+      <div><dt>Resultado principal</dt><dd><strong>2,6% de erro no caixa semanal</strong></dd></div>
+      <div><dt>Volume</dt><dd>39.158 faturas de 1.056 clientes</dd></div>
+      <div><dt>Técnicas</dt><dd><ul><li><a href="/projetos/?tecnica=%C3%81rvores%20de%20decis%C3%A3o">Árvores de decisão</a></li><li><a href="/projetos/?tecnica=S%C3%A9ries%20temporais">Séries temporais</a></li><li><a href="/projetos/?tecnica=An%C3%A1lise%20de%20sobreviv%C3%AAncia">Análise de sobrevivência</a></li></ul></dd></div>
+      <div><dt>Tecnologias</dt><dd><ul class="etiquetas"><li><a href="/projetos/?tecnologia=Python">Python</a></li><li><a href="/projetos/?tecnologia=XGBoost">XGBoost</a></li><li><a href="/projetos/?tecnologia=LightGBM">LightGBM</a></li><li><a href="/projetos/?tecnologia=CatBoost">CatBoost</a></li><li><a href="/projetos/?tecnologia=PyTorch">PyTorch</a></li><li><a href="/projetos/?tecnologia=pandas">pandas</a></li><li><a href="/projetos/?tecnologia=Plotly">Plotly</a></li><li><a href="/projetos/?tecnologia=Streamlit">Streamlit</a></li></ul></dd></div>
+      <div><dt>Fontes de dados</dt><dd><ul><li>Faturas pagas entre janeiro de 2019 e maio de 2020, em base pública</li><li>Pagamentos de órgãos públicos da Colômbia, como segunda base</li></ul></dd></div>
+    </dl>
+  </aside>
+  <div class="texto">
+    <section><h2>Problema</h2><p>A data de vencimento sozinha engana: uns clientes pagam antes, outros atrasam, e muitos concentram pagamentos em certos dias.</p><p>Saber quando cada um vai pagar ajuda a planejar o caixa e a escolher quem cobrar primeiro.</p></section>
+    <figure>
+<a href="https://quando-vao-pagar.streamlit.app"><img class="borda" src="/img/apps/previsao-pagamentos.webp" width="1440" height="862" alt="Tela do aplicativo Quando vão pagar"></a>      <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
+    </figure>
+    <section><h2>Modelos e métodos aplicados</h2>
+      <dl class="modelos"><div><dt>XGBoost em tempo discreto</dt><dd>Estima a chance de a fatura ser paga em cada dia útil, inclusive as que seguem em aberto.</dd></div><div><dt>Comparação de métodos</dt><dd>XGBoost, LightGBM, CatBoost e redes neurais com e sem atenção.</dd></div><div><dt>Modelo de cada empresa</dt><dd>Com 300 faturas pagas ou mais, o aplicativo treina com o arquivo enviado e escolhe a melhor opção.</dd></div></dl></section>
+    <section><h2>Caminho dos dados à resposta</h2>
+      <ol class="fluxo"><li><h3>Chance em cada dia útil</h3><p>O modelo estima a chance de cada fatura ser paga em cada dia, só com o que se sabia na data da previsão.</p></li><li><h3>Caixa das próximas semanas</h3><p>As chances de todas as faturas são somadas, com uma faixa provável.</p></li><li><h3>Ordem de cobrança</h3><p>A lista considera o valor e a chance de atraso.</p></li><li><h3>Treino em cada empresa</h3><p>O aplicativo aprende com o arquivo enviado e informa o erro medido nele.</p></li></ol></section>
+    <section><h2>Como o erro foi medido</h2><ul class="lista"><li>18 semanas de teste, com previsão a cada domingo.</li><li>Treino refeito a cada quatro semanas, só com o passado.</li><li>Segunda base, com 77.554 faturas da Colômbia.</li></ul></section>
+    <section><h2>Resultado</h2>
+      <h3 id="bt">Erro no caixa da semana seguinte</h3><p class="nota">Quanto menor, melhor.</p>
+      <ul class="barras" aria-labelledby="bt"><li><span class="nome">Hábito de cada cliente</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">13,3%</span></li><li><span class="nome">Data de vencimento</span><span class="trilho"><span style="width:39.1%"></span></span><span class="valor">5,2%</span></li><li><span class="nome">Vencimento mais atraso mediano</span><span class="trilho"><span style="width:36.8%"></span></span><span class="valor">4,9%</span></li><li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:19.5%"></span></span><span class="valor">2,6%</span></li></ul>
+      <p class="nota">18 semanas fora do treino. Intervalo de 95% do modelo: 1,7% a 3,5%.</p></section>
+<figure><div class="rolagem"><img src="/img/figuras/previsao-pagamentos.webp" loading="lazy" alt="Caixa previsto e recebido na semana seguinte, ao longo do teste."></div><figcaption>Caixa previsto e recebido na semana seguinte, ao longo do teste.</figcaption></figure>    <section><h2>Limites</h2><ul class="lista"><li>O modelo pronto falhou na segunda base. Por isso, o aplicativo treina com o histórico de cada empresa.</li><li>A base só traz faturas que acabaram pagas, então a chance de calote não é medida.</li><li>Ainda não houve teste com faturas brasileiras.</li></ul></section>
+  </div>
 </div>
-<nav class="faixa vizinhos" aria-label="Outros projetos">
+<nav class="larg vizinhos" aria-label="Outros projetos">
   <a href="/projetos/producao-padaria/"><span>Projeto anterior</span>Fornada de amanhã</a>
   <a href="/projetos/promocoes-margem/"><span>Próximo projeto</span>Conta da promoção</a>
 </nav>
 </main>
-<footer class="faixa rodape" id="contato">
-  <div>
-    <h2>Contato</h2>
-    <p>Escreva para conversar sobre projetos, dados e inteligência artificial.</p>
+<footer class="rodape" id="contato">
+  <div class="larg">
+    <div><h2>Contato</h2><p>Projetos, dados e inteligência artificial.</p></div>
+    <ul class="contatos">
+      <li><a href="mailto:macieiracesar@gmail.com"><span>E-mail</span>macieiracesar@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/cesarmacieira/"><span>LinkedIn</span>cesarmacieira</a></li>
+      <li><a href="https://github.com/cesarmacieira"><span>GitHub</span>cesarmacieira</a></li>
+      <li><a href="http://lattes.cnpq.br/5789298041489860"><span>Lattes</span>Currículo acadêmico</a></li>
+    </ul>
+    <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
   </div>
-  <ul class="contatos">
-<li><a href="mailto:macieiracesar@gmail.com">macieiracesar@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cesarmacieira/">LinkedIn</a></li>    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
-<li><a href="http://lattes.cnpq.br/5789298041489860">Lattes</a></li>  </ul>
-  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
 </footer>
 </body>
 </html>

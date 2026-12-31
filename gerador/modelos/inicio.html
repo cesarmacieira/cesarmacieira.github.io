@@ -1,82 +1,58 @@
 {% extends "base.html" %}
 {% from "_cartao.html" import cartao %}
 {% block titulo %}{{ perfil.nome }}, cientista de dados e IA{% endblock %}
-{% block descricao %}Inteligência artificial, aprendizado de máquina e visão computacional em projetos com código aberto e erro medido. Trajetória, formação e contato.{% endblock %}
+{% block descricao %}Projetos de inteligência artificial, aprendizado de máquina e visão computacional, com os modelos, os dados, as tecnologias e o erro medido de cada um.{% endblock %}
 {% block conteudo %}
 <section class="abertura">
-  <div class="faixa apresentacao">
-    <h1>{{ perfil.nome }}</h1>
-    <div>
-      <p class="cargo">{{ perfil.cargo }} em {{ perfil.cidade }}</p>
+  <div class="larg">
+    <div class="quem">
+      <h1>{{ perfil.nome }}</h1>
+      <p class="cargo">{{ perfil.cargo }} na Cast Group, doutor em Estatística pela UFMG</p>
       <p>{{ perfil.apresentacao }}</p>
+      <p class="acoes"><a class="botao" href="/projetos/">Explorar {{ projetos|length }} projetos</a><a class="botao vazado" href="{{ perfil.linkedin }}">LinkedIn</a></p>
     </div>
+    <figure class="reducao">
+      <h2>Quanto o erro caiu com o modelo</h2>
+      <ul>
+        {% for slug, alvo, regra, v1, v2 in reducao %}
+        <li><a href="/projetos/{{ slug }}/">
+          <span class="alvo">{{ alvo }}</span><strong>−{{ ((1 - v2 / v1) * 100)|round|int }}%</strong>
+          <span class="barra"><span style="width:{{ (v2 / v1 * 100)|round(1) }}%"></span></span>
+          <span class="de">De {{ v1|numero }}%, com {{ regra }}, para {{ v2|numero }}%</span></a></li>
+        {% endfor %}
+      </ul>
+      <figcaption>Barra inteira: erro da conta simples. Parte amarela: erro do modelo em dados fora do treino.</figcaption>
+    </figure>
   </div>
-  <figure class="mapa" id="mapa">
-    <div class="tela">
-      <canvas id="grade" role="img" aria-label="Mapa de São José dos Campos em quadrados de 200 metros, com os domicílios do Censo 2022 à esquerda e os estimados pelo modelo à direita."></canvas>
-      <span class="rotulo censo">Contado pelo Censo 2022</span>
-      <span class="rotulo modelo">Estimado pelo modelo</span>
-      <input type="range" id="divisor" min="0" max="100" value="50" aria-label="Posição da divisão entre o Censo e a estimativa">
-    </div>
-    <figcaption class="faixa">
-      <span>Domicílios na área urbana de São José dos Campos, em quadrados de 200 m. Arraste para comparar. No total do município, a estimativa ficou 0,9% acima do Censo.</span>
-      <a href="/projetos/contagem-domicilios/">Ver como foi feito</a>
-    </figcaption>
-  </figure>
 </section>
 
-<section class="faixa">
-  <div class="titulo-secao">
-    <h2>Projetos</h2>
-    <p>Cada um responde a uma pergunta de negócio com dados reais e públicos. Os oito abaixo podem ser abertos e testados agora.</p>
-  </div>
-  <ul class="cartoes">
-    {% for p in projetos if p.app %}{{ cartao(p) }}{% endfor %}
-  </ul>
-  <p class="mais"><a class="botao cheio" href="/projetos/">Ver os {{ projetos|length }} projetos</a></p>
+<section class="larg secao">
+  <div class="entrada"><h2>Projetos em destaque</h2><p>Cada um traz o problema, os dados, os modelos aplicados, a validação e os limites.</p></div>
+  <ul class="cartoes">{% for s in destaques %}{{ cartao(por_slug[s]) }}{% endfor %}</ul>
+  <p class="mais"><a class="botao" href="/projetos/">Ver os {{ projetos|length }} projetos</a></p>
 </section>
 
-<section class="faixa clara">
-  <div class="titulo-secao">
-    <h2>Inteligência artificial</h2>
-    <p>O que faço com cada método e em que projeto ele foi usado. <a href="/inteligencia-artificial/">Ver métodos e resultados</a></p>
+<section class="clara"><div class="larg secao">
+  <div class="entrada"><h2>O que foi aplicado em cada projeto</h2><p>Escolha uma técnica para ver só os projetos que a usam, ou abra um projeto para ver como ela foi configurada.</p></div>
+  <div class="matriz-rolagem"><table class="matriz">
+    <thead><tr><th scope="col">Projeto</th>{% for t in tecnicas %}<th scope="col"><a href="/projetos/?tecnica={{ t|urlencode }}">{{ t }}</a></th>{% endfor %}</tr></thead>
+    <tbody>{% for p in projetos %}
+      <tr><th scope="row"><a href="/projetos/{{ p.slug }}/">{{ p.nome }}</a><span>{{ p.ficha.metrica }}</span></th>
+        {% for t in tecnicas %}<td{% if t in p.tecnicas %} class="sim"><span>{{ t }}</span>{% else %}>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+    </tbody></table></div>
+</div></section>
+
+<section class="larg secao">
+  <div class="entrada"><h2>Tecnologias</h2><p>O número mostra em quantos projetos cada uma foi usada. Escolha uma para filtrar.</p></div>
+  <div class="pilha">
+    {% for g, itens in pilha %}<div><h3>{{ g }}</h3><ul>{% for f, n in itens %}<li><a href="/projetos/?tecnologia={{ f|urlencode }}">{{ f }} <strong>{{ n }}</strong></a></li>{% endfor %}</ul></div>{% endfor %}
   </div>
-  <ul class="areas-curtas">
-    {% for a in ia.areas %}<li><h3>{{ a.nome }}</h3><p>{{ a.metodos|join(", ") }}</p></li>{% endfor %}
-  </ul>
 </section>
 
-<section class="faixa escura">
-  <h2>Como trabalho</h2>
-  <ul class="principios">
-    {% for t, d in principios %}
-    <li><h3>{{ t }}</h3><p>{{ d }}</p></li>
-    {% endfor %}
-  </ul>
-</section>
-
-<section class="faixa">
-  <div class="titulo-secao">
-    <h2>Técnicas e onde foram usadas</h2>
-  </div>
-  <dl class="tecnicas">
-    {% for t, ps in tecnicas.items() %}
-    <div><dt>{{ t }}</dt><dd>{% for p in ps %}<a href="/projetos/{{ p.slug }}/">{{ p.nome }}</a>{% endfor %}</dd></div>
-    {% endfor %}
-  </dl>
-</section>
-
-{% if tem_trajetoria %}
-<section class="faixa clara">
-  <div class="titulo-secao">
-    <h2>Trajetória</h2>
-    <p>{{ perfil.sobre|last }} <a href="/trajetoria/">Ver a trajetória completa</a></p>
-  </div>
-  <div class="resumo-trajetoria">
-    <div><h3>Experiência</h3><ul>{% for e in perfil.experiencia[:4] %}<li><strong>{{ e.cargo }}</strong><span>{{ e.empresa }}</span></li>{% endfor %}</ul></div>
-    <div><h3>Formação</h3><ul>{% for f in perfil.formacao %}<li><strong>{{ f.curso }}</strong><span>{{ f.instituicao }}</span></li>{% endfor %}</ul></div>
-  </div>
-</section>
-{% endif %}
+<section class="clara"><div class="larg secao">
+  <div class="entrada"><h2>Trajetória</h2><p>{{ perfil.sobre|last }} <a href="/trajetoria/">Ver experiência, formação e publicações</a></p></div>
+  <ol class="percurso">
+    {% for e in perfil.experiencia[:4] %}<li><p class="periodo">{{ e.periodo }}</p><h3>{{ e.empresa }}</h3><p>{{ e.cargo }}</p></li>{% endfor %}
+  </ol>
+</div></section>
 {% endblock %}
-{% block script %}<script src="/js/mapa.js" defer></script>{% endblock %}

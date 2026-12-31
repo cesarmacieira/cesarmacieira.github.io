@@ -1,51 +1,16 @@
 {% extends "base.html" %}
-{% block titulo %}Inteligência artificial, por {{ perfil.nome }}{% endblock %}
-{% block descricao %}Métodos de inteligência artificial usados em projetos reais: visão computacional, redes neurais, previsão, otimização e detecção de anomalias, com o erro medido.{% endblock %}
+{% block titulo %}Métodos de IA, por {{ perfil.nome }}{% endblock %}
+{% block descricao %}Modelos de inteligência artificial aplicados em projetos: visão computacional, modelos de linguagem, redes neurais, reforço de gradiente, sobrevivência e otimização, com o resultado medido.{% endblock %}
 {% block conteudo %}
-<section class="faixa cabeca">
-  <h1>Inteligência artificial</h1>
-  <p>{{ ia.intro }}</p>
-</section>
-<section class="faixa">
-  <div class="titulo-secao">
-    <h2>O modelo contra a regra simples</h2>
-    <p>Um modelo só se justifica quando vence a conta que já se fazia sem ele. Estes são os resultados em dados que ficaram fora do treino.</p>
-  </div>
-  <ul class="duelos">
-    {% for slug, medida, regra, v1, v2, un, melhor in ia.comparacao %}
-    {% set topo = [v1, v2]|max %}
-    <li>
-      <div class="quem"><h3><a href="/projetos/{{ slug }}/">{{ por_slug[slug].nome }}</a></h3><p>{{ medida }}. {{ "Quanto menor, melhor." if melhor == "menor" else "Quanto maior, melhor." }}</p></div>
-      <ul class="barras">
-        <li><span class="nome">{{ regra }}</span><span class="trilho"><span style="width:{{ (v1 / topo * 100)|round(1) }}%"></span></span><span class="valor">{{ v1|numero }}{{ un }}</span></li>
-        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:{{ (v2 / topo * 100)|round(1) }}%"></span></span><span class="valor">{{ v2|numero }}{{ un }}</span></li>
-      </ul>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-<section class="faixa clara">
-  <h2>O que faço com cada método</h2>
-  <ul class="areas">
-    {% for a in ia.areas %}
-    <li><h3>{{ a.nome }}</h3><p>{{ a.texto }}</p><p class="metodos">{{ a.metodos|join(", ") }}</p>
-      <p class="onde-usei">{% for s in a.projetos %}<a href="/projetos/{{ s }}/">{{ por_slug[s].nome }}</a>{% endfor %}</p></li>
-    {% endfor %}
-  </ul>
-</section>
-<section class="faixa escura">
-  <h2>Da pergunta ao aplicativo</h2>
-  <ol class="etapas">{% for t, d in ia.etapas %}<li><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ol>
-</section>
-<div class="faixa corpo">
-  <section class="dupla">
-    <h2>IA no trabalho</h2>
-    <ul>{% for t, d in ia.trabalho %}<li><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ul>
-  </section>
-  <section class="dupla">
-    <h2>Ferramentas</h2>
-    <dl class="competencias">{% for t, itens in perfil.competencias[:4] %}<div><dt>{{ t }}</dt><dd>{{ itens|join(", ") }}</dd></div>{% endfor %}</dl>
-  </section>
-  <p><a class="botao cheio" href="/trajetoria/">Ver a trajetória completa</a></p>
-</div>
+<section class="larg cabeca"><h1>Métodos de inteligência artificial</h1><p class="chamada">O modelo usado, o projeto em que ele entrou e o resultado que deu.</p></section>
+{% for a in ia %}
+<section{% if loop.index is even %} class="clara"{% endif %}><div class="larg metodo">
+  <div><h2>{{ a.nome }}</h2><p>{{ a.texto }}</p></div>
+  <ul class="usos">{% for s, m, r in a.usos %}<li><a href="/projetos/{{ s }}/">{{ por_slug[s].nome }}</a><p>{{ m }}</p><strong><mark>{{ r }}</mark></strong></li>{% endfor %}</ul>
+</div></section>
+{% endfor %}
+<section><div class="larg secao">
+  <div class="entrada"><h2>Como trabalho</h2><p>O mesmo cuidado em todos os projetos, da pergunta ao aplicativo.</p></div>
+  <ul class="principios">{% for t, d in principios %}<li><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ul>
+</div></section>
 {% endblock %}

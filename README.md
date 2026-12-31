@@ -6,7 +6,7 @@ O site reúne projetos de ciência de dados e inteligência artificial, trajetó
 
 ## Como editar
 
-Todo o texto está em [`gerador/conteudo.py`](gerador/conteudo.py): perfil, trajetória, métodos de inteligência artificial e projetos. Depois de editar:
+Todo o texto está em [`gerador/conteudo.py`](gerador/conteudo.py): perfil, trajetória, métodos de inteligência artificial, projetos e a ficha técnica de cada um. Depois de editar:
 
 ```bash
 pip install jinja2
@@ -28,7 +28,7 @@ O último comando abre o site em http://localhost:8000. Para publicar, envie a p
 
 Em `gerador/conteudo.py`, preencha `DOMINIO`, troque `ENDERECO` e gere o site de novo. Depois, aponte o domínio para o GitHub Pages no provedor.
 
-## Fonte do mapa da abertura
+## Fonte do mapa de domicílios
 
 Domicílios do Censo 2022 (IBGE) e estimativas do projeto [contagem-domicilios](https://github.com/cesarmacieira/contagem-domicilios), feitas com dados do Google Open Buildings, da BDGD (ANEEL) e do IBGE. A grade em `docs/js/mapa.json` é distribuída sob a licença ODbL 1.0.
 

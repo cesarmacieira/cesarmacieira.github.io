@@ -13,89 +13,80 @@
 <meta property="og:url" content="https://cesarmacieira.github.io/projetos/cortes-geracao/">
 <meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d3bd1">
+<meta name="theme-color" content="#0a4f57">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=c4f7806c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a4dc65ea">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
-<header class="faixa topo">
-  <a class="marca" href="/">César Macieira</a>
-  <nav aria-label="Principal">
-    <a href="/projetos/" aria-current="page">Projetos</a>
-    <a href="/inteligencia-artificial/"><span class="longo">Inteligência artificial</span><abbr class="curto" title="Inteligência artificial">IA</abbr></a>
-<a href="/trajetoria/">Trajetória</a>    <a href="#contato">Contato</a>
-  </nav>
+<header class="topo">
+  <div class="larg">
+    <a class="marca" href="/">César Macieira</a>
+    <nav aria-label="Principal">
+      <a href="/projetos/" aria-current="page">Projetos</a>
+      <a href="/inteligencia-artificial/">Métodos de IA</a>
+      <a href="/trajetoria/">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
 </header>
 <main id="conteudo">
-<section class="faixa cabeca">
+<section class="larg cabeca">
   <p class="trilha"><a href="/projetos/">Projetos</a> / Energia</p>
-  <h1>Em que horas de amanhã a usina eólica ou solar deve ser limitada</h1>
-  <p>Cortes de geração eólica e solar. Avisa na véspera as horas de corte de cada usina e calcula quanto da energia uma bateria recuperaria.</p>
+  <h1>Cortes de geração eólica e solar</h1>
+  <p class="chamada">Em que horas de amanhã a usina eólica ou solar deve ser limitada. Avisa na véspera as horas de corte de cada usina e calcula quanto da energia uma bateria recuperaria.</p>
   <p class="acoes">
-<a class="botao" href="https://cortes-geracao.streamlit.app">Abrir o aplicativo</a>    <a class="botao vazado" href="https://github.com/cesarmacieira/cortes-geracao">Código</a>
+<a class="botao" href="https://cortes-geracao.streamlit.app">Abrir o aplicativo</a>    <a class="botao vazado" href="https://github.com/cesarmacieira/cortes-geracao">Ver o código</a>
 <a class="botao vazado" href="https://github.com/cesarmacieira/cortes-geracao/blob/main/documentacao/relatorio_tecnico.pdf">Relatório técnico</a>  </p>
 </section>
-<ul class="faixa numeros">
-<li><strong>94%</strong><span>das horas com corte foram avisadas na véspera</span></li><li><strong>68%</strong><span>dos avisos se confirmaram</span></li><li><strong>149</strong><span>dias de teste, de agosto a dezembro de 2026</span></li></ul>
-<div class="faixa corpo">
-  <section class="dupla">
-    <h2>O problema</h2>
-    <div><p>Usinas eólicas e solares nem sempre podem entregar tudo o que conseguiriam gerar. Quando há energia demais ou uma linha chega ao limite, o Operador Nacional do Sistema Elétrico (ONS) manda reduzir a geração.</p><p>Nos 12 meses até 27 de dezembro de 2026, as usinas estudadas perderam 28,7 TWh. Saber as horas de corte na véspera ajuda a programar a operação, e o histórico mostra onde uma bateria faria diferença.</p></div>
-  </section>
-  <figure class="captura">
-    <a href="https://cortes-geracao.streamlit.app"><img src="/img/apps/cortes-geracao.webp" width="1440" height="862" alt="Tela inicial do aplicativo Cortes de geração eólica e solar"></a>
-    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
-  </figure>
-  <section class="dupla">
-    <h2>Como funciona</h2>
-    <ol class="passos"><li><h3>Só o que se sabe na véspera</h3><p>Entram a programação do ONS, cinco previsões públicas do tempo e os cortes medidos até dois dias antes.</p></li><li><h3>Geração possível de cada usina</h3><p>Um modelo estima quanto a usina geraria sem limite nenhum.</p></li><li><h3>Chance de corte em cada hora</h3><p>Árvores de decisão transformam essas informações em uma chance, e o aviso sai a partir de 23%.</p></li><li><h3>Simulação da bateria</h3><p>Com os cortes que já aconteceram, a conta mostra quanta energia seria guardada e devolvida depois.</p></li></ol>
-  </section>
-  <section class="dupla">
-    <h2>O resultado</h2>
-    <div>
-      <h3 id="barras-titulo">Horas com corte que cada método avisou</h3>
-      <p class="leitura">Quanto maior, melhor.</p>
-      <ul class="barras" aria-labelledby="barras-titulo">
-        <li><span class="nome">Programação do ONS</span><span class="trilho"><span style="width:64.9%"></span></span><span class="valor">61%</span></li>
-        <li><span class="nome">Repetir o último dia medido</span><span class="trilho"><span style="width:69.1%"></span></span><span class="valor">65%</span></li>
-        <li><span class="nome">Média dos últimos 7 dias</span><span class="trilho"><span style="width:90.4%"></span></span><span class="valor">85%</span></li>
-        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">94%</span></li>
-      </ul>
-      <p class="nota">Precisão dos avisos: 73%, 65%, 62% e 68%, na mesma ordem. Teste com 244 usinas ou conjuntos.</p>
-    </div>
-  </section>
-  <figure class="figura">
-    <div class="rolagem"><img src="/img/figuras/cortes-geracao.webp" loading="lazy" alt="Parte das horas com corte relevante, por hora do dia, de 28 de dezembro de 2025 a 28 de dezembro de 2026."></div>
-    <figcaption>Parte das horas com corte relevante, por hora do dia, de 28 de dezembro de 2025 a 28 de dezembro de 2026.</figcaption>
-  </figure>
-  <section class="dupla limites">
-    <h2>O que ele não faz</h2>
-    <ul><li>Cerca de três em cada dez avisos são alarmes falsos. Em dezembro de 2026, foram quatro em cada dez.</li><li>A energia perdida por usina e dia tem erro de 45% e não deve ser usada como promessa.</li><li>A simulação da bateria não estima o efeito de muitas baterias juntas sobre a rede.</li></ul>
-  </section>
-  <section class="ficha">
-    <div><h2>Dados</h2><ul><li>Dados abertos do ONS: 4,3 milhões de registros horários de 267 usinas ou conjuntos</li><li>Previsões do tempo GFS (NOAA), IFS e AIFS (ECMWF)</li></ul></div>
-    <div><h2>Técnicas</h2><ul><li>Árvores de decisão</li><li>Séries temporais</li><li>Simulação</li></ul></div>
-    <div><h2>Ferramentas</h2><ul><li>Python</li><li>scikit-learn</li><li>Polars</li><li>Streamlit</li></ul></div>
-  </section>
+<div class="faixa-numeros"><ul class="larg numeros"><li><strong>94%</strong><span>das horas com corte foram avisadas na véspera</span></li><li><strong>68%</strong><span>dos avisos se confirmaram</span></li><li><strong>149</strong><span>dias de teste, de agosto a dezembro de 2026</span></li></ul></div>
+<div class="larg estudo">
+  <aside class="ficha" aria-label="Ficha técnica">
+    <h2>Ficha técnica</h2>
+    <dl>
+      <div><dt>Resultado principal</dt><dd><strong>Precisão de 68% e recall de 94%</strong></dd></div>
+      <div><dt>Volume</dt><dd>4,3 milhões de registros horários de 267 usinas ou conjuntos</dd></div>
+      <div><dt>Técnicas</dt><dd><ul><li><a href="/projetos/?tecnica=%C3%81rvores%20de%20decis%C3%A3o">Árvores de decisão</a></li><li><a href="/projetos/?tecnica=S%C3%A9ries%20temporais">Séries temporais</a></li><li><a href="/projetos/?tecnica=Simula%C3%A7%C3%A3o">Simulação</a></li></ul></dd></div>
+      <div><dt>Tecnologias</dt><dd><ul class="etiquetas"><li><a href="/projetos/?tecnologia=Python">Python</a></li><li><a href="/projetos/?tecnologia=scikit-learn">scikit-learn</a></li><li><a href="/projetos/?tecnologia=Polars">Polars</a></li><li><a href="/projetos/?tecnologia=pandas">pandas</a></li><li><a href="/projetos/?tecnologia=ecCodes">ecCodes</a></li><li><a href="/projetos/?tecnologia=Plotly">Plotly</a></li><li><a href="/projetos/?tecnologia=Streamlit">Streamlit</a></li></ul></dd></div>
+      <div><dt>Fontes de dados</dt><dd><ul><li>Dados abertos do ONS: 4,3 milhões de registros horários de 267 usinas ou conjuntos</li><li>Previsões do tempo GFS (NOAA), IFS e AIFS (ECMWF)</li></ul></dd></div>
+    </dl>
+  </aside>
+  <div class="texto">
+    <section><h2>Problema</h2><p>Usinas eólicas e solares nem sempre podem entregar tudo o que conseguiriam gerar. Quando há energia demais ou uma linha chega ao limite, o Operador Nacional do Sistema Elétrico (ONS) manda reduzir a geração.</p><p>Nos 12 meses até 27 de dezembro de 2026, as usinas estudadas perderam 28,7 TWh. Saber as horas de corte na véspera ajuda a programar a operação, e o histórico mostra onde uma bateria faria diferença.</p></section>
+    <figure>
+<a href="https://cortes-geracao.streamlit.app"><img class="borda" src="/img/apps/cortes-geracao.webp" width="1440" height="862" alt="Tela do aplicativo Cortes de geração eólica e solar"></a>      <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
+    </figure>
+    <section><h2>Modelos e métodos aplicados</h2>
+      <dl class="modelos"><div><dt>Classificador de reforço de gradiente</dt><dd>Dá a chance de corte em cada hora do dia seguinte.</dd></div><div><dt>Regressor da energia cortada</dt><dd>Estima quanto da geração se perde nas horas de corte.</dd></div><div><dt>Regressor da geração possível</dt><dd>Calcula o que a usina geraria sem limite, com a previsão do tempo.</dd></div><div><dt>Simulador de bateria</dt><dd>Repete a operação hora a hora com os cortes medidos.</dd></div></dl></section>
+    <section><h2>Caminho dos dados à resposta</h2>
+      <ol class="fluxo"><li><h3>Só o que se sabe na véspera</h3><p>Entram a programação do ONS, cinco previsões públicas do tempo e os cortes medidos até dois dias antes.</p></li><li><h3>Geração possível de cada usina</h3><p>Um modelo estima quanto a usina geraria sem limite nenhum.</p></li><li><h3>Chance de corte em cada hora</h3><p>Árvores de decisão transformam essas informações em uma chance, e o aviso sai a partir de 23%.</p></li><li><h3>Simulação da bateria</h3><p>Com os cortes que já aconteceram, a conta mostra quanta energia seria guardada e devolvida depois.</p></li></ol></section>
+    <section><h2>Como o erro foi medido</h2><ul class="lista"><li>Só entra o que já estava disponível na véspera, com teste automático.</li><li>Modelo refeito a cada mês com o passado, de agosto a dezembro de 2026.</li><li>837 mil horas de 244 usinas ou conjuntos no teste.</li></ul></section>
+    <section><h2>Resultado</h2>
+      <h3 id="bt">Horas com corte que cada método avisou</h3><p class="nota">Quanto maior, melhor.</p>
+      <ul class="barras" aria-labelledby="bt"><li><span class="nome">Programação do ONS</span><span class="trilho"><span style="width:64.9%"></span></span><span class="valor">61%</span></li><li><span class="nome">Repetir o último dia medido</span><span class="trilho"><span style="width:69.1%"></span></span><span class="valor">65%</span></li><li><span class="nome">Média dos últimos 7 dias</span><span class="trilho"><span style="width:90.4%"></span></span><span class="valor">85%</span></li><li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">94%</span></li></ul>
+      <p class="nota">Precisão dos avisos: 73%, 65%, 62% e 68%, na mesma ordem. Teste com 244 usinas ou conjuntos.</p></section>
+<figure><div class="rolagem"><img src="/img/figuras/cortes-geracao.webp" loading="lazy" alt="Parte das horas com corte relevante, por hora do dia, de 28 de dezembro de 2025 a 28 de dezembro de 2026."></div><figcaption>Parte das horas com corte relevante, por hora do dia, de 28 de dezembro de 2025 a 28 de dezembro de 2026.</figcaption></figure>    <section><h2>Limites</h2><ul class="lista"><li>Cerca de três em cada dez avisos são alarmes falsos. Em dezembro de 2026, foram quatro em cada dez.</li><li>A energia perdida por usina e dia tem erro de 45% e não deve ser usada como promessa.</li><li>A simulação da bateria não estima o efeito de muitas baterias juntas sobre a rede.</li></ul></section>
+  </div>
 </div>
-<nav class="faixa vizinhos" aria-label="Outros projetos">
+<nav class="larg vizinhos" aria-label="Outros projetos">
   <a href="/projetos/contagem-domicilios/"><span>Projeto anterior</span>Contagem de domicílios</a>
   <a href="/projetos/fila-navios/"><span>Próximo projeto</span>Fila de navios</a>
 </nav>
 </main>
-<footer class="faixa rodape" id="contato">
-  <div>
-    <h2>Contato</h2>
-    <p>Escreva para conversar sobre projetos, dados e inteligência artificial.</p>
+<footer class="rodape" id="contato">
+  <div class="larg">
+    <div><h2>Contato</h2><p>Projetos, dados e inteligência artificial.</p></div>
+    <ul class="contatos">
+      <li><a href="mailto:macieiracesar@gmail.com"><span>E-mail</span>macieiracesar@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/cesarmacieira/"><span>LinkedIn</span>cesarmacieira</a></li>
+      <li><a href="https://github.com/cesarmacieira"><span>GitHub</span>cesarmacieira</a></li>
+      <li><a href="http://lattes.cnpq.br/5789298041489860"><span>Lattes</span>Currículo acadêmico</a></li>
+    </ul>
+    <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
   </div>
-  <ul class="contatos">
-<li><a href="mailto:macieiracesar@gmail.com">macieiracesar@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cesarmacieira/">LinkedIn</a></li>    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
-<li><a href="http://lattes.cnpq.br/5789298041489860">Lattes</a></li>  </ul>
-  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
 </footer>
 </body>
 </html>

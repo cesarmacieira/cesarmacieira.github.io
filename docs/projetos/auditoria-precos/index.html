@@ -13,88 +13,80 @@
 <meta property="og:url" content="https://cesarmacieira.github.io/projetos/auditoria-precos/">
 <meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d3bd1">
+<meta name="theme-color" content="#0a4f57">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=c4f7806c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a4dc65ea">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
-<header class="faixa topo">
-  <a class="marca" href="/">César Macieira</a>
-  <nav aria-label="Principal">
-    <a href="/projetos/" aria-current="page">Projetos</a>
-    <a href="/inteligencia-artificial/"><span class="longo">Inteligência artificial</span><abbr class="curto" title="Inteligência artificial">IA</abbr></a>
-<a href="/trajetoria/">Trajetória</a>    <a href="#contato">Contato</a>
-  </nav>
+<header class="topo">
+  <div class="larg">
+    <a class="marca" href="/">César Macieira</a>
+    <nav aria-label="Principal">
+      <a href="/projetos/" aria-current="page">Projetos</a>
+      <a href="/inteligencia-artificial/">Métodos de IA</a>
+      <a href="/trajetoria/">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
 </header>
 <main id="conteudo">
-<section class="faixa cabeca">
+<section class="larg cabeca">
   <p class="trilha"><a href="/projetos/">Projetos</a> / Compras</p>
-  <h1>Quais compras saíram caras e o que negociar primeiro</h1>
-  <p>Auditoria de preços. Calcula o preço esperado de cada compra, define um limite por item e lista o que vale renegociar.</p>
+  <h1>Auditoria de preços</h1>
+  <p class="chamada">Quais compras saíram caras e o que negociar primeiro. Calcula o preço esperado de cada compra, define um limite por item e lista o que vale renegociar.</p>
   <p class="acoes">
-<a class="botao" href="https://auditoria-precos.streamlit.app">Abrir o aplicativo</a>    <a class="botao vazado" href="https://github.com/cesarmacieira/auditoria-precos">Código</a>
+<a class="botao" href="https://auditoria-precos.streamlit.app">Abrir o aplicativo</a>    <a class="botao vazado" href="https://github.com/cesarmacieira/auditoria-precos">Ver o código</a>
 <a class="botao vazado" href="https://github.com/cesarmacieira/auditoria-precos/blob/main/documentacao/relatorio_tecnico.pdf">Relatório técnico</a>  </p>
 </section>
-<ul class="faixa numeros">
-<li><strong>62%</strong><span>dos sobrepreços de 20% encontrados em itens de preço instável, contra 16% pelo último preço</span></li><li><strong>3,1%</strong><span>de erro mediano no preço de tubos, só pela ficha técnica</span></li><li><strong>93.874</strong><span>compras repetidas analisadas</span></li></ul>
-<div class="faixa corpo">
-  <section class="dupla">
-    <h2>O problema</h2>
-    <div><p>Empresas que compram milhares de itens não conseguem conferir o preço de todos. Olhar só o último preço pago funciona quando o preço é estável e falha quando ele oscila.</p><p>O projeto calcula quanto cada compra deveria custar e separa a variação normal do que merece uma conversa com o fornecedor.</p></div>
-  </section>
-  <figure class="captura">
-    <a href="https://auditoria-precos.streamlit.app"><img src="/img/apps/auditoria-precos.webp" width="1440" height="862" alt="Tela inicial do aplicativo Auditoria de preços"></a>
-    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
-  </figure>
-  <section class="dupla">
-    <h2>Como funciona</h2>
-    <ol class="passos"><li><h3>Itens comprados mais de uma vez</h3><p>O histórico do próprio item define o preço esperado.</p></li><li><h3>Peças sem compra anterior</h3><p>Para tubos montados, bastam a ficha técnica e a quantidade.</p></li><li><h3>Limite de cada item</h3><p>A diferença é dividida pelo erro típico daquele item, para não acusar o que sempre oscilou.</p></li><li><h3>Lista de negociação</h3><p>A planilha volta com o que passou do limite e quanto há para negociar.</p></li></ol>
-  </section>
-  <section class="dupla">
-    <h2>O resultado</h2>
-    <div>
-      <h3 id="barras-titulo">Sobrepreços de 20% encontrados em itens de preço instável</h3>
-      <p class="leitura">Quanto maior, melhor.</p>
-      <ul class="barras" aria-labelledby="barras-titulo">
-        <li><span class="nome">Último preço pago</span><span class="trilho"><span style="width:25.8%"></span></span><span class="valor">16%</span></li>
-        <li><span class="nome">Mediana dos oito últimos</span><span class="trilho"><span style="width:27.4%"></span></span><span class="valor">17%</span></li>
-        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">62%</span></li>
-      </ul>
-      <p class="nota">Olhando as 10% de compras mais suspeitas, com sobrepreço simulado em 5% das compras. Intervalo de 95% do modelo: 57% a 68%.</p>
-    </div>
-  </section>
-  <figure class="figura">
-    <div class="rolagem"><img src="/img/figuras/auditoria-precos.webp" loading="lazy" alt="Parte dos sobrepreços de cada tamanho encontrada pelo aplicativo e pela regra simples."></div>
-    <figcaption>Parte dos sobrepreços de cada tamanho encontrada pelo aplicativo e pela regra simples.</figcaption>
-  </figure>
-  <section class="dupla limites">
-    <h2>O que ele não faz</h2>
-    <ul><li>O sobrepreço dos testes é simulado. A economia real depende da negociação e não foi medida.</li><li>A partir de 2021, com preços mais agitados, a parte encontrada nos itens instáveis caiu para 41%.</li><li>Ainda não houve teste com compras de uma empresa brasileira.</li></ul>
-  </section>
-  <section class="ficha">
-    <div><h2>Dados</h2><ul><li>Compras da cidade de Austin, nos Estados Unidos, de 2009 a 2026</li><li>Cotações de 8.855 tubos montados, da base pública da Kaggle</li></ul></div>
-    <div><h2>Técnicas</h2><ul><li>Árvores de decisão</li><li>Redes neurais</li><li>Detecção de anomalias</li></ul></div>
-    <div><h2>Ferramentas</h2><ul><li>Python</li><li>LightGBM</li><li>PyTorch</li><li>Streamlit</li></ul></div>
-  </section>
+<div class="faixa-numeros"><ul class="larg numeros"><li><strong>62%</strong><span>dos sobrepreços de 20% encontrados em itens de preço instável, contra 16% pelo último preço</span></li><li><strong>3,1%</strong><span>de erro mediano no preço de tubos, só pela ficha técnica</span></li><li><strong>93.874</strong><span>compras repetidas analisadas</span></li></ul></div>
+<div class="larg estudo">
+  <aside class="ficha" aria-label="Ficha técnica">
+    <h2>Ficha técnica</h2>
+    <dl>
+      <div><dt>Resultado principal</dt><dd><strong>62% dos sobrepreços encontrados</strong></dd></div>
+      <div><dt>Volume</dt><dd>93.874 compras repetidas e 30.213 cotações de tubos</dd></div>
+      <div><dt>Técnicas</dt><dd><ul><li><a href="/projetos/?tecnica=%C3%81rvores%20de%20decis%C3%A3o">Árvores de decisão</a></li><li><a href="/projetos/?tecnica=Redes%20neurais">Redes neurais</a></li><li><a href="/projetos/?tecnica=Detec%C3%A7%C3%A3o%20de%20anomalias">Detecção de anomalias</a></li></ul></dd></div>
+      <div><dt>Tecnologias</dt><dd><ul class="etiquetas"><li><a href="/projetos/?tecnologia=Python">Python</a></li><li><a href="/projetos/?tecnologia=LightGBM">LightGBM</a></li><li><a href="/projetos/?tecnologia=PyTorch">PyTorch</a></li><li><a href="/projetos/?tecnologia=scikit-learn">scikit-learn</a></li><li><a href="/projetos/?tecnologia=pandas">pandas</a></li><li><a href="/projetos/?tecnologia=Plotly">Plotly</a></li><li><a href="/projetos/?tecnologia=Streamlit">Streamlit</a></li></ul></dd></div>
+      <div><dt>Fontes de dados</dt><dd><ul><li>Compras da cidade de Austin, nos Estados Unidos, de 2009 a 2026</li><li>Cotações de 8.855 tubos montados, da base pública da Kaggle</li></ul></dd></div>
+    </dl>
+  </aside>
+  <div class="texto">
+    <section><h2>Problema</h2><p>Empresas que compram milhares de itens não conseguem conferir o preço de todos. Olhar só o último preço pago funciona quando o preço é estável e falha quando ele oscila.</p><p>O projeto calcula quanto cada compra deveria custar e separa a variação normal do que merece uma conversa com o fornecedor.</p></section>
+    <figure>
+<a href="https://auditoria-precos.streamlit.app"><img class="borda" src="/img/apps/auditoria-precos.webp" width="1440" height="862" alt="Tela do aplicativo Auditoria de preços"></a>      <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
+    </figure>
+    <section><h2>Modelos e métodos aplicados</h2>
+      <dl class="modelos"><div><dt>LightGBM do preço esperado</dt><dd>Parte do último preço pago e usa 20 informações anteriores à compra.</dd></div><div><dt>LightGBM do erro típico</dt><dd>Aprende quanto o cálculo costuma errar em cada item e define o limite.</dd></div><div><dt>Rede neural residual</dt><dd>Com dois LightGBM, estima o preço de tubos por cerca de 230 dados da ficha técnica.</dd></div></dl></section>
+    <section><h2>Caminho dos dados à resposta</h2>
+      <ol class="fluxo"><li><h3>Itens comprados mais de uma vez</h3><p>O histórico do próprio item define o preço esperado.</p></li><li><h3>Peças sem compra anterior</h3><p>Para tubos montados, bastam a ficha técnica e a quantidade.</p></li><li><h3>Limite de cada item</h3><p>A diferença é dividida pelo erro típico daquele item, para não acusar o que sempre oscilou.</p></li><li><h3>Lista de negociação</h3><p>A planilha volta com o que passou do limite e quanto há para negociar.</p></li></ol></section>
+    <section><h2>Como o erro foi medido</h2><ul class="lista"><li>Modelo treinado até 2018 e medido de 2019 a 2026.</li><li>15% dos tubos separados antes de qualquer modelo.</li><li>200 rodadas de sobrepreço simulado para cada tamanho.</li></ul></section>
+    <section><h2>Resultado</h2>
+      <h3 id="bt">Sobrepreços de 20% encontrados em itens de preço instável</h3><p class="nota">Quanto maior, melhor.</p>
+      <ul class="barras" aria-labelledby="bt"><li><span class="nome">Último preço pago</span><span class="trilho"><span style="width:25.8%"></span></span><span class="valor">16%</span></li><li><span class="nome">Mediana dos oito últimos</span><span class="trilho"><span style="width:27.4%"></span></span><span class="valor">17%</span></li><li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">62%</span></li></ul>
+      <p class="nota">Olhando as 10% de compras mais suspeitas, com sobrepreço simulado em 5% das compras. Intervalo de 95% do modelo: 57% a 68%.</p></section>
+<figure><div class="rolagem"><img src="/img/figuras/auditoria-precos.webp" loading="lazy" alt="Parte dos sobrepreços de cada tamanho encontrada pelo aplicativo e pela regra simples."></div><figcaption>Parte dos sobrepreços de cada tamanho encontrada pelo aplicativo e pela regra simples.</figcaption></figure>    <section><h2>Limites</h2><ul class="lista"><li>O sobrepreço dos testes é simulado. A economia real depende da negociação e não foi medida.</li><li>A partir de 2021, com preços mais agitados, a parte encontrada nos itens instáveis caiu para 41%.</li><li>Ainda não houve teste com compras de uma empresa brasileira.</li></ul></section>
+  </div>
 </div>
-<nav class="faixa vizinhos" aria-label="Outros projetos">
+<nav class="larg vizinhos" aria-label="Outros projetos">
   <a href="/projetos/promocoes-margem/"><span>Projeto anterior</span>Conta da promoção</a>
-  <a href="/projetos/contagem-gado/"><span>Próximo projeto</span>Contagem de gado</a>
+  <a href="/projetos/chat-inteligente/"><span>Próximo projeto</span>Chat inteligente</a>
 </nav>
 </main>
-<footer class="faixa rodape" id="contato">
-  <div>
-    <h2>Contato</h2>
-    <p>Escreva para conversar sobre projetos, dados e inteligência artificial.</p>
+<footer class="rodape" id="contato">
+  <div class="larg">
+    <div><h2>Contato</h2><p>Projetos, dados e inteligência artificial.</p></div>
+    <ul class="contatos">
+      <li><a href="mailto:macieiracesar@gmail.com"><span>E-mail</span>macieiracesar@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/cesarmacieira/"><span>LinkedIn</span>cesarmacieira</a></li>
+      <li><a href="https://github.com/cesarmacieira"><span>GitHub</span>cesarmacieira</a></li>
+      <li><a href="http://lattes.cnpq.br/5789298041489860"><span>Lattes</span>Currículo acadêmico</a></li>
+    </ul>
+    <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
   </div>
-  <ul class="contatos">
-<li><a href="mailto:macieiracesar@gmail.com">macieiracesar@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cesarmacieira/">LinkedIn</a></li>    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
-<li><a href="http://lattes.cnpq.br/5789298041489860">Lattes</a></li>  </ul>
-  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
 </footer>
 </body>
 </html>

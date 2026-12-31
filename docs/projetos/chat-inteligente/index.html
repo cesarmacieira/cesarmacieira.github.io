@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat inteligente, por César Macieira</title>
+<meta name="description" content="Um modelo de linguagem escreve a consulta, o sistema confere e a resposta volta com tabela, gráfico e resumo.">
+<link rel="canonical" href="https://cesarmacieira.github.io/projetos/chat-inteligente/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Chat inteligente, por César Macieira">
+<meta property="og:description" content="Um modelo de linguagem escreve a consulta, o sistema confere e a resposta volta com tabela, gráfico e resumo.">
+<meta property="og:url" content="https://cesarmacieira.github.io/projetos/chat-inteligente/">
+<meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a4f57">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a4dc65ea">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="larg">
+    <a class="marca" href="/">César Macieira</a>
+    <nav aria-label="Principal">
+      <a href="/projetos/" aria-current="page">Projetos</a>
+      <a href="/inteligencia-artificial/">Métodos de IA</a>
+      <a href="/trajetoria/">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="larg cabeca">
+  <p class="trilha"><a href="/projetos/">Projetos</a> / Indústria</p>
+  <h1>Chat inteligente</h1>
+  <p class="chamada">Perguntar em português e receber a resposta do banco de dados. Um modelo de linguagem escreve a consulta, o sistema confere e a resposta volta com tabela, gráfico e resumo.</p>
+  <p class="acoes">
+    <a class="botao" href="https://github.com/cesarmacieira/chat-inteligente">Ver o código</a>
+  </p>
+</section>
+<div class="faixa-numeros"><ul class="larg numeros"><li><strong>97</strong><span>séries diárias de produção, segurança e meio ambiente</span></li><li><strong>210.871</strong><span>registros fictícios de uma usina siderúrgica</span></li><li><strong>26</strong><span>indicadores que podem ser perguntados</span></li></ul></div>
+<div class="larg estudo">
+  <aside class="ficha" aria-label="Ficha técnica">
+    <h2>Ficha técnica</h2>
+    <dl>
+      <div><dt>Resultado principal</dt><dd><strong>97 séries consultáveis em português</strong></dd></div>
+      <div><dt>Volume</dt><dd>210.871 registros fictícios, de 2021 a 2026</dd></div>
+      <div><dt>Técnicas</dt><dd><ul><li><a href="/projetos/?tecnica=Modelos%20de%20linguagem">Modelos de linguagem</a></li><li><a href="/projetos/?tecnica=S%C3%A9ries%20temporais">Séries temporais</a></li><li><a href="/projetos/?tecnica=Detec%C3%A7%C3%A3o%20de%20anomalias">Detecção de anomalias</a></li></ul></dd></div>
+      <div><dt>Tecnologias</dt><dd><ul class="etiquetas"><li><a href="/projetos/?tecnologia=Python">Python</a></li><li><a href="/projetos/?tecnologia=Groq">Groq</a></li><li><a href="/projetos/?tecnologia=Ollama">Ollama</a></li><li><a href="/projetos/?tecnologia=DuckDB">DuckDB</a></li><li><a href="/projetos/?tecnologia=sqlglot">sqlglot</a></li><li><a href="/projetos/?tecnologia=pandas">pandas</a></li><li><a href="/projetos/?tecnologia=SciPy">SciPy</a></li><li><a href="/projetos/?tecnologia=Streamlit">Streamlit</a></li><li><a href="/projetos/?tecnologia=Docker">Docker</a></li></ul></dd></div>
+      <div><dt>Fontes de dados</dt><dd><ul><li>Série fictícia, gerada por simulação, de 2021 a 2026</li></ul></dd></div>
+    </dl>
+  </aside>
+  <div class="texto">
+    <section><h2>Problema</h2><p>Para saber a produção de um equipamento ou a taxa de acidentes, alguém precisa conhecer as tabelas e escrever a consulta.</p><p>O projeto deixa a pessoa perguntar em português e reduz dois riscos dos modelos de linguagem: executar um comando indevido e citar um número que não existe.</p></section>
+    <figure>
+<img class="borda" src="/img/apps/chat-inteligente.webp" width="1440" height="862" alt="Tela do aplicativo Chat inteligente">      <figcaption>Tela do aplicativo, que roda no computador do usuário.</figcaption>
+    </figure>
+    <section><h2>Modelos e métodos aplicados</h2>
+      <dl class="modelos"><div><dt>Modelo de linguagem</dt><dd>gpt-oss-120b, pela Groq, ou Qwen2.5-Coder 7B, local, pelo Ollama.</dd></div><div><dt>Validação do SQL</dt><dd>O comando é analisado antes de rodar. Só passa leitura em tabelas permitidas.</dd></div><div><dt>Detecção de anomalias</dt><dd>Z-score robusto nas medidas contínuas e Poisson nas contagens.</dd></div><div><dt>Tendência e previsão</dt><dd>Regressão com correção de autocorrelação e previsão sazonal de 14 dias.</dd></div></dl></section>
+    <section><h2>Caminho dos dados à resposta</h2>
+      <ol class="fluxo"><li><h3>Pergunta</h3><p>O modelo recebe a pergunta, o catálogo de indicadores e exemplos parecidos.</p></li><li><h3>Consulta protegida</h3><p>O SQL gerado só é aceito se for leitura, em tabelas permitidas e com limite de linhas e de tempo.</p></li><li><h3>Resposta conferida</h3><p>Outra chamada resume o resultado, e os números do texto que não batem com a tabela são sinalizados.</p></li><li><h3>Modelos diários</h3><p>Anomalias, tendências e previsão de 14 dias são calculadas para cada série e entram nas respostas.</p></li></ol></section>
+    <section><h2>Como o erro foi medido</h2><ul class="lista"><li>Conjunto de 14 perguntas com SQL de referência.</li><li>Previsão conferida nos últimos 14 dias de cada série.</li><li>87 testes automáticos.</li></ul></section>
+    <section><h2>Limites</h2><ul class="lista"><li>Os dados são fictícios. O uso real exige ligar o sistema às bases da empresa.</li><li>A parte de respostas certas do chat ainda não foi publicada.</li><li>A conferência de números aponta diferenças, mas não garante que a consulta entendeu a pergunta.</li></ul></section>
+  </div>
+</div>
+<nav class="larg vizinhos" aria-label="Outros projetos">
+  <a href="/projetos/auditoria-precos/"><span>Projeto anterior</span>Auditoria de preços</a>
+  <a href="/projetos/contagem-gado/"><span>Próximo projeto</span>Contagem de gado</a>
+</nav>
+</main>
+<footer class="rodape" id="contato">
+  <div class="larg">
+    <div><h2>Contato</h2><p>Projetos, dados e inteligência artificial.</p></div>
+    <ul class="contatos">
+      <li><a href="mailto:macieiracesar@gmail.com"><span>E-mail</span>macieiracesar@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/cesarmacieira/"><span>LinkedIn</span>cesarmacieira</a></li>
+      <li><a href="https://github.com/cesarmacieira"><span>GitHub</span>cesarmacieira</a></li>
+      <li><a href="http://lattes.cnpq.br/5789298041489860"><span>Lattes</span>Currículo acadêmico</a></li>
+    </ul>
+    <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,54 +1,22 @@
 {% extends "base.html" %}
 {% block titulo %}Trajetória de {{ perfil.nome }}{% endblock %}
-{% block descricao %}Experiência profissional, formação e publicações de {{ perfil.nome }}, cientista de dados e IA em {{ perfil.cidade }}.{% endblock %}
+{% block descricao %}Experiência profissional, formação, competências e publicações de {{ perfil.nome }}, cientista de dados e IA em {{ perfil.cidade }}.{% endblock %}
+{% macro linha(periodo, titulo, onde, itens=[], url="") %}
+<li><p class="periodo">{{ periodo }}</p><div><h3>{% if url %}<a href="{{ url }}">{{ titulo }}</a>{% else %}{{ titulo }}{% endif %}</h3><p class="onde">{{ onde }}</p>{% if itens %}<ul>{% for i in itens %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</div></li>
+{% endmacro %}
 {% block conteudo %}
-<section class="faixa cabeca">
-  <h1>Trajetória</h1>
-  {% for t in perfil.sobre %}<p>{{ t }}</p>{% endfor %}
-</section>
-<div class="faixa corpo">
-  {% if perfil.experiencia %}
-  <section class="dupla">
-    <h2>Experiência</h2>
-    <ol class="linha">
-      {% for e in perfil.experiencia %}
-      <li><p class="periodo">{{ e.periodo }}</p><div><h3>{{ e.cargo }}</h3><p class="onde">{{ e.empresa }}{% if e.local %}, {{ e.local }}{% endif %}</p>
-        {% if e["itens"] %}<ul>{% for i in e["itens"] %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</div></li>
-      {% endfor %}
-    </ol>
-  </section>
-  {% endif %}
-  {% if perfil.formacao %}
-  <section class="dupla">
+<section class="larg cabeca"><h1>Trajetória</h1><p class="chamada">{{ perfil.sobre|join(" ") }}</p></section>
+<div class="larg estudo">
+  <aside class="ficha" aria-label="Formação e competências">
     <h2>Formação</h2>
-    <ol class="linha">
-      {% for f in perfil.formacao %}
-      <li><p class="periodo">{{ f.periodo }}</p><div><h3>{{ f.curso }}</h3><p class="onde">{{ f.instituicao }}</p>{% if f.detalhe %}<p>{{ f.detalhe }}</p>{% endif %}</div></li>
-      {% endfor %}
-    </ol>
-  </section>
-  {% endif %}
-  <section class="dupla">
+    <dl>{% for f in perfil.formacao %}<div><dt>{{ f.periodo }}</dt><dd><strong>{{ f.curso }}</strong>UFMG</dd></div>{% endfor %}</dl>
     <h2>Competências</h2>
-    <dl class="competencias">
-      {% for t, itens in perfil.competencias %}<div><dt>{{ t }}</dt><dd>{{ itens|join(", ") }}</dd></div>{% endfor %}
-    </dl>
-  </section>
-  <section class="dupla">
-    <h2>Publicações</h2>
-    <ol class="linha">
-      {% for p in perfil.publicacoes %}
-      <li><p class="periodo">{{ p.tipo }}, {{ p.ano }}</p><div><h3>{% if p.url %}<a href="{{ p.url }}">{{ p.titulo }}</a>{% else %}{{ p.titulo }}{% endif %}</h3><p class="onde">{{ p.onde }}</p></div></li>
-      {% endfor %}
-    </ol>
-  </section>
-  <section class="dupla">
-    <h2>Pesquisa, ensino e eventos</h2>
-    <ol class="linha">
-      {% for p in perfil.pesquisa %}
-      <li><p class="periodo">{{ p.periodo }}</p><div><h3>{{ p.titulo }}</h3><p class="onde">{{ p.onde }}</p></div></li>
-      {% endfor %}
-    </ol>
-  </section>
+    <dl>{% for t, itens in perfil.competencias %}<div><dt>{{ t }}</dt><dd>{{ itens|join(", ") }}</dd></div>{% endfor %}</dl>
+  </aside>
+  <div class="texto">
+    <section><h2>Experiência</h2><ol class="linhas">{% for e in perfil.experiencia %}{{ linha(e.periodo, e.empresa, e.cargo, e["itens"]) }}{% endfor %}</ol></section>
+    <section><h2>Publicações</h2><ol class="linhas">{% for p in perfil.publicacoes %}{{ linha(p.tipo ~ ", " ~ p.ano, p.titulo, p.onde, [], p.url) }}{% endfor %}</ol></section>
+    <section><h2>Pesquisa, ensino e eventos</h2><ol class="linhas">{% for p in perfil.pesquisa %}{{ linha(p.periodo, p.titulo, p.onde) }}{% endfor %}</ol></section>
+  </div>
 </div>
 {% endblock %}

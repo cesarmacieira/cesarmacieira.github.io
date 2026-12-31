@@ -13,89 +13,80 @@
 <meta property="og:url" content="https://cesarmacieira.github.io/projetos/producao-padaria/">
 <meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d3bd1">
+<meta name="theme-color" content="#0a4f57">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=c4f7806c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a4dc65ea">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
-<header class="faixa topo">
-  <a class="marca" href="/">César Macieira</a>
-  <nav aria-label="Principal">
-    <a href="/projetos/" aria-current="page">Projetos</a>
-    <a href="/inteligencia-artificial/"><span class="longo">Inteligência artificial</span><abbr class="curto" title="Inteligência artificial">IA</abbr></a>
-<a href="/trajetoria/">Trajetória</a>    <a href="#contato">Contato</a>
-  </nav>
+<header class="topo">
+  <div class="larg">
+    <a class="marca" href="/">César Macieira</a>
+    <nav aria-label="Principal">
+      <a href="/projetos/" aria-current="page">Projetos</a>
+      <a href="/inteligencia-artificial/">Métodos de IA</a>
+      <a href="/trajetoria/">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
 </header>
 <main id="conteudo">
-<section class="faixa cabeca">
+<section class="larg cabeca">
   <p class="trilha"><a href="/projetos/">Projetos</a> / Varejo e alimentos</p>
-  <h1>Quanto a padaria deve produzir de cada item no próximo dia</h1>
-  <p>Fornada de amanhã. Lê as vendas da loja e indica a quantidade de cada item, com a sobra e a falta esperadas.</p>
+  <h1>Fornada de amanhã</h1>
+  <p class="chamada">Quanto a padaria deve produzir de cada item no próximo dia. Lê as vendas da loja e indica a quantidade de cada item, com a sobra e a falta esperadas.</p>
   <p class="acoes">
-<a class="botao" href="https://fornada-de-amanha.streamlit.app">Abrir o aplicativo</a>    <a class="botao vazado" href="https://github.com/cesarmacieira/producao-padaria">Código</a>
+<a class="botao" href="https://fornada-de-amanha.streamlit.app">Abrir o aplicativo</a>    <a class="botao vazado" href="https://github.com/cesarmacieira/producao-padaria">Ver o código</a>
 <a class="botao vazado" href="https://github.com/cesarmacieira/producao-padaria/blob/main/documentacao/relatorio_tecnico.pdf">Relatório técnico</a>  </p>
 </section>
-<ul class="faixa numeros">
-<li><strong>−26%</strong><span>de sobra na rede de 35 lojas, com a mesma falta</span></li><li><strong>18,1%</strong><span>de erro por item e dia nessa rede</span></li><li><strong>3</strong><span>bases reais: uma rede, uma padaria e um restaurante</span></li></ul>
-<div class="faixa corpo">
-  <section class="dupla">
-    <h2>O problema</h2>
-    <div><p>Padarias e rotisserias decidem todo dia quanto produzir sem saber quanto vão vender. Produzir demais gera descarte, e produzir de menos perde venda.</p><p>O aplicativo recebe a planilha da própria loja, ajusta o modelo a ela e devolve a ficha de produção do próximo dia aberto.</p></div>
-  </section>
-  <figure class="captura">
-    <a href="https://fornada-de-amanha.streamlit.app"><img src="/img/apps/producao-padaria.webp" width="1440" height="862" alt="Tela inicial do aplicativo Fornada de amanhã"></a>
-    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
-  </figure>
-  <section class="dupla">
-    <h2>Como funciona</h2>
-    <ol class="passos"><li><h3>Correção dos dias com falta</h3><p>Quando o item acaba antes do fechamento, a venda subestima a procura. A correção reduziu esse erro de 33% para 16%.</p></li><li><h3>Previsão da procura</h3><p>A média de árvores de decisão e de uma rede neural estima a venda de cada item.</p></li><li><h3>Ajuste à loja</h3><p>O modelo geral aprende com as vendas do arquivo enviado.</p></li><li><h3>Da previsão à quantidade</h3><p>O usuário escolhe a chance de o item bastar para o dia, e a produção sai dessa escolha.</p></li></ol>
-  </section>
-  <section class="dupla">
-    <h2>O resultado</h2>
-    <div>
-      <h3 id="barras-titulo">Erro por item e dia na rede de lojas</h3>
-      <p class="leitura">Quanto menor, melhor.</p>
-      <ul class="barras" aria-labelledby="barras-titulo">
-        <li><span class="nome">Mesmo dia da semana passada</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">24,4%</span></li>
-        <li><span class="nome">Média com ritmo recente</span><span class="trilho"><span style="width:88.9%"></span></span><span class="valor">21,7%</span></li>
-        <li><span class="nome">Média de 4 semanas</span><span class="trilho"><span style="width:85.2%"></span></span><span class="valor">20,8%</span></li>
-        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:74.2%"></span></span><span class="valor">18,1%</span></li>
-      </ul>
-      <p class="nota">Lojas que ficaram fora do treino. Na padaria francesa, o modelo errou 22,9%, e no restaurante, 24,5%.</p>
-    </div>
-  </section>
-  <figure class="figura">
-    <div class="rolagem"><img src="/img/figuras/producao-padaria.webp" loading="lazy" alt="Sobra e falta no teste, conforme a margem de segurança escolhida."></div>
-    <figcaption>Sobra e falta no teste, conforme a margem de segurança escolhida.</figcaption>
-  </figure>
-  <section class="dupla limites">
-    <h2>O que ele não faz</h2>
-    <ul><li>As bases são europeias. Ainda não houve teste em loja brasileira.</li><li>Encomendas, promoções e limites de forno e de equipe não entram na conta.</li><li>Em mudanças rápidas de movimento, como o início da alta temporada, a falta passa do esperado.</li></ul>
-  </section>
-  <section class="ficha">
-    <div><h2>Dados</h2><ul><li>Vendas de uma rede alemã com 35 lojas</li><li>Vendas de uma padaria francesa</li><li>Vendas de um restaurante de pratos prontos</li><li>Produtos frescos de lojas da China, para medir a correção dos dias com falta</li></ul></div>
-    <div><h2>Técnicas</h2><ul><li>Árvores de decisão</li><li>Redes neurais</li><li>Séries temporais</li><li>Otimização</li></ul></div>
-    <div><h2>Ferramentas</h2><ul><li>Python</li><li>LightGBM</li><li>PyTorch</li><li>Streamlit</li></ul></div>
-  </section>
+<div class="faixa-numeros"><ul class="larg numeros"><li><strong>−26%</strong><span>de sobra na rede de 35 lojas, com a mesma falta</span></li><li><strong>18,1%</strong><span>de erro por item e dia nessa rede</span></li><li><strong>3</strong><span>bases reais: uma rede, uma padaria e um restaurante</span></li></ul></div>
+<div class="larg estudo">
+  <aside class="ficha" aria-label="Ficha técnica">
+    <h2>Ficha técnica</h2>
+    <dl>
+      <div><dt>Resultado principal</dt><dd><strong>WAPE de 18,1% por item e dia</strong></dd></div>
+      <div><dt>Volume</dt><dd>13,2 milhões de unidades vendidas em 37 lojas</dd></div>
+      <div><dt>Técnicas</dt><dd><ul><li><a href="/projetos/?tecnica=%C3%81rvores%20de%20decis%C3%A3o">Árvores de decisão</a></li><li><a href="/projetos/?tecnica=Redes%20neurais">Redes neurais</a></li><li><a href="/projetos/?tecnica=S%C3%A9ries%20temporais">Séries temporais</a></li><li><a href="/projetos/?tecnica=Otimiza%C3%A7%C3%A3o%20e%20decis%C3%A3o">Otimização e decisão</a></li></ul></dd></div>
+      <div><dt>Tecnologias</dt><dd><ul class="etiquetas"><li><a href="/projetos/?tecnologia=Python">Python</a></li><li><a href="/projetos/?tecnologia=LightGBM">LightGBM</a></li><li><a href="/projetos/?tecnologia=PyTorch">PyTorch</a></li><li><a href="/projetos/?tecnologia=scikit-learn">scikit-learn</a></li><li><a href="/projetos/?tecnologia=pandas">pandas</a></li><li><a href="/projetos/?tecnologia=Plotly">Plotly</a></li><li><a href="/projetos/?tecnologia=Streamlit">Streamlit</a></li></ul></dd></div>
+      <div><dt>Fontes de dados</dt><dd><ul><li>Vendas de uma rede alemã com 35 lojas</li><li>Vendas de uma padaria francesa</li><li>Vendas de um restaurante de pratos prontos</li><li>Produtos frescos de lojas da China, para medir a correção dos dias com falta</li></ul></dd></div>
+    </dl>
+  </aside>
+  <div class="texto">
+    <section><h2>Problema</h2><p>Padarias e rotisserias decidem todo dia quanto produzir sem saber quanto vão vender. Produzir demais gera descarte, e produzir de menos perde venda.</p><p>O aplicativo recebe a planilha da própria loja, ajusta o modelo a ela e devolve a ficha de produção do próximo dia aberto.</p></section>
+    <figure>
+<a href="https://fornada-de-amanha.streamlit.app"><img class="borda" src="/img/apps/producao-padaria.webp" width="1440" height="862" alt="Tela do aplicativo Fornada de amanhã"></a>      <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
+    </figure>
+    <section><h2>Modelos e métodos aplicados</h2>
+      <dl class="modelos"><div><dt>LightGBM com erro absoluto</dt><dd>Previsão central, treinada com as três bases juntas.</dd></div><div><dt>Rede neural residual</dt><dd>Estima 13 quantis da procura. Média de cinco treinos.</dd></div><div><dt>Ajuste à loja</dt><dd>Árvores pequenas aprendem o que o modelo geral erra naquela loja.</dd></div><div><dt>Modelo do jornaleiro</dt><dd>Transforma a distribuição da procura em quantidade a produzir.</dd></div></dl></section>
+    <section><h2>Caminho dos dados à resposta</h2>
+      <ol class="fluxo"><li><h3>Correção dos dias com falta</h3><p>Quando o item acaba antes do fechamento, a venda subestima a procura. A correção reduziu esse erro de 33% para 16%.</p></li><li><h3>Previsão da procura</h3><p>A média de árvores de decisão e de uma rede neural estima a venda de cada item.</p></li><li><h3>Ajuste à loja</h3><p>O modelo geral aprende com as vendas do arquivo enviado.</p></li><li><h3>Da previsão à quantidade</h3><p>O usuário escolhe a chance de o item bastar para o dia, e a produção sai dessa escolha.</p></li></ol></section>
+    <section><h2>Como o erro foi medido</h2><ul class="lista"><li>Lojas nunca vistas: 35 lojas em cinco grupos.</li><li>Meses de teste posteriores aos das escolhas.</li><li>Padaria francesa e restaurante inteiros fora do treino.</li></ul></section>
+    <section><h2>Resultado</h2>
+      <h3 id="bt">Erro por item e dia na rede de lojas</h3><p class="nota">Quanto menor, melhor.</p>
+      <ul class="barras" aria-labelledby="bt"><li><span class="nome">Mesmo dia da semana passada</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">24,4%</span></li><li><span class="nome">Média com ritmo recente</span><span class="trilho"><span style="width:88.9%"></span></span><span class="valor">21,7%</span></li><li><span class="nome">Média de 4 semanas</span><span class="trilho"><span style="width:85.2%"></span></span><span class="valor">20,8%</span></li><li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:74.2%"></span></span><span class="valor">18,1%</span></li></ul>
+      <p class="nota">Lojas que ficaram fora do treino. Na padaria francesa, o modelo errou 22,9%, e no restaurante, 24,5%.</p></section>
+<figure><div class="rolagem"><img src="/img/figuras/producao-padaria.webp" loading="lazy" alt="Sobra e falta no teste, conforme a margem de segurança escolhida."></div><figcaption>Sobra e falta no teste, conforme a margem de segurança escolhida.</figcaption></figure>    <section><h2>Limites</h2><ul class="lista"><li>As bases são europeias. Ainda não houve teste em loja brasileira.</li><li>Encomendas, promoções e limites de forno e de equipe não entram na conta.</li><li>Em mudanças rápidas de movimento, como o início da alta temporada, a falta passa do esperado.</li></ul></section>
+  </div>
 </div>
-<nav class="faixa vizinhos" aria-label="Outros projetos">
+<nav class="larg vizinhos" aria-label="Outros projetos">
   <a href="/projetos/deteccao-epi/"><span>Projeto anterior</span>Detecção de EPI</a>
   <a href="/projetos/previsao-pagamentos/"><span>Próximo projeto</span>Quando vão pagar</a>
 </nav>
 </main>
-<footer class="faixa rodape" id="contato">
-  <div>
-    <h2>Contato</h2>
-    <p>Escreva para conversar sobre projetos, dados e inteligência artificial.</p>
+<footer class="rodape" id="contato">
+  <div class="larg">
+    <div><h2>Contato</h2><p>Projetos, dados e inteligência artificial.</p></div>
+    <ul class="contatos">
+      <li><a href="mailto:macieiracesar@gmail.com"><span>E-mail</span>macieiracesar@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/cesarmacieira/"><span>LinkedIn</span>cesarmacieira</a></li>
+      <li><a href="https://github.com/cesarmacieira"><span>GitHub</span>cesarmacieira</a></li>
+      <li><a href="http://lattes.cnpq.br/5789298041489860"><span>Lattes</span>Currículo acadêmico</a></li>
+    </ul>
+    <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
   </div>
-  <ul class="contatos">
-<li><a href="mailto:macieiracesar@gmail.com">macieiracesar@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cesarmacieira/">LinkedIn</a></li>    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
-<li><a href="http://lattes.cnpq.br/5789298041489860">Lattes</a></li>  </ul>
-  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
 </footer>
 </body>
 </html>

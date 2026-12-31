@@ -1,75 +1,63 @@
 {% extends "base.html" %}
+{% set repo = github ~ "/" ~ p.slug %}
 {% block titulo %}{{ p.nome }}, por {{ perfil.nome }}{% endblock %}
 {% block descricao %}{{ p.resumo }}{% endblock %}
 {% block conteudo %}
-{% set repo = github ~ "/" ~ p.slug %}
-<section class="faixa cabeca">
+<section class="larg cabeca">
   <p class="trilha"><a href="/projetos/">Projetos</a> / {{ p.tema }}</p>
-  <h1>{{ p.achado }}</h1>
-  <p>{{ p.nome }}. {{ p.resumo }}</p>
+  <h1>{{ p.nome }}</h1>
+  <p class="chamada">{{ p.achado }}. {{ p.resumo }}</p>
   <p class="acoes">
     {% if p.app %}<a class="botao" href="{{ p.app }}">Abrir o aplicativo</a>{% endif %}
-    <a class="botao{% if p.app %} vazado{% endif %}" href="{{ repo }}">{{ p.codigo|default("Código") }}</a>
+    <a class="botao{% if p.app %} vazado{% endif %}" href="{{ repo }}">{{ p.codigo|default("Ver o código") }}</a>
     {% if p.pdf %}<a class="botao vazado" href="{{ repo }}/blob/main/{{ p.pdf }}">Relatório técnico</a>{% endif %}
   </p>
 </section>
-<ul class="faixa numeros">
-  {% for n, d in p.numeros %}<li><strong>{{ n }}</strong><span>{{ d }}</span></li>{% endfor %}
-</ul>
-<div class="faixa corpo">
-  <section class="dupla">
-    <h2>O problema</h2>
-    <div>{% for t in p.problema %}<p>{{ t }}</p>{% endfor %}</div>
-  </section>
-  {% if p.app %}
-  <figure class="captura">
-    <a href="{{ p.app }}"><img src="/img/apps/{{ p.slug }}.webp" width="1440" height="862" alt="Tela inicial do aplicativo {{ p.nome }}"></a>
-    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
-  </figure>
-  {% elif not p.figura %}
-  <figure class="captura">
-    <img src="/img/apps/{{ p.slug }}.webp" width="1440" height="862" alt="Tela do aplicativo {{ p.nome }}">
-    <figcaption>Tela do aplicativo, que roda no computador do usuário.</figcaption>
-  </figure>
-  {% endif %}
-  <section class="dupla">
-    <h2>Como funciona</h2>
-    <ol class="passos">{% for t, d in p.passos %}<li><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ol>
-  </section>
-  {% if p.barras %}
-  {% set maximo = p.barras["itens"]|map(attribute=1)|max %}
-  <section class="dupla">
-    <h2>O resultado</h2>
-    <div>
-      <h3 id="barras-titulo">{{ p.barras.titulo }}</h3>
-      <p class="leitura">{{ "Quanto menor, melhor." if p.barras.melhor == "menor" else "Quanto maior, melhor." }}</p>
-      <ul class="barras" aria-labelledby="barras-titulo">
-        {% for nome, v in p.barras["itens"] %}
-        <li{% if loop.last and p.barras.destaque|default(true) %} class="nosso"{% endif %}><span class="nome">{{ nome }}</span><span class="trilho"><span style="width:{{ (v / maximo * 100)|round(1) }}%"></span></span><span class="valor">{{ v|numero }}{{ p.barras.unidade }}</span></li>
-        {% endfor %}
-      </ul>
-      <p class="nota">{{ p.barras.nota }}</p>
-    </div>
-  </section>
-  {% endif %}
-  {% if p.figura %}
-  <figure class="figura">
-    <div class="rolagem"><img src="/img/figuras/{{ p.slug }}.webp" loading="lazy" alt="{{ p.figura }}"></div>
-    <figcaption>{{ p.figura }}</figcaption>
-  </figure>
-  {% endif %}
-  <section class="dupla limites">
-    <h2>O que ele não faz</h2>
-    <ul>{% for t in p.limites %}<li>{{ t }}</li>{% endfor %}</ul>
-  </section>
-  <section class="ficha">
-    <div><h2>Dados</h2><ul>{% for t in p.dados %}<li>{{ t }}</li>{% endfor %}</ul></div>
-    <div><h2>Técnicas</h2><ul>{% for t in p.tecnicas %}<li>{{ t }}</li>{% endfor %}</ul></div>
-    <div><h2>Ferramentas</h2><ul>{% for t in p.ferramentas %}<li>{{ t }}</li>{% endfor %}</ul></div>
-  </section>
+<div class="faixa-numeros"><ul class="larg numeros">{% for n, d in p.numeros %}<li><strong>{{ n }}</strong><span>{{ d }}</span></li>{% endfor %}</ul></div>
+<div class="larg estudo">
+  <aside class="ficha" aria-label="Ficha técnica">
+    <h2>Ficha técnica</h2>
+    <dl>
+      <div><dt>Resultado principal</dt><dd><strong>{{ p.ficha.metrica }}</strong></dd></div>
+      <div><dt>Volume</dt><dd>{{ p.ficha.volume }}</dd></div>
+      <div><dt>Técnicas</dt><dd><ul>{% for t in p.tecnicas %}<li><a href="/projetos/?tecnica={{ t|urlencode }}">{{ t }}</a></li>{% endfor %}</ul></dd></div>
+      <div><dt>Tecnologias</dt><dd><ul class="etiquetas">{% for t in p.ferramentas %}<li><a href="/projetos/?tecnologia={{ t|urlencode }}">{{ t }}</a></li>{% endfor %}</ul></dd></div>
+      <div><dt>Fontes de dados</dt><dd><ul>{% for t in p.dados %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
+    </dl>
+  </aside>
+  <div class="texto">
+    <section><h2>Problema</h2>{% for t in p.problema %}<p>{{ t }}</p>{% endfor %}</section>
+    {% if p.slug == "contagem-domicilios" %}
+    <figure class="mapa">
+      <div class="quadro"><canvas id="grade" role="img" aria-label="Mapa de São José dos Campos em quadrados de 200 metros, com os domicílios do Censo 2022 à esquerda e os estimados pelo modelo à direita."></canvas>
+        <span class="rotulo censo">Censo 2022</span><span class="rotulo modelo">Modelo</span>
+        <input type="range" id="divisor" min="0" max="100" value="50" aria-label="Posição da divisão entre o Censo e a estimativa"></div>
+      <figcaption>Domicílios na área urbana de São José dos Campos. Arraste para comparar. No total do município, a estimativa ficou 0,9% acima do Censo.</figcaption>
+    </figure>
+    {% elif p.app or not p.figura %}
+    <figure>
+      {% if p.app %}<a href="{{ p.app }}">{% endif %}<img class="borda" src="/img/apps/{{ p.slug }}.webp" width="1440" height="862" alt="Tela do aplicativo {{ p.nome }}">{% if p.app %}</a>{% endif %}
+      <figcaption>{% if p.app %}Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.{% else %}Tela do aplicativo, que roda no computador do usuário.{% endif %}</figcaption>
+    </figure>
+    {% endif %}
+    <section><h2>Modelos e métodos aplicados</h2>
+      <dl class="modelos">{% for n, d in p.ficha.modelos %}<div><dt>{{ n }}</dt><dd>{{ d }}</dd></div>{% endfor %}</dl></section>
+    <section><h2>Caminho dos dados à resposta</h2>
+      <ol class="fluxo">{% for t, d in p.passos %}<li><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ol></section>
+    <section><h2>Como o erro foi medido</h2><ul class="lista">{% for t in p.ficha.validacao %}<li>{{ t }}</li>{% endfor %}</ul></section>
+    {% if p.barras %}{% set maximo = p.barras["itens"]|map(attribute=1)|max %}
+    <section><h2>Resultado</h2>
+      <h3 id="bt">{{ p.barras.titulo }}</h3><p class="nota">{{ "Quanto menor, melhor." if p.barras.melhor == "menor" else "Quanto maior, melhor." }}</p>
+      <ul class="barras" aria-labelledby="bt">{% for nome, v in p.barras["itens"] %}<li{% if loop.last and p.barras.destaque|default(true) %} class="nosso"{% endif %}><span class="nome">{{ nome }}</span><span class="trilho"><span style="width:{{ (v / maximo * 100)|round(1) }}%"></span></span><span class="valor">{{ v|numero }}{{ p.barras.unidade }}</span></li>{% endfor %}</ul>
+      <p class="nota">{{ p.barras.nota }}</p></section>
+    {% endif %}
+    {% if p.figura %}<figure><div class="rolagem"><img src="/img/figuras/{{ p.slug }}.webp" loading="lazy" alt="{{ p.figura }}"></div><figcaption>{{ p.figura }}</figcaption></figure>{% endif %}
+    <section><h2>Limites</h2><ul class="lista">{% for t in p.limites %}<li>{{ t }}</li>{% endfor %}</ul></section>
+  </div>
 </div>
-<nav class="faixa vizinhos" aria-label="Outros projetos">
+<nav class="larg vizinhos" aria-label="Outros projetos">
   <a href="/projetos/{{ anterior.slug }}/"><span>Projeto anterior</span>{{ anterior.nome }}</a>
   <a href="/projetos/{{ proximo.slug }}/"><span>Próximo projeto</span>{{ proximo.nome }}</a>
 </nav>
 {% endblock %}
+{% block script %}{% if p.slug == "contagem-domicilios" %}<script src="/js/mapa.js?v={{ versao }}" defer></script>{% endif %}{% endblock %}

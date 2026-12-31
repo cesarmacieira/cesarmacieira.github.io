@@ -13,88 +13,83 @@
 <meta property="og:url" content="https://cesarmacieira.github.io/projetos/contagem-domicilios/">
 <meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d3bd1">
+<meta name="theme-color" content="#0a4f57">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=c4f7806c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a4dc65ea">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
-<header class="faixa topo">
-  <a class="marca" href="/">César Macieira</a>
-  <nav aria-label="Principal">
-    <a href="/projetos/" aria-current="page">Projetos</a>
-    <a href="/inteligencia-artificial/"><span class="longo">Inteligência artificial</span><abbr class="curto" title="Inteligência artificial">IA</abbr></a>
-<a href="/trajetoria/">Trajetória</a>    <a href="#contato">Contato</a>
-  </nav>
+<header class="topo">
+  <div class="larg">
+    <a class="marca" href="/">César Macieira</a>
+    <nav aria-label="Principal">
+      <a href="/projetos/" aria-current="page">Projetos</a>
+      <a href="/inteligencia-artificial/">Métodos de IA</a>
+      <a href="/trajetoria/">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
 </header>
 <main id="conteudo">
-<section class="faixa cabeca">
+<section class="larg cabeca">
   <p class="trilha"><a href="/projetos/">Projetos</a> / Cidades</p>
-  <h1>Quantos domicílios há em cada parte da cidade, entre um Censo e outro</h1>
-  <p>Contagem de domicílios. Estima os domicílios em quadrados de 200 m com imagens de satélite, ligações de energia e Censos.</p>
+  <h1>Contagem de domicílios</h1>
+  <p class="chamada">Quantos domicílios há em cada parte da cidade, entre um Censo e outro. Estima os domicílios em quadrados de 200 m com imagens de satélite, ligações de energia e Censos.</p>
   <p class="acoes">
-<a class="botao" href="https://contagem-domicilios.streamlit.app">Abrir o aplicativo</a>    <a class="botao vazado" href="https://github.com/cesarmacieira/contagem-domicilios">Código</a>
+<a class="botao" href="https://contagem-domicilios.streamlit.app">Abrir o aplicativo</a>    <a class="botao vazado" href="https://github.com/cesarmacieira/contagem-domicilios">Ver o código</a>
 <a class="botao vazado" href="https://github.com/cesarmacieira/contagem-domicilios/blob/main/documentos/relatorio-tecnico.pdf">Relatório técnico</a>  </p>
 </section>
-<ul class="faixa numeros">
-<li><strong>8,4%</strong><span>de erro em quadrados de 1 km, em seis cidades reservadas para a prova</span></li><li><strong>+0,5%</strong><span>de diferença no total dessas seis cidades</span></li><li><strong>43</strong><span>municípios paulistas no estudo</span></li></ul>
-<div class="faixa corpo">
-  <section class="dupla">
-    <h2>O problema</h2>
-    <div><p>O Censo conta os domicílios do país a cada dez anos ou mais. Nesse intervalo, bairros surgem, crescem e ganham prédios. Prefeituras e empresas de água e de energia precisam saber onde estão os domicílios para dimensionar redes e encontrar áreas sem atendimento.</p><p>O projeto mostra até onde os dados públicos permitem estimar esse número em cada parte da cidade, com erro conhecido.</p></div>
-  </section>
-  <figure class="captura">
-    <a href="https://contagem-domicilios.streamlit.app"><img src="/img/apps/contagem-domicilios.webp" width="1440" height="862" alt="Tela inicial do aplicativo Contagem de domicílios"></a>
-    <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
-  </figure>
-  <section class="dupla">
-    <h2>Como funciona</h2>
-    <ol class="passos"><li><h3>Uma grade única</h3><p>Mapas de construções, ligações de energia e Censos foram levados para 575.637 quadrados de 200 m.</p></li><li><h3>Uma conta de partida</h3><p>As ligações de energia são repartidas entre as construções próximas de cada poste.</p></li><li><h3>Dois modelos que corrigem a conta</h3><p>Árvores de decisão e uma rede neural convolucional erram de formas diferentes, e a média das duas erra menos que cada uma.</p></li><li><h3>Prova em cidades reservadas</h3><p>Atibaia, Jacareí, Jundiaí, Limeira, São Roque e Ubatuba não participaram de nenhuma escolha.</p></li></ol>
-  </section>
-  <section class="dupla">
-    <h2>O resultado</h2>
-    <div>
-      <h3 id="barras-titulo">Erro em quadrados de 1 km, nas seis cidades da prova</h3>
-      <p class="leitura">Quanto menor, melhor.</p>
-      <ul class="barras" aria-labelledby="barras-titulo">
-        <li><span class="nome">Só satélite</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">18,2%</span></li>
-        <li><span class="nome">Soma simples das ligações</span><span class="trilho"><span style="width:56.0%"></span></span><span class="valor">10,2%</span></li>
-        <li class="nosso"><span class="nome">Modelo final</span><span class="trilho"><span style="width:46.2%"></span></span><span class="valor">8,4%</span></li>
-      </ul>
-      <p class="nota">Erro absoluto percentual ponderado. Intervalo de 95% do modelo final: 7,8% a 9,2%.</p>
-    </div>
-  </section>
-  <figure class="figura">
-    <div class="rolagem"><img src="/img/figuras/contagem-domicilios.webp" loading="lazy" alt="Domicílios por quadrado de 200 m em São José dos Campos, em 2022: à esquerda, o Censo; à direita, a estimativa."></div>
-    <figcaption>Domicílios por quadrado de 200 m em São José dos Campos, em 2022: à esquerda, o Censo; à direita, a estimativa.</figcaption>
-  </figure>
-  <section class="dupla limites">
-    <h2>O que ele não faz</h2>
-    <ul><li>Onde mais de 75% dos domicílios são apartamentos, a estimativa fica cerca de 16% abaixo do Censo.</li><li>O erro em um único quadrado de 200 m é alto. O uso indicado é em somas de 1 km² ou mais.</li><li>A evolução depois de 2022 não pôde ser conferida, porque não há contagem oficial posterior.</li><li>O estudo cobre só municípios paulistas. Outros estados exigem nova avaliação.</li></ul>
-  </section>
-  <section class="ficha">
-    <div><h2>Dados</h2><ul><li>Open Buildings 2.5D Temporal, do Google Research</li><li>Base de Dados Geográfica da Distribuidora, da ANEEL</li><li>Censos Demográficos de 2010 e 2022, do IBGE</li></ul></div>
-    <div><h2>Técnicas</h2><ul><li>Árvores de decisão</li><li>Redes neurais</li><li>Dados geográficos</li></ul></div>
-    <div><h2>Ferramentas</h2><ul><li>Python</li><li>LightGBM</li><li>PyTorch</li><li>GeoPandas</li><li>Rasterio</li><li>Streamlit</li></ul></div>
-  </section>
+<div class="faixa-numeros"><ul class="larg numeros"><li><strong>8,4%</strong><span>de erro em quadrados de 1 km, em seis cidades reservadas para a prova</span></li><li><strong>+0,5%</strong><span>de diferença no total dessas seis cidades</span></li><li><strong>43</strong><span>municípios paulistas no estudo</span></li></ul></div>
+<div class="larg estudo">
+  <aside class="ficha" aria-label="Ficha técnica">
+    <h2>Ficha técnica</h2>
+    <dl>
+      <div><dt>Resultado principal</dt><dd><strong>WAPE de 8,4% por km²</strong></dd></div>
+      <div><dt>Volume</dt><dd>575.637 quadrados de 200 m e 11 milhões de domicílios</dd></div>
+      <div><dt>Técnicas</dt><dd><ul><li><a href="/projetos/?tecnica=%C3%81rvores%20de%20decis%C3%A3o">Árvores de decisão</a></li><li><a href="/projetos/?tecnica=Redes%20neurais">Redes neurais</a></li><li><a href="/projetos/?tecnica=Vis%C3%A3o%20computacional">Visão computacional</a></li><li><a href="/projetos/?tecnica=Dados%20geogr%C3%A1ficos">Dados geográficos</a></li></ul></dd></div>
+      <div><dt>Tecnologias</dt><dd><ul class="etiquetas"><li><a href="/projetos/?tecnologia=Python">Python</a></li><li><a href="/projetos/?tecnologia=LightGBM">LightGBM</a></li><li><a href="/projetos/?tecnologia=PyTorch">PyTorch</a></li><li><a href="/projetos/?tecnologia=scikit-learn">scikit-learn</a></li><li><a href="/projetos/?tecnologia=GeoPandas">GeoPandas</a></li><li><a href="/projetos/?tecnologia=Rasterio">Rasterio</a></li><li><a href="/projetos/?tecnologia=SciPy">SciPy</a></li><li><a href="/projetos/?tecnologia=pandas">pandas</a></li><li><a href="/projetos/?tecnologia=PyDeck">PyDeck</a></li><li><a href="/projetos/?tecnologia=Plotly">Plotly</a></li><li><a href="/projetos/?tecnologia=Streamlit">Streamlit</a></li></ul></dd></div>
+      <div><dt>Fontes de dados</dt><dd><ul><li>Open Buildings 2.5D Temporal, do Google Research</li><li>Base de Dados Geográfica da Distribuidora, da ANEEL</li><li>Censos Demográficos de 2010 e 2022, do IBGE</li></ul></dd></div>
+    </dl>
+  </aside>
+  <div class="texto">
+    <section><h2>Problema</h2><p>O Censo conta os domicílios do país a cada dez anos ou mais. Nesse intervalo, bairros surgem, crescem e ganham prédios. Prefeituras e empresas de água e de energia precisam saber onde estão os domicílios para dimensionar redes e encontrar áreas sem atendimento.</p><p>O projeto mostra até onde os dados públicos permitem estimar esse número em cada parte da cidade, com erro conhecido.</p></section>
+    <figure class="mapa">
+      <div class="quadro"><canvas id="grade" role="img" aria-label="Mapa de São José dos Campos em quadrados de 200 metros, com os domicílios do Censo 2022 à esquerda e os estimados pelo modelo à direita."></canvas>
+        <span class="rotulo censo">Censo 2022</span><span class="rotulo modelo">Modelo</span>
+        <input type="range" id="divisor" min="0" max="100" value="50" aria-label="Posição da divisão entre o Censo e a estimativa"></div>
+      <figcaption>Domicílios na área urbana de São José dos Campos. Arraste para comparar. No total do município, a estimativa ficou 0,9% acima do Censo.</figcaption>
+    </figure>
+    <section><h2>Modelos e métodos aplicados</h2>
+      <dl class="modelos"><div><dt>LightGBM com perda de Poisson</dt><dd>400 árvores de até 31 folhas. Acerta melhor a soma.</dd></div><div><dt>LightGBM com erro absoluto</dt><dd>Mesma estrutura. Acerta melhor o quadrado típico.</dd></div><div><dt>Rede convolucional em PyTorch</dt><dd>Lê o mapa de construções em janelas de 3,2 km. Treinada três vezes, com média.</dd></div><div><dt>Mapeamento dasimétrico</dt><dd>Reparte as ligações de energia entre as construções vizinhas de cada poste.</dd></div></dl></section>
+    <section><h2>Caminho dos dados à resposta</h2>
+      <ol class="fluxo"><li><h3>Uma grade única</h3><p>Mapas de construções, ligações de energia e Censos foram levados para 575.637 quadrados de 200 m.</p></li><li><h3>Uma conta de partida</h3><p>As ligações de energia são repartidas entre as construções próximas de cada poste.</p></li><li><h3>Dois modelos que corrigem a conta</h3><p>Árvores de decisão e uma rede neural convolucional erram de formas diferentes, e a média das duas erra menos que cada uma.</p></li><li><h3>Prova em cidades reservadas</h3><p>Atibaia, Jacareí, Jundiaí, Limeira, São Roque e Ubatuba não participaram de nenhuma escolha.</p></li></ol></section>
+    <section><h2>Como o erro foi medido</h2><ul class="lista"><li>Separação por município inteiro, porque quadrados vizinhos são parecidos.</li><li>Seis municípios fora de todas as escolhas.</li><li>Intervalo de 95% com mil reamostragens.</li></ul></section>
+    <section><h2>Resultado</h2>
+      <h3 id="bt">Erro em quadrados de 1 km, nas seis cidades da prova</h3><p class="nota">Quanto menor, melhor.</p>
+      <ul class="barras" aria-labelledby="bt"><li><span class="nome">Só satélite</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">18,2%</span></li><li><span class="nome">Soma simples das ligações</span><span class="trilho"><span style="width:56.0%"></span></span><span class="valor">10,2%</span></li><li class="nosso"><span class="nome">Modelo final</span><span class="trilho"><span style="width:46.2%"></span></span><span class="valor">8,4%</span></li></ul>
+      <p class="nota">Erro absoluto percentual ponderado. Intervalo de 95% do modelo final: 7,8% a 9,2%.</p></section>
+<figure><div class="rolagem"><img src="/img/figuras/contagem-domicilios.webp" loading="lazy" alt="Domicílios por quadrado de 200 m em São José dos Campos, em 2022: à esquerda, o Censo; à direita, a estimativa."></div><figcaption>Domicílios por quadrado de 200 m em São José dos Campos, em 2022: à esquerda, o Censo; à direita, a estimativa.</figcaption></figure>    <section><h2>Limites</h2><ul class="lista"><li>Onde mais de 75% dos domicílios são apartamentos, a estimativa fica cerca de 16% abaixo do Censo.</li><li>O erro em um único quadrado de 200 m é alto. O uso indicado é em somas de 1 km² ou mais.</li><li>A evolução depois de 2022 não pôde ser conferida, porque não há contagem oficial posterior.</li><li>O estudo cobre só municípios paulistas. Outros estados exigem nova avaliação.</li></ul></section>
+  </div>
 </div>
-<nav class="faixa vizinhos" aria-label="Outros projetos">
+<nav class="larg vizinhos" aria-label="Outros projetos">
   <a href="/projetos/catalogo-carros/"><span>Projeto anterior</span>Catálogo de carros 0 km</a>
   <a href="/projetos/cortes-geracao/"><span>Próximo projeto</span>Cortes de geração eólica e solar</a>
 </nav>
 </main>
-<footer class="faixa rodape" id="contato">
-  <div>
-    <h2>Contato</h2>
-    <p>Escreva para conversar sobre projetos, dados e inteligência artificial.</p>
+<footer class="rodape" id="contato">
+  <div class="larg">
+    <div><h2>Contato</h2><p>Projetos, dados e inteligência artificial.</p></div>
+    <ul class="contatos">
+      <li><a href="mailto:macieiracesar@gmail.com"><span>E-mail</span>macieiracesar@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/cesarmacieira/"><span>LinkedIn</span>cesarmacieira</a></li>
+      <li><a href="https://github.com/cesarmacieira"><span>GitHub</span>cesarmacieira</a></li>
+      <li><a href="http://lattes.cnpq.br/5789298041489860"><span>Lattes</span>Currículo acadêmico</a></li>
+    </ul>
+    <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
   </div>
-  <ul class="contatos">
-<li><a href="mailto:macieiracesar@gmail.com">macieiracesar@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cesarmacieira/">LinkedIn</a></li>    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
-<li><a href="http://lattes.cnpq.br/5789298041489860">Lattes</a></li>  </ul>
-  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
 </footer>
-</body>
+<script src="/js/mapa.js?v=a4dc65ea" defer></script></body>
 </html>

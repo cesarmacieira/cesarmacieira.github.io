@@ -3,137 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inteligência artificial, por César Macieira</title>
-<meta name="description" content="Métodos de inteligência artificial usados em projetos reais: visão computacional, redes neurais, previsão, otimização e detecção de anomalias, com o erro medido.">
+<title>Métodos de IA, por César Macieira</title>
+<meta name="description" content="Modelos de inteligência artificial aplicados em projetos: visão computacional, modelos de linguagem, redes neurais, reforço de gradiente, sobrevivência e otimização, com o resultado medido.">
 <link rel="canonical" href="https://cesarmacieira.github.io/inteligencia-artificial/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Inteligência artificial, por César Macieira">
-<meta property="og:description" content="Métodos de inteligência artificial usados em projetos reais: visão computacional, redes neurais, previsão, otimização e detecção de anomalias, com o erro medido.">
+<meta property="og:title" content="Métodos de IA, por César Macieira">
+<meta property="og:description" content="Modelos de inteligência artificial aplicados em projetos: visão computacional, modelos de linguagem, redes neurais, reforço de gradiente, sobrevivência e otimização, com o resultado medido.">
 <meta property="og:url" content="https://cesarmacieira.github.io/inteligencia-artificial/">
 <meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d3bd1">
+<meta name="theme-color" content="#0a4f57">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=c4f7806c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=a4dc65ea">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
-<header class="faixa topo">
-  <a class="marca" href="/">César Macieira</a>
-  <nav aria-label="Principal">
-    <a href="/projetos/">Projetos</a>
-    <a href="/inteligencia-artificial/" aria-current="page"><span class="longo">Inteligência artificial</span><abbr class="curto" title="Inteligência artificial">IA</abbr></a>
-<a href="/trajetoria/">Trajetória</a>    <a href="#contato">Contato</a>
-  </nav>
+<header class="topo">
+  <div class="larg">
+    <a class="marca" href="/">César Macieira</a>
+    <nav aria-label="Principal">
+      <a href="/projetos/">Projetos</a>
+      <a href="/inteligencia-artificial/" aria-current="page">Métodos de IA</a>
+      <a href="/trajetoria/">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
 </header>
 <main id="conteudo">
-<section class="faixa cabeca">
-  <h1>Inteligência artificial</h1>
-  <p>Uso inteligência artificial para prever, reconhecer imagens e apoiar decisões. Cada método desta página aparece em um projeto com código aberto e erro medido.</p>
-</section>
-<section class="faixa">
-  <div class="titulo-secao">
-    <h2>O modelo contra a regra simples</h2>
-    <p>Um modelo só se justifica quando vence a conta que já se fazia sem ele. Estes são os resultados em dados que ficaram fora do treino.</p>
-  </div>
-  <ul class="duelos">
-    <li>
-      <div class="quem"><h3><a href="/projetos/auditoria-precos/">Auditoria de preços</a></h3><p>Sobrepreços encontrados. Quanto maior, melhor.</p></div>
-      <ul class="barras">
-        <li><span class="nome">Mediana dos oito últimos preços</span><span class="trilho"><span style="width:27.4%"></span></span><span class="valor">17%</span></li>
-        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">62%</span></li>
-      </ul>
-    </li>
-    <li>
-      <div class="quem"><h3><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a></h3><p>Horas de corte avisadas. Quanto maior, melhor.</p></div>
-      <ul class="barras">
-        <li><span class="nome">Média dos últimos 7 dias</span><span class="trilho"><span style="width:90.4%"></span></span><span class="valor">85%</span></li>
-        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">94%</span></li>
-      </ul>
-    </li>
-    <li>
-      <div class="quem"><h3><a href="/projetos/previsao-pagamentos/">Quando vão pagar</a></h3><p>Erro no caixa da semana. Quanto menor, melhor.</p></div>
-      <ul class="barras">
-        <li><span class="nome">Vencimento mais atraso mediano</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">4,9%</span></li>
-        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:53.1%"></span></span><span class="valor">2,6%</span></li>
-      </ul>
-    </li>
-    <li>
-      <div class="quem"><h3><a href="/projetos/promocoes-margem/">Conta da promoção</a></h3><p>Erro na venda sem desconto. Quanto menor, melhor.</p></div>
-      <ul class="barras">
-        <li><span class="nome">Média de 8 semanas</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">30,3%</span></li>
-        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:60.1%"></span></span><span class="valor">18,2%</span></li>
-      </ul>
-    </li>
-    <li>
-      <div class="quem"><h3><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a></h3><p>Erro nos domicílios por km². Quanto menor, melhor.</p></div>
-      <ul class="barras">
-        <li><span class="nome">Soma simples das ligações</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">10,2%</span></li>
-        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:82.4%"></span></span><span class="valor">8,4%</span></li>
-      </ul>
-    </li>
-    <li>
-      <div class="quem"><h3><a href="/projetos/producao-padaria/">Fornada de amanhã</a></h3><p>Erro na venda por item e dia. Quanto menor, melhor.</p></div>
-      <ul class="barras">
-        <li><span class="nome">Média de 4 semanas</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">20,8%</span></li>
-        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:87.0%"></span></span><span class="valor">18,1%</span></li>
-      </ul>
-    </li>
-    <li>
-      <div class="quem"><h3><a href="/projetos/fila-navios/">Fila de navios</a></h3><p>Espera simulada por navio. Quanto menor, melhor.</p></div>
-      <ul class="barras">
-        <li><span class="nome">Ordem de chegada</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">59,3 h</span></li>
-        <li class="nosso"><span class="nome">Modelo</span><span class="trilho"><span style="width:82.3%"></span></span><span class="valor">48,8 h</span></li>
-      </ul>
-    </li>
-  </ul>
-</section>
-<section class="faixa clara">
-  <h2>O que faço com cada método</h2>
-  <ul class="areas">
-    <li><h3>Visão computacional</h3><p>Redes que localizam e contam objetos em fotos, vídeos, imagens de drone e de satélite. O trabalho inclui montar a base, dividir sem vazamento e medir o erro em cada tipo de câmera.</p><p class="metodos">Detecção de objetos, contagem por imagem, imagens de satélite, vídeo</p>
-      <p class="onde-usei"><a href="/projetos/deteccao-epi/">Detecção de EPI</a><a href="/projetos/contagem-gado/">Contagem de gado</a><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a></p></li>
-    <li><h3>Redes neurais profundas</h3><p>Redes treinadas em PyTorch para imagens, vendas e preços. Nos projetos de domicílios e de promoções, a média entre a rede e as árvores de decisão errou menos que cada uma sozinha.</p><p class="metodos">Redes convolucionais, combinação de modelos, exportação em ONNX</p>
-      <p class="onde-usei"><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a><a href="/projetos/producao-padaria/">Fornada de amanhã</a><a href="/projetos/promocoes-margem/">Conta da promoção</a><a href="/projetos/auditoria-precos/">Auditoria de preços</a></p></li>
-    <li><h3>Aprendizado de máquina com tabelas</h3><p>Árvores de decisão em sequência para estimar valores e probabilidades com milhares ou milhões de registros.</p><p class="metodos">LightGBM, XGBoost, Extra Trees, busca bayesiana de parâmetros</p>
-      <p class="onde-usei"><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a><a href="/projetos/previsao-pagamentos/">Quando vão pagar</a><a href="/projetos/precos-imoveis-bh-kaggle/">Preços de imóveis em BH</a></p></li>
-    <li><h3>Previsão no tempo</h3><p>Previsões que usam só o que se sabia na data, com faixa provável e teste em períodos posteriores ao treino.</p><p class="metodos">Séries temporais, faixas de previsão, análise de sobrevivência</p>
-      <p class="onde-usei"><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a><a href="/projetos/producao-padaria/">Fornada de amanhã</a><a href="/projetos/previsao-pagamentos/">Quando vão pagar</a><a href="/projetos/analise-de-sobrevivencia/">Análise de sobrevivência</a></p></li>
-    <li><h3>Otimização e simulação</h3><p>A previsão vira decisão: que navio atracar, quanto produzir, que desconto dar e quanto uma bateria recuperaria.</p><p class="metodos">Busca local, simulação de cenários, decisão com custo de erro</p>
-      <p class="onde-usei"><a href="/projetos/fila-navios/">Fila de navios</a><a href="/projetos/producao-padaria/">Fornada de amanhã</a><a href="/projetos/promocoes-margem/">Conta da promoção</a><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a></p></li>
-    <li><h3>Detecção de anomalias</h3><p>Separação entre a variação normal e o que merece atenção, com um limite próprio para cada item.</p><p class="metodos">Preço esperado, limite por item, lista de prioridades</p>
-      <p class="onde-usei"><a href="/projetos/auditoria-precos/">Auditoria de preços</a></p></li>
-  </ul>
-</section>
-<section class="faixa escura">
-  <h2>Da pergunta ao aplicativo</h2>
-  <ol class="etapas"><li><h3>Pergunta e decisão</h3><p>Defino quem vai usar a resposta e o que muda com ela.</p></li><li><h3>Dados e vazamento</h3><p>Separo cidades, lojas, voos ou meses inteiros para o modelo não decorar o que vai ser cobrado.</p></li><li><h3>Regra simples primeiro</h3><p>Meço a conta que qualquer pessoa já faz. É ela que o modelo precisa vencer.</p></li><li><h3>Treino e combinação</h3><p>Comparo árvores, redes e médias entre elas antes da prova final.</p></li><li><h3>Erro com incerteza</h3><p>Uso intervalos de confiança e erro por grupo para mostrar onde o modelo falha.</p></li><li><h3>Aplicativo</h3><p>Entrego uma tela que aceita o arquivo do usuário e explica o resultado.</p></li></ol>
-</section>
-<div class="faixa corpo">
-  <section class="dupla">
-    <h2>IA no trabalho</h2>
-    <ul><li><h3>PNUD, Justiça Centrada nas Pessoas</h3><p>Uso de inteligência artificial para automatizar análises e de técnicas preditivas para classificar e priorizar demandas.</p></li><li><h3>Usiminas e Cast Group</h3><p>Previsão com aprendizado de máquina e aprendizado profundo para reduzir custos e aumentar a produtividade na indústria do aço.</p></li></ul>
-  </section>
-  <section class="dupla">
-    <h2>Ferramentas</h2>
-    <dl class="competencias"><div><dt>Programação e estatística</dt><dd>Python, R, SQL, SAS, SPSS, Minitab, C, Scilab, Pascal</dd></div><div><dt>Aprendizado de máquina</dt><dd>PyTorch, LightGBM, XGBoost, scikit-learn, Ultralytics YOLO, RF-DETR, ONNX</dd></div><div><dt>Nuvem</dt><dd>Azure, Databricks</dd></div><div><dt>Painéis e aplicativos</dt><dd>Streamlit, Shiny, Power BI, Tableau</dd></div></dl>
-  </section>
-  <p><a class="botao cheio" href="/trajetoria/">Ver a trajetória completa</a></p>
-</div>
+<section class="larg cabeca"><h1>Métodos de inteligência artificial</h1><p class="chamada">O modelo usado, o projeto em que ele entrou e o resultado que deu.</p></section>
+<section><div class="larg metodo">
+  <div><h2>Visão computacional</h2><p>Detecção e contagem de objetos em fotos, vídeos, drone e satélite, com o erro medido em cada tipo de câmera.</p></div>
+  <ul class="usos"><li><a href="/projetos/deteccao-epi/">Detecção de EPI</a><p>RF-DETR Medium, ajustado com fotos reais e sintéticas</p><strong><mark>mAP50 de 0,890</mark></strong></li><li><a href="/projetos/contagem-gado/">Contagem de gado</a><p>YOLO11s, com a foto do drone dividida em quadros</p><strong><mark>mAP50 de 0,878</mark></strong></li><li><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a><p>Rede convolucional sobre mapas de construções</p><strong><mark>8,4% de erro por km², com as árvores</mark></strong></li></ul>
+</div></section>
+<section class="clara"><div class="larg metodo">
+  <div><h2>Modelos de linguagem</h2><p>Perguntas em português viram consultas ao banco de dados, com proteção na execução e conferência dos números citados.</p></div>
+  <ul class="usos"><li><a href="/projetos/chat-inteligente/">Chat inteligente</a><p>gpt-oss-120b ou Qwen2.5-Coder, gerando SQL</p><strong><mark>26 indicadores consultáveis</mark></strong></li></ul>
+</div></section>
+<section><div class="larg metodo">
+  <div><h2>Redes neurais</h2><p>Redes em PyTorch para vendas, preços e mapas, quase sempre em média com árvores de decisão.</p></div>
+  <ul class="usos"><li><a href="/projetos/promocoes-margem/">Conta da promoção</a><p>Rede com atenção sobre 64 semanas de venda</p><strong><mark>18,2% de erro, contra 30,3%</mark></strong></li><li><a href="/projetos/producao-padaria/">Fornada de amanhã</a><p>Rede residual que estima 13 quantis da procura</p><strong><mark>18,1% de erro, contra 20,8%</mark></strong></li><li><a href="/projetos/auditoria-precos/">Auditoria de preços</a><p>Rede residual em média com LightGBM, pela ficha técnica</p><strong><mark>3,1% de erro mediano em tubos</mark></strong></li></ul>
+</div></section>
+<section class="clara"><div class="larg metodo">
+  <div><h2>Árvores de decisão com reforço de gradiente</h2><p>A base da maior parte dos projetos com tabelas, com a perda escolhida conforme o problema: Poisson, Huber, erro absoluto ou quantil.</p></div>
+  <ul class="usos"><li><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a><p>Classificador que dá a chance de corte em cada hora</p><strong><mark>94% das horas avisadas</mark></strong></li><li><a href="/projetos/fila-navios/">Fila de navios</a><p>LightGBM com perda de Huber e faixa ajustada</p><strong><mark>25,1% de erro, contra 32,8%</mark></strong></li><li><a href="/projetos/auditoria-precos/">Auditoria de preços</a><p>LightGBM para o preço e para o erro típico de cada item</p><strong><mark>62% dos sobrepreços, contra 17%</mark></strong></li><li><a href="/projetos/precos-imoveis-bh-kaggle/">Preços de imóveis em BH</a><p>Extra Trees, Random Forest e XGBoost</p><strong><mark>19,8% de erro no preço</mark></strong></li></ul>
+</div></section>
+<section><div class="larg metodo">
+  <div><h2>Tempo até um evento</h2><p>Modelos que usam também a informação de quem ainda não pagou ou ainda não cancelou.</p></div>
+  <ul class="usos"><li><a href="/projetos/previsao-pagamentos/">Quando vão pagar</a><p>XGBoost com a chance de pagamento em cada dia útil</p><strong><mark>2,3 dias de erro médio</mark></strong></li><li><a href="/projetos/analise-de-sobrevivencia/">Análise de sobrevivência</a><p>Kaplan-Meier, Weibull, log-normal e Cox</p><strong><mark>concordância de 0,92</mark></strong></li></ul>
+</div></section>
+<section class="clara"><div class="larg metodo">
+  <div><h2>Otimização e simulação</h2><p>A previsão vira decisão: a ordem da fila, a quantidade da fornada, o desconto da campanha.</p></div>
+  <ul class="usos"><li><a href="/projetos/fila-navios/">Fila de navios</a><p>Busca local sobre a ordem de atracação</p><strong><mark>−17,7% de espera simulada</mark></strong></li><li><a href="/projetos/producao-padaria/">Fornada de amanhã</a><p>Quantidade pelo quantil que equilibra sobra e falta</p><strong><mark>−26% de sobra, com a mesma falta</mark></strong></li><li><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a><p>Simulação hora a hora de carga e descarga de bateria</p><strong><mark>feita com os cortes já medidos</mark></strong></li></ul>
+</div></section>
+<section><div class="larg secao">
+  <div class="entrada"><h2>Como trabalho</h2><p>O mesmo cuidado em todos os projetos, da pergunta ao aplicativo.</p></div>
+  <ul class="principios"><li><h3>Prova em dados que o modelo não viu</h3><p>Cidades, lojas ou meses inteiros ficam reservados para a medida final.</p></li><li><h3>Comparação com a regra simples</h3><p>Um modelo só vale a pena se errar menos que a conta que qualquer pessoa já faz.</p></li><li><h3>Limites por escrito</h3><p>Cada projeto diz onde falha, o que é simulado e o que não deve ser prometido.</p></li><li><h3>Resultado que se usa</h3><p>Oito estudos têm aplicativo no ar e relatório técnico. O código de todos é público.</p></li></ul>
+</div></section>
 </main>
-<footer class="faixa rodape" id="contato">
-  <div>
-    <h2>Contato</h2>
-    <p>Escreva para conversar sobre projetos, dados e inteligência artificial.</p>
+<footer class="rodape" id="contato">
+  <div class="larg">
+    <div><h2>Contato</h2><p>Projetos, dados e inteligência artificial.</p></div>
+    <ul class="contatos">
+      <li><a href="mailto:macieiracesar@gmail.com"><span>E-mail</span>macieiracesar@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/cesarmacieira/"><span>LinkedIn</span>cesarmacieira</a></li>
+      <li><a href="https://github.com/cesarmacieira"><span>GitHub</span>cesarmacieira</a></li>
+      <li><a href="http://lattes.cnpq.br/5789298041489860"><span>Lattes</span>Currículo acadêmico</a></li>
+    </ul>
+    <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
   </div>
-  <ul class="contatos">
-<li><a href="mailto:macieiracesar@gmail.com">macieiracesar@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cesarmacieira/">LinkedIn</a></li>    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
-<li><a href="http://lattes.cnpq.br/5789298041489860">Lattes</a></li>  </ul>
-  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
 </footer>
 </body>
 </html>

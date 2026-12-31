@@ -3,6 +3,7 @@
 Uso: python gerador/gerar.py
 """
 import shutil
+from collections import Counter
 from datetime import date
 from hashlib import md5
 from pathlib import Path
@@ -26,16 +27,20 @@ def principal():
     amb = Environment(loader=FileSystemLoader(RAIZ / "gerador" / "modelos"), autoescape=True,
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     amb.filters["numero"] = numero
+    for p in c.PROJETOS:
+        p["ficha"] = c.FICHAS[p["slug"]]
+    usos = Counter(f for p in c.PROJETOS for f in p["ferramentas"])
+    pilha = [(g, sorted(((f, usos.pop(f)) for f in fs), key=lambda x: (-x[1], x[0].lower()))) for g, fs in c.PILHA]
+    assert not usos, f"tecnologias sem grupo em PILHA: {list(usos)}"
     tecnicas = {}
     for p in c.PROJETOS:
         for t in p["tecnicas"]:
             tecnicas.setdefault(t, []).append(p)
     tecnicas = dict(sorted(tecnicas.items(), key=lambda kv: (-len(kv[1]), kv[0])))
-    temas = sorted({p["tema"] for p in c.PROJETOS})
-    por_slug = {p["slug"]: p for p in c.PROJETOS}
-    tem_trajetoria = any(c.PERFIL[k] for k in ("sobre", "experiencia", "formacao", "publicacoes"))
-    comum = dict(versao=md5((SAIDA / "css" / "site.css").read_bytes()).hexdigest()[:8], perfil=c.PERFIL, ia=c.IA, por_slug=por_slug, projetos=c.PROJETOS, github=c.GITHUB, endereco=c.ENDERECO, principios=c.PRINCIPIOS,
-                 tecnicas=tecnicas, temas=temas, tem_trajetoria=tem_trajetoria, ano=date.today().year)
+    marca = md5(b"".join(f.read_bytes() for f in sorted([*SAIDA.glob("css/*.css"), *SAIDA.glob("js/*.js")])))
+    comum = dict(versao=marca.hexdigest()[:8], perfil=c.PERFIL, projetos=c.PROJETOS, por_slug={p["slug"]: p for p in c.PROJETOS},
+                 destaques=c.DESTAQUES, reducao=c.REDUCAO, ia=c.IA, pilha=pilha, tecnicas=tecnicas, principios=c.PRINCIPIOS,
+                 github=c.GITHUB, endereco=c.ENDERECO, ano=date.today().year)
 
     paginas = []
 
@@ -56,8 +61,7 @@ def principal():
         escrever("projeto.html", f"projetos/{p['slug']}/index.html", p=p,
                  anterior=c.PROJETOS[i - 1], proximo=c.PROJETOS[(i + 1) % len(c.PROJETOS)])
     escrever("ia.html", "inteligencia-artificial/index.html")
-    if tem_trajetoria:
-        escrever("trajetoria.html", "trajetoria/index.html")
+    escrever("trajetoria.html", "trajetoria/index.html")
     escrever("404.html", "404.html")
 
     urls = "".join(f"<url><loc>{c.ENDERECO}{u}</loc></url>" for u in paginas)
