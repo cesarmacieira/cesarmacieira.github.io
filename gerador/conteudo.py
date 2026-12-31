@@ -17,7 +17,7 @@ PERFIL = {
     "sobre": [
         "Sou estatístico, com graduação, mestrado e doutorado em Estatística pela Universidade Federal de Minas Gerais (UFMG).",
         "Minha trajetória profissional inclui atuação nos setores de siderurgia, energia, saúde pública, justiça, tecnologia e consultoria, além de experiência em pesquisa acadêmica e aplicada.",
-        "Em projetos de ciência de dados e inteligência artificial, usei métodos estatísticos e aprendizado de máquina para prever cortes na geração de energia eólica e solar. Também desenvolvi aplicações de visão computacional para identificar o uso de equipamentos de proteção em obras.",
+        "Meu trabalho combina estatística, ciência de dados e inteligência artificial. Tenho experiência em planejamento amostral, modelagem preditiva, otimização, visão computacional e processamento de linguagem natural.",
     ],
     # "periodo" segue o currículo: ano/semestre
     "experiencia": [
