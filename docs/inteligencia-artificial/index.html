@@ -11,30 +11,32 @@
 <meta property="og:title" content="Métodos de IA, por César Macieira">
 <meta property="og:description" content="Modelos de inteligência artificial aplicados em projetos: visão computacional, modelos de linguagem, redes neurais, reforço de gradiente, sobrevivência e otimização, com o resultado medido.">
 <meta property="og:url" content="https://cesarmacieira.github.io/inteligencia-artificial/">
-<meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a4f57">
+<meta property="og:image" content="https://cesarmacieira.github.io/img/cesar-macieira.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#020d19">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=a4dc65ea">
+<link rel="stylesheet" href="/css/site.css?v=7f61e0c8">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header class="topo">
   <div class="larg">
-    <a class="marca" href="/">César Macieira</a>
+    <a class="marca" href="/" aria-label="César Macieira, início"><img src="/img/icone.svg" width="56" height="40" alt="">César Macieira</a>
     <nav aria-label="Principal">
-      <a href="/projetos/">Projetos</a>
-      <a href="/inteligencia-artificial/" aria-current="page">Métodos de IA</a>
+      <a href="/">Sobre</a>
       <a href="/trajetoria/">Trajetória</a>
-      <a href="#contato">Contato</a>
+      <a href="/trajetoria/#publicacoes">Publicações</a>
+      <a href="/projetos/">Projetos</a>
+      <a href="/inteligencia-artificial/" aria-current="page"><span>Métodos<span class="sufixo"> de IA</span></span></a>
     </nav>
+    <a class="contato-topo" href="#contato">Contato <span aria-hidden="true">↘</span></a>
   </div>
 </header>
 <main id="conteudo">
-<section class="larg cabeca"><h1>Métodos de inteligência artificial</h1><p class="chamada">O modelo usado, o projeto em que ele entrou e o resultado que deu.</p></section>
+<section class="larg cabeca"><h1>Métodos de inteligência artificial</h1><p class="chamada">Como escolho e avalio modelos para trabalhar com imagens, textos e dados estruturados.</p></section>
 <section><div class="larg metodo">
   <div><h2>Visão computacional</h2><p>Detecção e contagem de objetos em fotos, vídeos, drone e satélite, com o erro medido em cada tipo de câmera.</p></div>
   <ul class="usos"><li><a href="/projetos/deteccao-epi/">Detecção de EPI</a><p>RF-DETR Medium, ajustado com fotos reais e sintéticas</p><strong><mark>mAP50 de 0,890</mark></strong></li><li><a href="/projetos/contagem-gado/">Contagem de gado</a><p>YOLO11s, com a foto do drone dividida em quadros</p><strong><mark>mAP50 de 0,878</mark></strong></li><li><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a><p>Rede convolucional sobre mapas de construções</p><strong><mark>8,4% de erro por km², com as árvores</mark></strong></li></ul>
@@ -63,15 +65,71 @@
   <div class="entrada"><h2>Como trabalho</h2><p>O mesmo cuidado em todos os projetos, da pergunta ao aplicativo.</p></div>
   <ul class="principios"><li><h3>Prova em dados que o modelo não viu</h3><p>Cidades, lojas ou meses inteiros ficam reservados para a medida final.</p></li><li><h3>Comparação com a regra simples</h3><p>Um modelo só vale a pena se errar menos que a conta que qualquer pessoa já faz.</p></li><li><h3>Limites por escrito</h3><p>Cada projeto diz onde falha, o que é simulado e o que não deve ser prometido.</p></li><li><h3>Resultado que se usa</h3><p>Oito estudos têm aplicativo no ar e relatório técnico. O código de todos é público.</p></li></ul>
 </div></section>
+<section class="comparacao"><div class="larg secao"><figure class="reducao">
+      <h2>Quanto o erro caiu com o modelo</h2>
+      <ul>
+        <li><a href="/projetos/previsao-pagamentos/">
+          <span class="alvo">Caixa da semana seguinte</span><strong>−47%</strong>
+          <span class="barra"><span style="width:53.1%"></span></span>
+          <span class="de">De 4,9%, com vencimento mais atraso mediano, para 2,6%</span></a></li>
+        <li><a href="/projetos/promocoes-margem/">
+          <span class="alvo">Venda sem o desconto</span><strong>−40%</strong>
+          <span class="barra"><span style="width:60.1%"></span></span>
+          <span class="de">De 30,3%, com média de 8 semanas, para 18,2%</span></a></li>
+        <li><a href="/projetos/cortes-geracao/">
+          <span class="alvo">Energia cortada por usina e dia</span><strong>−38%</strong>
+          <span class="barra"><span style="width:61.6%"></span></span>
+          <span class="de">De 73%, com média de 7 dias, para 45%</span></a></li>
+        <li><a href="/projetos/fila-navios/">
+          <span class="alvo">Horas de cada navio no berço</span><strong>−23%</strong>
+          <span class="barra"><span style="width:76.5%"></span></span>
+          <span class="de">De 32,8%, com toneladas pelo ritmo habitual, para 25,1%</span></a></li>
+        <li><a href="/projetos/contagem-domicilios/">
+          <span class="alvo">Domicílios por km²</span><strong>−18%</strong>
+          <span class="barra"><span style="width:82.4%"></span></span>
+          <span class="de">De 10,2%, com soma das ligações de energia, para 8,4%</span></a></li>
+        <li><a href="/projetos/producao-padaria/">
+          <span class="alvo">Venda por item e dia</span><strong>−13%</strong>
+          <span class="barra"><span style="width:87.0%"></span></span>
+          <span class="de">De 20,8%, com média de 4 semanas, para 18,1%</span></a></li>
+      </ul>
+      <figcaption>A barra inteira representa o erro da regra de referência. O trecho verde mostra o erro do modelo em dados fora do treino.</figcaption>
+    </figure></div></section>
+<section class="clara"><div class="larg secao">
+  <div class="entrada"><h2>O que foi aplicado em cada projeto</h2><p>Escolha uma técnica para ver só os projetos que a usam, ou abra um projeto para ver como ela foi configurada.</p></div>
+  <div class="matriz-rolagem"><table class="matriz">
+    <thead><tr><th scope="col">Projeto</th><th scope="col"><a href="/projetos/?tecnica=%C3%81rvores%20de%20decis%C3%A3o">Árvores de decisão</a></th><th scope="col"><a href="/projetos/?tecnica=Redes%20neurais">Redes neurais</a></th><th scope="col"><a href="/projetos/?tecnica=S%C3%A9ries%20temporais">Séries temporais</a></th><th scope="col"><a href="/projetos/?tecnica=Otimiza%C3%A7%C3%A3o%20e%20decis%C3%A3o">Otimização e decisão</a></th><th scope="col"><a href="/projetos/?tecnica=Simula%C3%A7%C3%A3o">Simulação</a></th><th scope="col"><a href="/projetos/?tecnica=Vis%C3%A3o%20computacional">Visão computacional</a></th><th scope="col"><a href="/projetos/?tecnica=An%C3%A1lise%20de%20sobreviv%C3%AAncia">Análise de sobrevivência</a></th><th scope="col"><a href="/projetos/?tecnica=Dados%20geogr%C3%A1ficos">Dados geográficos</a></th><th scope="col"><a href="/projetos/?tecnica=Detec%C3%A7%C3%A3o%20de%20anomalias">Detecção de anomalias</a></th><th scope="col"><a href="/projetos/?tecnica=Modelos%20de%20linguagem">Modelos de linguagem</a></th></tr></thead>
+    <tbody>      <tr><th scope="row"><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a><span>WAPE de 8,4% por km²</span></th>
+<td class="sim"><span>Árvores de decisão</span></td><td class="sim"><span>Redes neurais</span></td><td></td><td></td><td></td><td class="sim"><span>Visão computacional</span></td><td></td><td class="sim"><span>Dados geográficos</span></td><td></td><td></td></tr>      <tr><th scope="row"><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a><span>Precisão de 68% e recall de 94%</span></th>
+<td class="sim"><span>Árvores de decisão</span></td><td></td><td class="sim"><span>Séries temporais</span></td><td></td><td class="sim"><span>Simulação</span></td><td></td><td></td><td></td><td></td><td></td></tr>      <tr><th scope="row"><a href="/projetos/fila-navios/">Fila de navios</a><span>WAPE de 25,1% nas horas de berço</span></th>
+<td class="sim"><span>Árvores de decisão</span></td><td></td><td></td><td class="sim"><span>Otimização e decisão</span></td><td class="sim"><span>Simulação</span></td><td></td><td></td><td></td><td></td><td></td></tr>      <tr><th scope="row"><a href="/projetos/deteccao-epi/">Detecção de EPI</a><span>mAP50 de 0,890</span></th>
+<td></td><td class="sim"><span>Redes neurais</span></td><td></td><td></td><td></td><td class="sim"><span>Visão computacional</span></td><td></td><td></td><td></td><td></td></tr>      <tr><th scope="row"><a href="/projetos/producao-padaria/">Fornada de amanhã</a><span>WAPE de 18,1% por item e dia</span></th>
+<td class="sim"><span>Árvores de decisão</span></td><td class="sim"><span>Redes neurais</span></td><td class="sim"><span>Séries temporais</span></td><td class="sim"><span>Otimização e decisão</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>      <tr><th scope="row"><a href="/projetos/previsao-pagamentos/">Quando vão pagar</a><span>2,6% de erro no caixa semanal</span></th>
+<td class="sim"><span>Árvores de decisão</span></td><td></td><td class="sim"><span>Séries temporais</span></td><td></td><td></td><td></td><td class="sim"><span>Análise de sobrevivência</span></td><td></td><td></td><td></td></tr>      <tr><th scope="row"><a href="/projetos/promocoes-margem/">Conta da promoção</a><span>WAPE de 18,2% na venda sem desconto</span></th>
+<td class="sim"><span>Árvores de decisão</span></td><td class="sim"><span>Redes neurais</span></td><td class="sim"><span>Séries temporais</span></td><td></td><td class="sim"><span>Simulação</span></td><td></td><td></td><td></td><td></td><td></td></tr>      <tr><th scope="row"><a href="/projetos/auditoria-precos/">Auditoria de preços</a><span>62% dos sobrepreços encontrados</span></th>
+<td class="sim"><span>Árvores de decisão</span></td><td class="sim"><span>Redes neurais</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="sim"><span>Detecção de anomalias</span></td><td></td></tr>      <tr><th scope="row"><a href="/projetos/chat-inteligente/">Chat inteligente</a><span>97 séries consultáveis em português</span></th>
+<td></td><td></td><td class="sim"><span>Séries temporais</span></td><td></td><td></td><td></td><td></td><td></td><td class="sim"><span>Detecção de anomalias</span></td><td class="sim"><span>Modelos de linguagem</span></td></tr>      <tr><th scope="row"><a href="/projetos/contagem-gado/">Contagem de gado</a><span>WAPE de 19,3% e mAP50 de 0,878</span></th>
+<td></td><td class="sim"><span>Redes neurais</span></td><td></td><td></td><td></td><td class="sim"><span>Visão computacional</span></td><td></td><td></td><td></td><td></td></tr>      <tr><th scope="row"><a href="/projetos/precos-imoveis-bh-kaggle/">Preços de imóveis em BH</a><span>MAPE de 19,8% e R² de 0,81</span></th>
+<td class="sim"><span>Árvores de decisão</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="sim"><span>Dados geográficos</span></td><td></td><td></td></tr>      <tr><th scope="row"><a href="/projetos/analise-de-sobrevivencia/">Análise de sobrevivência</a><span>Concordância de 0,92</span></th>
+<td></td><td></td><td></td><td></td><td></td><td></td><td class="sim"><span>Análise de sobrevivência</span></td><td></td><td></td><td></td></tr>      <tr><th scope="row"><a href="/projetos/catalogo-carros/">Catálogo de carros 0 km</a><span>352 versões comparáveis</span></th>
+<td></td><td></td><td></td><td class="sim"><span>Otimização e decisão</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>    </tbody></table></div>
+</div></section>
+
+<section class="larg secao">
+  <div class="entrada"><h2>Tecnologias</h2><p>O número mostra em quantos projetos cada uma foi usada. Escolha uma para filtrar.</p></div>
+  <div class="pilha">
+<div><h3>Modelagem</h3><ul><li><a href="/projetos/?tecnologia=PyTorch">PyTorch <strong>7</strong></a></li><li><a href="/projetos/?tecnologia=LightGBM">LightGBM <strong>6</strong></a></li><li><a href="/projetos/?tecnologia=scikit-learn">scikit-learn <strong>5</strong></a></li><li><a href="/projetos/?tecnologia=SciPy">SciPy <strong>3</strong></a></li><li><a href="/projetos/?tecnologia=XGBoost">XGBoost <strong>2</strong></a></li><li><a href="/projetos/?tecnologia=CatBoost">CatBoost <strong>1</strong></a></li><li><a href="/projetos/?tecnologia=lifelines">lifelines <strong>1</strong></a></li><li><a href="/projetos/?tecnologia=Numba">Numba <strong>1</strong></a></li></ul></div><div><h3>Imagem e linguagem</h3><ul><li><a href="/projetos/?tecnologia=ONNX">ONNX <strong>2</strong></a></li><li><a href="/projetos/?tecnologia=OpenCV">OpenCV <strong>2</strong></a></li><li><a href="/projetos/?tecnologia=Albumentations">Albumentations <strong>1</strong></a></li><li><a href="/projetos/?tecnologia=Groq">Groq <strong>1</strong></a></li><li><a href="/projetos/?tecnologia=Ollama">Ollama <strong>1</strong></a></li><li><a href="/projetos/?tecnologia=RF-DETR">RF-DETR <strong>1</strong></a></li><li><a href="/projetos/?tecnologia=Ultralytics%20YOLO">Ultralytics YOLO <strong>1</strong></a></li></ul></div><div><h3>Dados</h3><ul><li><a href="/projetos/?tecnologia=Python">Python <strong>13</strong></a></li><li><a href="/projetos/?tecnologia=pandas">pandas <strong>8</strong></a></li><li><a href="/projetos/?tecnologia=Polars">Polars <strong>3</strong></a></li><li><a href="/projetos/?tecnologia=GeoPandas">GeoPandas <strong>2</strong></a></li><li><a href="/projetos/?tecnologia=DuckDB">DuckDB <strong>1</strong></a></li><li><a href="/projetos/?tecnologia=ecCodes">ecCodes <strong>1</strong></a></li><li><a href="/projetos/?tecnologia=Rasterio">Rasterio <strong>1</strong></a></li><li><a href="/projetos/?tecnologia=sqlglot">sqlglot <strong>1</strong></a></li><li><a href="/projetos/?tecnologia=SQLite">SQLite <strong>1</strong></a></li></ul></div><div><h3>Aplicativos</h3><ul><li><a href="/projetos/?tecnologia=Streamlit">Streamlit <strong>11</strong></a></li><li><a href="/projetos/?tecnologia=Plotly">Plotly <strong>8</strong></a></li><li><a href="/projetos/?tecnologia=Docker">Docker <strong>1</strong></a></li><li><a href="/projetos/?tecnologia=PyDeck">PyDeck <strong>1</strong></a></li></ul></div>  </div>
+</section>
 </main>
 <footer class="rodape" id="contato">
   <div class="larg">
-    <div><h2>Contato</h2><p>Projetos, dados e inteligência artificial.</p></div>
+    <div><h2>Contato</h2><p>César Macieira · Belo Horizonte, MG</p></div>
     <ul class="contatos">
       <li><a href="mailto:macieiracesar@gmail.com"><span>E-mail</span>macieiracesar@gmail.com</a></li>
       <li><a href="https://www.linkedin.com/in/cesarmacieira/"><span>LinkedIn</span>cesarmacieira</a></li>
       <li><a href="https://github.com/cesarmacieira"><span>GitHub</span>cesarmacieira</a></li>
       <li><a href="http://lattes.cnpq.br/5789298041489860"><span>Lattes</span>Currículo acadêmico</a></li>
+      <li><a href="https://orcid.org/0000-0002-3238-4489"><span>ORCID</span>0000-0002-3238-4489</a></li>
     </ul>
     <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
   </div>

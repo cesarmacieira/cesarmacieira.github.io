@@ -12,9 +12,13 @@ PERFIL = {
                     "do dado bruto ao aplicativo, com o erro medido fora do treino.",
     "linkedin": "https://www.linkedin.com/in/cesarmacieira/",
     "email": "macieiracesar@gmail.com",
+    "orcid": "https://orcid.org/0000-0002-3238-4489",
     "lattes": "http://lattes.cnpq.br/5789298041489860",
-    "sobre": ["Sou estatístico, com graduação, mestrado e doutorado pela UFMG, e trabalho com ciência de dados e inteligência artificial.",
-              "Minha experiência passa pela indústria do aço, pela saúde pública, pela justiça e por consultorias de pesquisa."],
+    "sobre": [
+        "Sou estatístico, com graduação, mestrado e doutorado em Estatística pela Universidade Federal de Minas Gerais (UFMG).",
+        "Minha trajetória profissional inclui atuação nos setores de siderurgia, energia, saúde pública, justiça, tecnologia e consultoria, além de experiência em pesquisa acadêmica e aplicada.",
+        "Em projetos de ciência de dados e inteligência artificial, usei métodos estatísticos e aprendizado de máquina para prever cortes na geração de energia eólica e solar. Também desenvolvi aplicações de visão computacional para identificar o uso de equipamentos de proteção em obras.",
+    ],
     # "periodo" segue o currículo: ano/semestre
     "experiencia": [
         {"cargo": "Cientista de dados e IA", "empresa": "Cast Group", "periodo": "11/2025 a atual", "local": "",
@@ -56,6 +60,8 @@ PERFIL = {
     ],
     # participação como coautor; "url" é opcional
     "publicacoes": [
+        {"tipo": "Artigo", "ano": "2025", "titulo": "Estrutura da Atenção Primária à Saúde e as coberturas vacinais nos municípios brasileiros",
+         "onde": "Revista de Saúde Pública, v. 59, e12.", "url": "https://doi.org/10.11606/s1518-8787.2025059006279"},
         {"tipo": "Artigo", "ano": "2022", "titulo": "Avaliação da coordenação do cuidado na atenção primária à saúde: comparando o PMAQ-AB (Brasil) e referências internacionais",
          "onde": "CRUZ, Maria Jesus Barreto et al. Cadernos de Saúde Pública, v. 38, n. 2.", "url": "https://doi.org/10.1590/0102-311X00088121"},
         {"tipo": "Artigo", "ano": "2022", "titulo": "Admissions due to ambulatory care-sensitive conditions (ACSC): an analysis based on socio-demographic characteristics, Brazil and regions, 2010 to 2019",

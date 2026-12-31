@@ -11,9 +11,9 @@
 <meta property="og:title" content="{{ self.titulo() }}">
 <meta property="og:description" content="{{ self.descricao() }}">
 <meta property="og:url" content="{{ endereco }}{{ url }}">
-<meta property="og:image" content="{{ endereco }}{% block imagem %}/img/compartilhar.png{% endblock %}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a4f57">
+<meta property="og:image" content="{{ endereco }}{% block imagem %}/img/cesar-macieira.jpg{% endblock %}">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#020d19">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,13 +24,15 @@
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header class="topo">
   <div class="larg">
-    <a class="marca" href="/">{{ perfil.nome }}</a>
+    <a class="marca" href="/" aria-label="César Macieira, início"><img src="/img/icone.svg" width="56" height="40" alt="">César Macieira</a>
     <nav aria-label="Principal">
-      <a href="/projetos/"{% if url.startswith('/projetos') %} aria-current="page"{% endif %}>Projetos</a>
-      <a href="/inteligencia-artificial/"{% if url.startswith('/inteligencia') %} aria-current="page"{% endif %}>Métodos de IA</a>
+      <a href="/"{% if url == '/' %} aria-current="page"{% endif %}>Sobre</a>
       <a href="/trajetoria/"{% if url.startswith('/trajetoria') %} aria-current="page"{% endif %}>Trajetória</a>
-      <a href="#contato">Contato</a>
+      <a href="/trajetoria/#publicacoes">Publicações</a>
+      <a href="/projetos/"{% if url.startswith('/projetos') %} aria-current="page"{% endif %}>Projetos</a>
+      <a href="/inteligencia-artificial/"{% if url.startswith('/inteligencia') %} aria-current="page"{% endif %}><span>Métodos<span class="sufixo"> de IA</span></span></a>
     </nav>
+    <a class="contato-topo" href="#contato">Contato <span aria-hidden="true">↘</span></a>
   </div>
 </header>
 <main id="conteudo">
@@ -38,12 +40,13 @@
 </main>
 <footer class="rodape" id="contato">
   <div class="larg">
-    <div><h2>Contato</h2><p>Projetos, dados e inteligência artificial.</p></div>
+    <div><h2>Contato</h2><p>César Macieira · Belo Horizonte, MG</p></div>
     <ul class="contatos">
       <li><a href="mailto:{{ perfil.email }}"><span>E-mail</span>{{ perfil.email }}</a></li>
       <li><a href="{{ perfil.linkedin }}"><span>LinkedIn</span>cesarmacieira</a></li>
       <li><a href="{{ github }}"><span>GitHub</span>cesarmacieira</a></li>
       <li><a href="{{ perfil.lattes }}"><span>Lattes</span>Currículo acadêmico</a></li>
+      <li><a href="{{ perfil.orcid }}"><span>ORCID</span>{{ perfil.orcid.split("/")[-1] }}</a></li>
     </ul>
     <p class="assinatura">{{ perfil.nome }}, {{ perfil.cidade }}, {{ ano }}</p>
   </div>

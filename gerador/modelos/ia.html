@@ -2,7 +2,7 @@
 {% block titulo %}Métodos de IA, por {{ perfil.nome }}{% endblock %}
 {% block descricao %}Modelos de inteligência artificial aplicados em projetos: visão computacional, modelos de linguagem, redes neurais, reforço de gradiente, sobrevivência e otimização, com o resultado medido.{% endblock %}
 {% block conteudo %}
-<section class="larg cabeca"><h1>Métodos de inteligência artificial</h1><p class="chamada">O modelo usado, o projeto em que ele entrou e o resultado que deu.</p></section>
+<section class="larg cabeca"><h1>Métodos de inteligência artificial</h1><p class="chamada">Como escolho e avalio modelos para trabalhar com imagens, textos e dados estruturados.</p></section>
 {% for a in ia %}
 <section{% if loop.index is even %} class="clara"{% endif %}><div class="larg metodo">
   <div><h2>{{ a.nome }}</h2><p>{{ a.texto }}</p></div>
@@ -13,4 +13,32 @@
   <div class="entrada"><h2>Como trabalho</h2><p>O mesmo cuidado em todos os projetos, da pergunta ao aplicativo.</p></div>
   <ul class="principios">{% for t, d in principios %}<li><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ul>
 </div></section>
+<section class="comparacao"><div class="larg secao"><figure class="reducao">
+      <h2>Quanto o erro caiu com o modelo</h2>
+      <ul>
+        {% for slug, alvo, regra, v1, v2 in reducao %}
+        <li><a href="/projetos/{{ slug }}/">
+          <span class="alvo">{{ alvo }}</span><strong>−{{ ((1 - v2 / v1) * 100)|round|int }}%</strong>
+          <span class="barra"><span style="width:{{ (v2 / v1 * 100)|round(1) }}%"></span></span>
+          <span class="de">De {{ v1|numero }}%, com {{ regra }}, para {{ v2|numero }}%</span></a></li>
+        {% endfor %}
+      </ul>
+      <figcaption>A barra inteira representa o erro da regra de referência. O trecho verde mostra o erro do modelo em dados fora do treino.</figcaption>
+    </figure></div></section>
+<section class="clara"><div class="larg secao">
+  <div class="entrada"><h2>O que foi aplicado em cada projeto</h2><p>Escolha uma técnica para ver só os projetos que a usam, ou abra um projeto para ver como ela foi configurada.</p></div>
+  <div class="matriz-rolagem"><table class="matriz">
+    <thead><tr><th scope="col">Projeto</th>{% for t in tecnicas %}<th scope="col"><a href="/projetos/?tecnica={{ t|urlencode }}">{{ t }}</a></th>{% endfor %}</tr></thead>
+    <tbody>{% for p in projetos %}
+      <tr><th scope="row"><a href="/projetos/{{ p.slug }}/">{{ p.nome }}</a><span>{{ p.ficha.metrica }}</span></th>
+        {% for t in tecnicas %}<td{% if t in p.tecnicas %} class="sim"><span>{{ t }}</span>{% else %}>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+    </tbody></table></div>
+</div></section>
+
+<section class="larg secao">
+  <div class="entrada"><h2>Tecnologias</h2><p>O número mostra em quantos projetos cada uma foi usada. Escolha uma para filtrar.</p></div>
+  <div class="pilha">
+    {% for g, itens in pilha %}<div><h3>{{ g }}</h3><ul>{% for f, n in itens %}<li><a href="/projetos/?tecnologia={{ f|urlencode }}">{{ f }} <strong>{{ n }}</strong></a></li>{% endfor %}</ul></div>{% endfor %}
+  </div>
+</section>
 {% endblock %}

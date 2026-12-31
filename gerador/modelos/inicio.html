@@ -1,58 +1,38 @@
 {% extends "base.html" %}
-{% from "_cartao.html" import cartao %}
-{% block titulo %}{{ perfil.nome }}, cientista de dados e IA{% endblock %}
-{% block descricao %}Projetos de inteligência artificial, aprendizado de máquina e visão computacional, com os modelos, os dados, as tecnologias e o erro medido de cada um.{% endblock %}
+{% block titulo %}César Macieira | Perfil e trajetória profissional{% endblock %}
+{% block descricao %}{{ perfil.sobre[0] }} Conheça minha trajetória, publicações e projetos.{% endblock %}
 {% block conteudo %}
-<section class="abertura">
-  <div class="larg">
-    <div class="quem">
-      <h1>{{ perfil.nome }}</h1>
-      <p class="cargo">{{ perfil.cargo }} na Cast Group, doutor em Estatística pela UFMG</p>
-      <p>{{ perfil.apresentacao }}</p>
-      <p class="acoes"><a class="botao" href="/projetos/">Explorar {{ projetos|length }} projetos</a><a class="botao vazado" href="{{ perfil.linkedin }}">LinkedIn</a></p>
+<section class="perfil larg" aria-labelledby="nome">
+  <div class="bio">
+    <h1 id="nome">{{ perfil.nome }}</h1>
+    {% for paragrafo in perfil.sobre %}
+    <p class="resumo-bio">{{ paragrafo }}</p>
+    {% endfor %}
+    <div class="perfis" aria-label="Perfis profissionais">
+      <a href="{{ perfil.linkedin }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3"/><text x="4" y="19" fill="#020d19" font-family="Arial" font-weight="bold" font-size="19">in</text></svg>LinkedIn</a>
+      <a href="{{ github }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.4 23c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.3-1.4-1.7-1.4-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.7.4-1.2.8-1.5-2.7-.3-5.4-1.3-5.4-5.8 0-1.3.4-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .7"/></svg>GitHub</a>
+      <a href="{{ perfil.orcid }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><text x="4" y="17" font-family="Arial" font-size="15" fill="#020d19">iD</text></svg>ORCID</a>
+      <a href="{{ perfil.lattes }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8 12 3l11 5-11 5zm4 4 7 3 7-3v5q-7 5-14 0zm16-2h1.5v8H21z"/></svg>Lattes</a>
     </div>
-    <figure class="reducao">
-      <h2>Quanto o erro caiu com o modelo</h2>
-      <ul>
-        {% for slug, alvo, regra, v1, v2 in reducao %}
-        <li><a href="/projetos/{{ slug }}/">
-          <span class="alvo">{{ alvo }}</span><strong>−{{ ((1 - v2 / v1) * 100)|round|int }}%</strong>
-          <span class="barra"><span style="width:{{ (v2 / v1 * 100)|round(1) }}%"></span></span>
-          <span class="de">De {{ v1|numero }}%, com {{ regra }}, para {{ v2|numero }}%</span></a></li>
-        {% endfor %}
-      </ul>
-      <figcaption>Barra inteira: erro da conta simples. Parte amarela: erro do modelo em dados fora do treino.</figcaption>
-    </figure>
+    <a class="trajeto" href="/trajetoria/"><span aria-hidden="true">↓</span> Conheça minha trajetória</a>
+  </div>
+  <figure class="retrato">
+    <img class="onda" src="/img/onda.svg" alt="">
+    <img class="foto" src="/img/cesar-macieira.jpg" alt="Retrato de César Macieira" width="460" height="460" fetchpriority="high">
+  </figure>
+</section>
+<section class="larg bloco-bio">
+  <div><p class="sobretitulo">Pesquisa</p><h2>Publicações</h2><a class="seguir" href="{{ perfil.orcid }}">Meu perfil no ORCID ↗</a></div>
+  <div class="leituras">
+    {% for p in perfil.publicacoes[:3] %}<a href="{{ p.url }}"><small>{{ p.onde.split('al. ')[-1].split(',')[0] }} · {{ p.ano }}</small>{{ p.titulo }}</a>{% endfor %}
+    <a class="seguir" href="/trajetoria/#publicacoes">Outras publicações →</a>
   </div>
 </section>
-
-<section class="larg secao">
-  <div class="entrada"><h2>Projetos em destaque</h2><p>Cada um traz o problema, os dados, os modelos aplicados, a validação e os limites.</p></div>
-  <ul class="cartoes">{% for s in destaques %}{{ cartao(por_slug[s]) }}{% endfor %}</ul>
-  <p class="mais"><a class="botao" href="/projetos/">Ver os {{ projetos|length }} projetos</a></p>
+<section class="larg bloco-bio selecao">
+  <div><p class="sobretitulo">Na prática</p><h2>Projetos selecionados</h2><a class="seguir" href="/projetos/">Ver todos os projetos →</a></div>
+  <div class="leituras">{% for slug in destaques[:3] %}{% set p = por_slug[slug] %}
+    <a href="/projetos/{{ slug }}/"><small>{{ p.tema }}</small>{{ p.nome }}</a>
+  {% endfor %}</div>
 </section>
-
-<section class="clara"><div class="larg secao">
-  <div class="entrada"><h2>O que foi aplicado em cada projeto</h2><p>Escolha uma técnica para ver só os projetos que a usam, ou abra um projeto para ver como ela foi configurada.</p></div>
-  <div class="matriz-rolagem"><table class="matriz">
-    <thead><tr><th scope="col">Projeto</th>{% for t in tecnicas %}<th scope="col"><a href="/projetos/?tecnica={{ t|urlencode }}">{{ t }}</a></th>{% endfor %}</tr></thead>
-    <tbody>{% for p in projetos %}
-      <tr><th scope="row"><a href="/projetos/{{ p.slug }}/">{{ p.nome }}</a><span>{{ p.ficha.metrica }}</span></th>
-        {% for t in tecnicas %}<td{% if t in p.tecnicas %} class="sim"><span>{{ t }}</span>{% else %}>{% endif %}</td>{% endfor %}</tr>{% endfor %}
-    </tbody></table></div>
-</div></section>
-
-<section class="larg secao">
-  <div class="entrada"><h2>Tecnologias</h2><p>O número mostra em quantos projetos cada uma foi usada. Escolha uma para filtrar.</p></div>
-  <div class="pilha">
-    {% for g, itens in pilha %}<div><h3>{{ g }}</h3><ul>{% for f, n in itens %}<li><a href="/projetos/?tecnologia={{ f|urlencode }}">{{ f }} <strong>{{ n }}</strong></a></li>{% endfor %}</ul></div>{% endfor %}
-  </div>
-</section>
-
-<section class="clara"><div class="larg secao">
-  <div class="entrada"><h2>Trajetória</h2><p>{{ perfil.sobre|last }} <a href="/trajetoria/">Ver experiência, formação e publicações</a></p></div>
-  <ol class="percurso">
-    {% for e in perfil.experiencia[:4] %}<li><p class="periodo">{{ e.periodo }}</p><h3>{{ e.empresa }}</h3><p>{{ e.cargo }}</p></li>{% endfor %}
-  </ol>
-</div></section>
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Person","name":perfil.nome,"url":endereco,"image":endereco~"/img/cesar-macieira.jpg","jobTitle":perfil.cargo,"sameAs":[perfil.linkedin,github,perfil.orcid,perfil.lattes],"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidade Federal de Minas Gerais"}}|tojson }}</script>
 {% endblock %}

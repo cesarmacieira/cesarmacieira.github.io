@@ -6,7 +6,7 @@ O site reúne projetos de ciência de dados e inteligência artificial, trajetó
 
 ## Como editar
 
-Todo o texto está em [`gerador/conteudo.py`](gerador/conteudo.py): perfil, trajetória, métodos de inteligência artificial, projetos e a ficha técnica de cada um. Depois de editar:
+A apresentação pessoal fica em `gerador/modelos/inicio.html` e a foto em `docs/img/cesar-macieira.jpg`. Os dados estruturados estão em [`gerador/conteudo.py`](gerador/conteudo.py): perfil, trajetória, métodos de inteligência artificial, projetos e a ficha técnica de cada um. Depois de editar:
 
 ```bash
 pip install jinja2

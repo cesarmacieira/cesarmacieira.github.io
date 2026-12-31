@@ -8,14 +8,14 @@
 <section class="larg cabeca"><h1>Trajetória</h1><p class="chamada">{{ perfil.sobre|join(" ") }}</p></section>
 <div class="larg estudo">
   <aside class="ficha" aria-label="Formação e competências">
-    <h2>Formação</h2>
+    <img class="mini-foto" src="/img/cesar-macieira.jpg" alt="César Macieira" width="112" height="112"><p class="cv"><a href="{{ perfil.orcid }}">ORCID ↗</a> · <a href="{{ perfil.lattes }}">Lattes ↗</a></p><h2>Formação</h2>
     <dl>{% for f in perfil.formacao %}<div><dt>{{ f.periodo }}</dt><dd><strong>{{ f.curso }}</strong>UFMG</dd></div>{% endfor %}</dl>
     <h2>Competências</h2>
     <dl>{% for t, itens in perfil.competencias %}<div><dt>{{ t }}</dt><dd>{{ itens|join(", ") }}</dd></div>{% endfor %}</dl>
   </aside>
   <div class="texto">
     <section><h2>Experiência</h2><ol class="linhas">{% for e in perfil.experiencia %}{{ linha(e.periodo, e.empresa, e.cargo, e["itens"]) }}{% endfor %}</ol></section>
-    <section><h2>Publicações</h2><ol class="linhas">{% for p in perfil.publicacoes %}{{ linha(p.tipo ~ ", " ~ p.ano, p.titulo, p.onde, [], p.url) }}{% endfor %}</ol></section>
+    <section id="publicacoes"><h2>Publicações</h2><ol class="linhas">{% for p in perfil.publicacoes %}{{ linha(p.tipo ~ ", " ~ p.ano, p.titulo, p.onde, [], p.url) }}{% endfor %}</ol></section>
     <section><h2>Pesquisa, ensino e eventos</h2><ol class="linhas">{% for p in perfil.pesquisa %}{{ linha(p.periodo, p.titulo, p.onde) }}{% endfor %}</ol></section>
   </div>
 </div>
