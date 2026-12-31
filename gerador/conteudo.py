@@ -76,12 +76,66 @@ PERFIL = {
          "onde": "LOPES, Érica A. S. et al.", "url": ""},
     ],
     "competencias": [
-        ("Programação e estatística", ["Python", "R", "SQL", "SAS", "SPSS", "Minitab", "C", "Scilab", "Pascal"]),
-        ("Aprendizado de máquina", ["PyTorch", "LightGBM", "XGBoost", "scikit-learn", "Ultralytics YOLO", "RF-DETR", "ONNX"]),
-        ("Nuvem", ["Azure", "Databricks"]),
-        ("Painéis e aplicativos", ["Streamlit", "Shiny", "Power BI", "Tableau"]),
-        ("Outras", ["Pacote Office", "SurveyToGo", "TabWin", "Gephi", "Gimp"]),
-        ("Idiomas", ["Espanhol avançado", "inglês intermediário, em curso"]),
+        ("Aprendizado de máquina", [
+            "Classificação, regressão, detecção de anomalias e combinação de modelos",
+            "Árvores de decisão, Random Forest, Extra Trees e gradient boosting",
+            "scikit-learn, XGBoost, LightGBM e CatBoost",
+        ]),
+        ("Redes neurais e aprendizado profundo", [
+            "Redes convolucionais (CNN) e residuais",
+            "Transformers, atenção multicabeça e embeddings",
+            "Treinamento e ajuste fino com PyTorch e TorchVision",
+        ]),
+        ("Visão computacional", [
+            "Detecção, contagem e rastreamento de objetos em imagens e vídeos",
+            "YOLO, RF-DETR, RT-DETR e CLIP",
+            "OpenCV e Albumentations",
+        ]),
+        ("IA generativa e linguagem natural", [
+            "Modelos de linguagem (LLMs) e geração de consultas SQL a partir de perguntas",
+            "Extração de informações e resumo de documentos",
+            "Integração com APIs de IA e execução local com Ollama",
+        ]),
+        ("Estatística e pesquisa", [
+            "Planejamento amostral, questionários e inferência estatística",
+            "Análise de sobrevivência, Kaplan-Meier e regressão de Cox",
+            "SAS, SPSS, Minitab e SurveyToGo",
+        ]),
+        ("Previsão e otimização", [
+            "Séries temporais e previsão de demanda",
+            "Regressão quantílica e intervalos de previsão",
+            "Otimização, simulação e análise de cenários",
+        ]),
+        ("Avaliação de modelos", [
+            "Validação cruzada, temporal e espacial",
+            "Reamostragem por bootstrap e intervalos de confiança",
+            "Avaliação de erros, calibração de probabilidades e escolha de limiares",
+        ]),
+        ("Programação e dados", [
+            "Python, R, SQL, C, Pascal e Scilab",
+            "NumPy, SciPy, pandas, Polars e PyArrow",
+            "DuckDB, SQLite e processamento de dados em Parquet",
+        ]),
+        ("Análise geoespacial", [
+            "Análise de imagens de satélite e dados censitários",
+            "Mapeamento dasimétrico e análise de dados vetoriais e matriciais",
+            "GeoPandas, Rasterio e PyDeck",
+        ]),
+        ("Aplicações web e automação", [
+            "Flask, Streamlit e Shiny",
+            "Integração de APIs e automação de coleta de dados",
+            "Playwright e Beautiful Soup",
+        ]),
+        ("BI e visualização de dados", [
+            "Power BI, Qlik e Tableau",
+            "Plotly, Matplotlib, Altair e Gephi",
+            "Microsoft Office, TabWin e GIMP",
+        ]),
+        ("Nuvem e implantação de modelos", [
+            "Azure e Databricks",
+            "Docker, Git e GitHub",
+            "Exportação de modelos em ONNX e inferência com ONNX Runtime",
+        ]),
     ],
 }
 

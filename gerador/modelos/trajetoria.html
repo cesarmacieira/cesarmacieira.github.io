@@ -4,19 +4,45 @@
 {% macro linha(periodo, titulo, onde, itens=[], url="") %}
 <li><p class="periodo">{{ periodo }}</p><div><h3>{% if url %}<a href="{{ url }}">{{ titulo }}</a>{% else %}{{ titulo }}{% endif %}</h3><p class="onde">{{ onde }}</p>{% if itens %}<ul>{% for i in itens %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</div></li>
 {% endmacro %}
+{% block estilos %}
+<style>
+.atalhos-cv{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px}
+.atalhos-cv a{padding-block:8px;font-size:16px}
+.habilidades{padding-block:12px 30px}
+.habilidades>ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;margin-top:26px}
+.habilidades>ul>li{border-top:1px solid var(--linha);padding-top:16px}
+.habilidades h3{color:var(--petroleo);margin-bottom:12px;font-size:20px}
+.habilidades ul ul{list-style:disc;padding-left:18px;color:var(--suave);font-size:16px}
+.habilidades li li+li{margin-top:7px}
+.habilidades li::marker{color:var(--petroleo)}
+</style>
+{% endblock %}
 {% block conteudo %}
-<section class="larg cabeca"><h1>Trajetória</h1><p class="chamada">{{ perfil.sobre|join(" ") }}</p></section>
+<section class="larg cabeca"><h1>Trajetória</h1><p class="chamada">{{ perfil.sobre|join(" ") }}</p>
+  <nav class="atalhos-cv" aria-label="Nesta página">
+    <a href="#competencias">Competências</a><a href="#experiencia">Experiência</a>
+    <a href="#formacao">Formação</a><a href="#publicacoes">Publicações</a><a href="#pesquisa">Pesquisa e ensino</a>
+  </nav>
+</section>
+<section class="larg habilidades" id="competencias">
+  <h2>Competências</h2>
+  <ul>
+    {% for titulo, itens in perfil.competencias %}
+    <li><h3>{{ titulo }}</h3>
+      <ul>{% for item in itens %}<li>{{ item }}</li>{% endfor %}</ul>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
 <div class="larg estudo">
-  <aside class="ficha" aria-label="Formação e competências">
+  <aside class="ficha" id="formacao" aria-label="Formação">
     <img class="mini-foto" src="/img/cesar-macieira.jpg" alt="César Macieira" width="112" height="112"><p class="cv"><a href="{{ perfil.orcid }}">ORCID ↗</a> · <a href="{{ perfil.lattes }}">Lattes ↗</a></p><h2>Formação</h2>
     <dl>{% for f in perfil.formacao %}<div><dt>{{ f.periodo }}</dt><dd><strong>{{ f.curso }}</strong>UFMG</dd></div>{% endfor %}</dl>
-    <h2>Competências</h2>
-    <dl>{% for t, itens in perfil.competencias %}<div><dt>{{ t }}</dt><dd>{{ itens|join(", ") }}</dd></div>{% endfor %}</dl>
   </aside>
   <div class="texto">
-    <section><h2>Experiência</h2><ol class="linhas">{% for e in perfil.experiencia %}{{ linha(e.periodo, e.empresa, e.cargo, e["itens"]) }}{% endfor %}</ol></section>
+    <section id="experiencia"><h2>Experiência</h2><ol class="linhas">{% for e in perfil.experiencia %}{{ linha(e.periodo, e.empresa, e.cargo, e["itens"]) }}{% endfor %}</ol></section>
     <section id="publicacoes"><h2>Publicações</h2><ol class="linhas">{% for p in perfil.publicacoes %}{{ linha(p.tipo ~ ", " ~ p.ano, p.titulo, p.onde, [], p.url) }}{% endfor %}</ol></section>
-    <section><h2>Pesquisa, ensino e eventos</h2><ol class="linhas">{% for p in perfil.pesquisa %}{{ linha(p.periodo, p.titulo, p.onde) }}{% endfor %}</ol></section>
+    <section id="pesquisa"><h2>Pesquisa, ensino e eventos</h2><ol class="linhas">{% for p in perfil.pesquisa %}{{ linha(p.periodo, p.titulo, p.onde) }}{% endfor %}</ol></section>
   </div>
 </div>
 {% endblock %}

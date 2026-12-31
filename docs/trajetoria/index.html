@@ -19,6 +19,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
 <link rel="stylesheet" href="/css/site.css?v=7f61e0c8">
+<style>
+.atalhos-cv{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px}
+.atalhos-cv a{padding-block:8px;font-size:16px}
+.habilidades{padding-block:12px 30px}
+.habilidades>ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;margin-top:26px}
+.habilidades>ul>li{border-top:1px solid var(--linha);padding-top:16px}
+.habilidades h3{color:var(--petroleo);margin-bottom:12px;font-size:20px}
+.habilidades ul ul{list-style:disc;padding-left:18px;color:var(--suave);font-size:16px}
+.habilidades li li+li{margin-top:7px}
+.habilidades li::marker{color:var(--petroleo)}
+</style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -36,16 +47,60 @@
   </div>
 </header>
 <main id="conteudo">
-<section class="larg cabeca"><h1>Trajetória</h1><p class="chamada">Sou estatístico, com graduação, mestrado e doutorado em Estatística pela Universidade Federal de Minas Gerais (UFMG). Minha trajetória profissional inclui atuação nos setores de siderurgia, energia, saúde pública, justiça, tecnologia e consultoria, além de experiência em pesquisa acadêmica e aplicada. Meu trabalho combina estatística, ciência de dados e inteligência artificial. Tenho experiência em planejamento amostral, modelagem preditiva, otimização, visão computacional e processamento de linguagem natural.</p></section>
+<section class="larg cabeca"><h1>Trajetória</h1><p class="chamada">Sou estatístico, com graduação, mestrado e doutorado em Estatística pela Universidade Federal de Minas Gerais (UFMG). Minha trajetória profissional inclui atuação nos setores de siderurgia, energia, saúde pública, justiça, tecnologia e consultoria, além de experiência em pesquisa acadêmica e aplicada. Meu trabalho combina estatística, ciência de dados e inteligência artificial. Tenho experiência em planejamento amostral, modelagem preditiva, otimização, visão computacional e processamento de linguagem natural.</p>
+  <nav class="atalhos-cv" aria-label="Nesta página">
+    <a href="#competencias">Competências</a><a href="#experiencia">Experiência</a>
+    <a href="#formacao">Formação</a><a href="#publicacoes">Publicações</a><a href="#pesquisa">Pesquisa e ensino</a>
+  </nav>
+</section>
+<section class="larg habilidades" id="competencias">
+  <h2>Competências</h2>
+  <ul>
+    <li><h3>Aprendizado de máquina</h3>
+      <ul><li>Classificação, regressão, detecção de anomalias e combinação de modelos</li><li>Árvores de decisão, Random Forest, Extra Trees e gradient boosting</li><li>scikit-learn, XGBoost, LightGBM e CatBoost</li></ul>
+    </li>
+    <li><h3>Redes neurais e aprendizado profundo</h3>
+      <ul><li>Redes convolucionais (CNN) e residuais</li><li>Transformers, atenção multicabeça e embeddings</li><li>Treinamento e ajuste fino com PyTorch e TorchVision</li></ul>
+    </li>
+    <li><h3>Visão computacional</h3>
+      <ul><li>Detecção, contagem e rastreamento de objetos em imagens e vídeos</li><li>YOLO, RF-DETR, RT-DETR e CLIP</li><li>OpenCV e Albumentations</li></ul>
+    </li>
+    <li><h3>IA generativa e linguagem natural</h3>
+      <ul><li>Modelos de linguagem (LLMs) e geração de consultas SQL a partir de perguntas</li><li>Extração de informações e resumo de documentos</li><li>Integração com APIs de IA e execução local com Ollama</li></ul>
+    </li>
+    <li><h3>Estatística e pesquisa</h3>
+      <ul><li>Planejamento amostral, questionários e inferência estatística</li><li>Análise de sobrevivência, Kaplan-Meier e regressão de Cox</li><li>SAS, SPSS, Minitab e SurveyToGo</li></ul>
+    </li>
+    <li><h3>Previsão e otimização</h3>
+      <ul><li>Séries temporais e previsão de demanda</li><li>Regressão quantílica e intervalos de previsão</li><li>Otimização, simulação e análise de cenários</li></ul>
+    </li>
+    <li><h3>Avaliação de modelos</h3>
+      <ul><li>Validação cruzada, temporal e espacial</li><li>Reamostragem por bootstrap e intervalos de confiança</li><li>Avaliação de erros, calibração de probabilidades e escolha de limiares</li></ul>
+    </li>
+    <li><h3>Programação e dados</h3>
+      <ul><li>Python, R, SQL, C, Pascal e Scilab</li><li>NumPy, SciPy, pandas, Polars e PyArrow</li><li>DuckDB, SQLite e processamento de dados em Parquet</li></ul>
+    </li>
+    <li><h3>Análise geoespacial</h3>
+      <ul><li>Análise de imagens de satélite e dados censitários</li><li>Mapeamento dasimétrico e análise de dados vetoriais e matriciais</li><li>GeoPandas, Rasterio e PyDeck</li></ul>
+    </li>
+    <li><h3>Aplicações web e automação</h3>
+      <ul><li>Flask, Streamlit e Shiny</li><li>Integração de APIs e automação de coleta de dados</li><li>Playwright e Beautiful Soup</li></ul>
+    </li>
+    <li><h3>BI e visualização de dados</h3>
+      <ul><li>Power BI, Qlik e Tableau</li><li>Plotly, Matplotlib, Altair e Gephi</li><li>Microsoft Office, TabWin e GIMP</li></ul>
+    </li>
+    <li><h3>Nuvem e implantação de modelos</h3>
+      <ul><li>Azure e Databricks</li><li>Docker, Git e GitHub</li><li>Exportação de modelos em ONNX e inferência com ONNX Runtime</li></ul>
+    </li>
+  </ul>
+</section>
 <div class="larg estudo">
-  <aside class="ficha" aria-label="Formação e competências">
+  <aside class="ficha" id="formacao" aria-label="Formação">
     <img class="mini-foto" src="/img/cesar-macieira.jpg" alt="César Macieira" width="112" height="112"><p class="cv"><a href="https://orcid.org/0000-0002-3238-4489">ORCID ↗</a> · <a href="http://lattes.cnpq.br/5789298041489860">Lattes ↗</a></p><h2>Formação</h2>
     <dl><div><dt>2021/1 a 2026/1</dt><dd><strong>Doutorado em Estatística</strong>UFMG</dd></div><div><dt>2019/1 a 2021/1</dt><dd><strong>Mestrado em Estatística</strong>UFMG</dd></div><div><dt>2015/1 a 2018/2</dt><dd><strong>Graduação em Estatística</strong>UFMG</dd></div></dl>
-    <h2>Competências</h2>
-    <dl><div><dt>Programação e estatística</dt><dd>Python, R, SQL, SAS, SPSS, Minitab, C, Scilab, Pascal</dd></div><div><dt>Aprendizado de máquina</dt><dd>PyTorch, LightGBM, XGBoost, scikit-learn, Ultralytics YOLO, RF-DETR, ONNX</dd></div><div><dt>Nuvem</dt><dd>Azure, Databricks</dd></div><div><dt>Painéis e aplicativos</dt><dd>Streamlit, Shiny, Power BI, Tableau</dd></div><div><dt>Outras</dt><dd>Pacote Office, SurveyToGo, TabWin, Gephi, Gimp</dd></div><div><dt>Idiomas</dt><dd>Espanhol avançado, inglês intermediário, em curso</dd></div></dl>
   </aside>
   <div class="texto">
-    <section><h2>Experiência</h2><ol class="linhas"><li><p class="periodo">11/2025 a atual</p><div><h3>Cast Group</h3><p class="onde">Cientista de dados e IA</p><ul><li>Estatística, ciência de dados e modelagem.</li><li>Inteligência artificial e visão computacional.</li><li>Otimização.</li></ul></div></li>
+    <section id="experiencia"><h2>Experiência</h2><ol class="linhas"><li><p class="periodo">11/2025 a atual</p><div><h3>Cast Group</h3><p class="onde">Cientista de dados e IA</p><ul><li>Estatística, ciência de dados e modelagem.</li><li>Inteligência artificial e visão computacional.</li><li>Otimização.</li></ul></div></li>
 <li><p class="periodo">2025/1 a atual</p><div><h3>PNUD, projeto Justiça Centrada nas Pessoas</h3><p class="onde">Associado de ciência de dados e analista de dados</p><ul><li>Uso de inteligência artificial para automatizar análises.</li><li>Técnicas preditivas e diagnósticas para classificar e priorizar demandas.</li><li>Análise de registros e eventos para encontrar padrões, desvios e anomalias.</li><li>Coleta, tratamento e cruzamento de grandes volumes de dados de várias fontes.</li><li>Dashboards, sistemas e indicadores para apoio tático e operacional.</li></ul></div></li>
 <li><p class="periodo">2021/1 a 2025/1</p><div><h3>Usiminas</h3><p class="onde">Cientista de dados e analista de BI</p><ul><li>Previsão com aprendizado de máquina e aprendizado profundo para reduzir custos e aumentar a produtividade na indústria do aço.</li><li>Análise de grandes volumes de dados industriais.</li><li>Dashboards e simuladores.</li></ul></div></li>
 <li><p class="periodo">2020/1 a atual</p><div><h3>NESCON, Núcleo de Educação em Saúde Coletiva</h3><p class="onde">Estatístico e cientista de dados</p><ul><li>Extração e análise de dados de saúde coletiva em âmbito nacional.</li><li>Questionários e planejamentos amostrais.</li><li>Artigos e divulgação de resultados.</li></ul></div></li>
@@ -62,7 +117,7 @@
 <li><p class="periodo">Capítulo, 2020</p><div><h3>Disruptura no cuidado dos pacientes: a fragilidade da efetivação das atividades de coordenação na atenção primária no Brasil</h3><p class="onde">SANTOS, Alaneir F. et al. In: Atenção Básica é o caminho! Hucitec, v. 2.</p></div></li>
 <li><p class="periodo">Resumo, 2020</p><div><h3>Como usuários percebem o acesso à atenção básica em saúde nas regiões Nordeste e Sudeste: diferenças segundo raça/cor</h3><p class="onde">LOPES, Érica A. S. et al.</p></div></li>
 </ol></section>
-    <section><h2>Pesquisa, ensino e eventos</h2><ol class="linhas"><li><p class="periodo">2017/2 a 2020/2</p><div><h3>Iniciação científica</h3><p class="onde">Núcleo de Ensino e Pesquisa, Instituto Mário Penna</p></div></li>
+    <section id="pesquisa"><h2>Pesquisa, ensino e eventos</h2><ol class="linhas"><li><p class="periodo">2017/2 a 2020/2</p><div><h3>Iniciação científica</h3><p class="onde">Núcleo de Ensino e Pesquisa, Instituto Mário Penna</p></div></li>
 <li><p class="periodo">2018/1</p><div><h3>Iniciação à extensão</h3><p class="onde">Análise preliminar de prontuários de pacientes com câncer de próstata</p></div></li>
 <li><p class="periodo">2016/1 a 2017/2</p><div><h3>Iniciação científica</h3><p class="onde">Laboratório de Diversidade Genética Humana, UFMG</p></div></li>
 <li><p class="periodo">2016/1 a 2017/2</p><div><h3>Monitoria, na iniciação à docência</h3><p class="onde">UFMG</p></div></li>
