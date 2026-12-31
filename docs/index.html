@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>César Macieira, cientista de dados</title>
-<meta name="description" content="Projetos de aprendizado de máquina, visão computacional e otimização, com aplicativo, código e relatório abertos.">
+<title>César Macieira, cientista de dados e IA</title>
+<meta name="description" content="Inteligência artificial, aprendizado de máquina e visão computacional em projetos com código aberto e erro medido. Trajetória, formação e contato.">
 <link rel="canonical" href="https://cesarmacieira.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="César Macieira, cientista de dados">
-<meta property="og:description" content="Projetos de aprendizado de máquina, visão computacional e otimização, com aplicativo, código e relatório abertos.">
+<meta property="og:title" content="César Macieira, cientista de dados e IA">
+<meta property="og:description" content="Inteligência artificial, aprendizado de máquina e visão computacional em projetos com código aberto e erro medido. Trajetória, formação e contato.">
 <meta property="og:url" content="https://cesarmacieira.github.io/">
 <meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v=c4f7806c">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -26,7 +26,8 @@
   <a class="marca" href="/">César Macieira</a>
   <nav aria-label="Principal">
     <a href="/projetos/">Projetos</a>
-    <a href="#contato">Contato</a>
+    <a href="/inteligencia-artificial/"><span class="longo">Inteligência artificial</span><abbr class="curto" title="Inteligência artificial">IA</abbr></a>
+<a href="/trajetoria/">Trajetória</a>    <a href="#contato">Contato</a>
   </nav>
 </header>
 <main id="conteudo">
@@ -34,8 +35,8 @@
   <div class="faixa apresentacao">
     <h1>César Macieira</h1>
     <div>
-      <p class="cargo">Cientista de dados em Belo Horizonte</p>
-      <p>Trabalho com aprendizado de máquina, visão computacional e otimização. Aqui estão projetos completos, do dado público ao aplicativo no ar, com o erro medido e escrito.</p>
+      <p class="cargo">Cientista de dados e IA em Belo Horizonte</p>
+      <p>Doutor em Estatística pela UFMG. Trabalho com aprendizado de máquina, visão computacional e otimização. Aqui estão projetos completos, do dado público ao aplicativo, com o erro medido e escrito.</p>
     </div>
   </div>
   <figure class="mapa" id="mapa">
@@ -55,7 +56,7 @@
 <section class="faixa">
   <div class="titulo-secao">
     <h2>Projetos</h2>
-    <p>Cada um responde a uma pergunta de negócio com dados reais e públicos. Todos podem ser abertos e testados agora.</p>
+    <p>Cada um responde a uma pergunta de negócio com dados reais e públicos. Os oito abaixo podem ser abertos e testados agora.</p>
   </div>
   <ul class="cartoes">
 <li class="cartao" data-tema="Cidades">
@@ -131,6 +132,16 @@
   </a>
 </li>
   </ul>
+  <p class="mais"><a class="botao cheio" href="/projetos/">Ver os 12 projetos</a></p>
+</section>
+
+<section class="faixa clara">
+  <div class="titulo-secao">
+    <h2>Inteligência artificial</h2>
+    <p>O que faço com cada método e em que projeto ele foi usado. <a href="/inteligencia-artificial/">Ver métodos e resultados</a></p>
+  </div>
+  <ul class="areas-curtas">
+<li><h3>Visão computacional</h3><p>Detecção de objetos, contagem por imagem, imagens de satélite, vídeo</p></li><li><h3>Redes neurais profundas</h3><p>Redes convolucionais, combinação de modelos, exportação em ONNX</p></li><li><h3>Aprendizado de máquina com tabelas</h3><p>LightGBM, XGBoost, Extra Trees, busca bayesiana de parâmetros</p></li><li><h3>Previsão no tempo</h3><p>Séries temporais, faixas de previsão, análise de sobrevivência</p></li><li><h3>Otimização e simulação</h3><p>Busca local, simulação de cenários, decisão com custo de erro</p></li><li><h3>Detecção de anomalias</h3><p>Preço esperado, limite por item, lista de prioridades</p></li>  </ul>
 </section>
 
 <section class="faixa escura">
@@ -139,7 +150,7 @@
     <li><h3>Prova em dados que o modelo não viu</h3><p>Cidades, lojas ou meses inteiros ficam reservados para a medida final.</p></li>
     <li><h3>Comparação com a regra simples</h3><p>Um modelo só vale a pena se errar menos que a conta que qualquer pessoa já faz.</p></li>
     <li><h3>Limites por escrito</h3><p>Cada projeto diz onde falha, o que é simulado e o que não deve ser prometido.</p></li>
-    <li><h3>Resultado que se usa</h3><p>Todo estudo termina em um aplicativo aberto, com código público e relatório técnico.</p></li>
+    <li><h3>Resultado que se usa</h3><p>Oito estudos têm aplicativo no ar e relatório técnico. O código de todos é público.</p></li>
   </ul>
 </section>
 
@@ -148,25 +159,38 @@
     <h2>Técnicas e onde foram usadas</h2>
   </div>
   <dl class="tecnicas">
-    <div><dt>Árvores de decisão</dt><dd><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a><a href="/projetos/fila-navios/">Fila de navios</a><a href="/projetos/producao-padaria/">Fornada de amanhã</a><a href="/projetos/previsao-pagamentos/">Quando vão pagar</a><a href="/projetos/promocoes-margem/">Conta da promoção</a><a href="/projetos/auditoria-precos/">Auditoria de preços</a></dd></div>
-    <div><dt>Redes neurais</dt><dd><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a><a href="/projetos/deteccao-epi/">Detecção de EPI</a><a href="/projetos/producao-padaria/">Fornada de amanhã</a><a href="/projetos/promocoes-margem/">Conta da promoção</a><a href="/projetos/auditoria-precos/">Auditoria de preços</a></dd></div>
+    <div><dt>Árvores de decisão</dt><dd><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a><a href="/projetos/fila-navios/">Fila de navios</a><a href="/projetos/producao-padaria/">Fornada de amanhã</a><a href="/projetos/previsao-pagamentos/">Quando vão pagar</a><a href="/projetos/promocoes-margem/">Conta da promoção</a><a href="/projetos/auditoria-precos/">Auditoria de preços</a><a href="/projetos/precos-imoveis-bh-kaggle/">Preços de imóveis em BH</a></dd></div>
+    <div><dt>Redes neurais</dt><dd><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a><a href="/projetos/deteccao-epi/">Detecção de EPI</a><a href="/projetos/producao-padaria/">Fornada de amanhã</a><a href="/projetos/promocoes-margem/">Conta da promoção</a><a href="/projetos/auditoria-precos/">Auditoria de preços</a><a href="/projetos/contagem-gado/">Contagem de gado</a></dd></div>
     <div><dt>Séries temporais</dt><dd><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a><a href="/projetos/producao-padaria/">Fornada de amanhã</a><a href="/projetos/previsao-pagamentos/">Quando vão pagar</a><a href="/projetos/promocoes-margem/">Conta da promoção</a></dd></div>
     <div><dt>Simulação</dt><dd><a href="/projetos/cortes-geracao/">Cortes de geração eólica e solar</a><a href="/projetos/fila-navios/">Fila de navios</a><a href="/projetos/promocoes-margem/">Conta da promoção</a></dd></div>
+    <div><dt>Dados geográficos</dt><dd><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a><a href="/projetos/precos-imoveis-bh-kaggle/">Preços de imóveis em BH</a></dd></div>
     <div><dt>Otimização</dt><dd><a href="/projetos/fila-navios/">Fila de navios</a><a href="/projetos/producao-padaria/">Fornada de amanhã</a></dd></div>
-    <div><dt>Dados geográficos</dt><dd><a href="/projetos/contagem-domicilios/">Contagem de domicílios</a></dd></div>
+    <div><dt>Visão computacional</dt><dd><a href="/projetos/deteccao-epi/">Detecção de EPI</a><a href="/projetos/contagem-gado/">Contagem de gado</a></dd></div>
+    <div><dt>Análise de sobrevivência</dt><dd><a href="/projetos/analise-de-sobrevivencia/">Análise de sobrevivência</a></dd></div>
     <div><dt>Detecção de anomalias</dt><dd><a href="/projetos/auditoria-precos/">Auditoria de preços</a></dd></div>
-    <div><dt>Visão computacional</dt><dd><a href="/projetos/deteccao-epi/">Detecção de EPI</a></dd></div>
+    <div><dt>Sistema de recomendação</dt><dd><a href="/projetos/catalogo-carros/">Catálogo de carros 0 km</a></dd></div>
   </dl>
+</section>
+
+<section class="faixa clara">
+  <div class="titulo-secao">
+    <h2>Trajetória</h2>
+    <p>Minha experiência passa pela indústria do aço, pela saúde pública, pela justiça e por consultorias de pesquisa. <a href="/trajetoria/">Ver a trajetória completa</a></p>
+  </div>
+  <div class="resumo-trajetoria">
+    <div><h3>Experiência</h3><ul><li><strong>Cientista de dados e IA</strong><span>Cast Group</span></li><li><strong>Associado de ciência de dados e analista de dados</strong><span>PNUD, projeto Justiça Centrada nas Pessoas</span></li><li><strong>Cientista de dados e analista de BI</strong><span>Usiminas e Cast Group</span></li><li><strong>Estatístico e cientista de dados</strong><span>NESCON, Núcleo de Educação em Saúde Coletiva</span></li></ul></div>
+    <div><h3>Formação</h3><ul><li><strong>Doutorado em Estatística</strong><span>Universidade Federal de Minas Gerais (UFMG)</span></li><li><strong>Mestrado em Estatística</strong><span>Universidade Federal de Minas Gerais (UFMG)</span></li><li><strong>Graduação em Estatística</strong><span>Universidade Federal de Minas Gerais (UFMG)</span></li></ul></div>
+  </div>
 </section>
 </main>
 <footer class="faixa rodape" id="contato">
   <div>
     <h2>Contato</h2>
-    <p>O código dos projetos está aberto no GitHub.</p>
+    <p>Escreva para conversar sobre projetos, dados e inteligência artificial.</p>
   </div>
   <ul class="contatos">
-    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
-  </ul>
+<li><a href="mailto:macieiracesar@gmail.com">macieiracesar@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cesarmacieira/">LinkedIn</a></li>    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
+<li><a href="http://lattes.cnpq.br/5789298041489860">Lattes</a></li>  </ul>
   <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
 </footer>
 <script src="/js/mapa.js" defer></script></body>

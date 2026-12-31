@@ -4,6 +4,7 @@ Uso: python gerador/gerar.py
 """
 import shutil
 from datetime import date
+from hashlib import md5
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -31,8 +32,9 @@ def principal():
             tecnicas.setdefault(t, []).append(p)
     tecnicas = dict(sorted(tecnicas.items(), key=lambda kv: (-len(kv[1]), kv[0])))
     temas = sorted({p["tema"] for p in c.PROJETOS})
-    tem_trajetoria = any(c.PERFIL[k] for k in ("sobre", "experiencia", "formacao", "outros"))
-    comum = dict(perfil=c.PERFIL, projetos=c.PROJETOS, github=c.GITHUB, endereco=c.ENDERECO, principios=c.PRINCIPIOS,
+    por_slug = {p["slug"]: p for p in c.PROJETOS}
+    tem_trajetoria = any(c.PERFIL[k] for k in ("sobre", "experiencia", "formacao", "publicacoes"))
+    comum = dict(versao=md5((SAIDA / "css" / "site.css").read_bytes()).hexdigest()[:8], perfil=c.PERFIL, ia=c.IA, por_slug=por_slug, projetos=c.PROJETOS, github=c.GITHUB, endereco=c.ENDERECO, principios=c.PRINCIPIOS,
                  tecnicas=tecnicas, temas=temas, tem_trajetoria=tem_trajetoria, ano=date.today().year)
 
     paginas = []
@@ -47,11 +49,13 @@ def principal():
 
     shutil.rmtree(SAIDA / "projetos", ignore_errors=True)
     shutil.rmtree(SAIDA / "trajetoria", ignore_errors=True)
+    shutil.rmtree(SAIDA / "inteligencia-artificial", ignore_errors=True)
     escrever("inicio.html", "index.html")
     escrever("projetos.html", "projetos/index.html")
     for i, p in enumerate(c.PROJETOS):
         escrever("projeto.html", f"projetos/{p['slug']}/index.html", p=p,
                  anterior=c.PROJETOS[i - 1], proximo=c.PROJETOS[(i + 1) % len(c.PROJETOS)])
+    escrever("ia.html", "inteligencia-artificial/index.html")
     if tem_trajetoria:
         escrever("trajetoria.html", "trajetoria/index.html")
     escrever("404.html", "404.html")

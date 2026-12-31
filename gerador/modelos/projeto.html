@@ -3,15 +3,14 @@
 {% block descricao %}{{ p.resumo }}{% endblock %}
 {% block conteudo %}
 {% set repo = github ~ "/" ~ p.slug %}
-{% set maximo = p.barras["itens"]|map(attribute=1)|max %}
 <section class="faixa cabeca">
   <p class="trilha"><a href="/projetos/">Projetos</a> / {{ p.tema }}</p>
   <h1>{{ p.achado }}</h1>
   <p>{{ p.nome }}. {{ p.resumo }}</p>
   <p class="acoes">
-    <a class="botao" href="{{ p.app }}">Abrir o aplicativo</a>
-    <a class="botao vazado" href="{{ repo }}">Código</a>
-    <a class="botao vazado" href="{{ repo }}/blob/main/{{ p.pdf }}">Relatório técnico</a>
+    {% if p.app %}<a class="botao" href="{{ p.app }}">Abrir o aplicativo</a>{% endif %}
+    <a class="botao{% if p.app %} vazado{% endif %}" href="{{ repo }}">{{ p.codigo|default("Código") }}</a>
+    {% if p.pdf %}<a class="botao vazado" href="{{ repo }}/blob/main/{{ p.pdf }}">Relatório técnico</a>{% endif %}
   </p>
 </section>
 <ul class="faixa numeros">
@@ -22,14 +21,23 @@
     <h2>O problema</h2>
     <div>{% for t in p.problema %}<p>{{ t }}</p>{% endfor %}</div>
   </section>
+  {% if p.app %}
   <figure class="captura">
     <a href="{{ p.app }}"><img src="/img/apps/{{ p.slug }}.webp" width="1440" height="862" alt="Tela inicial do aplicativo {{ p.nome }}"></a>
     <figcaption>Tela do aplicativo com dados de exemplo. Se ele estiver em repouso, leva cerca de um minuto para abrir.</figcaption>
   </figure>
+  {% elif not p.figura %}
+  <figure class="captura">
+    <img src="/img/apps/{{ p.slug }}.webp" width="1440" height="862" alt="Tela do aplicativo {{ p.nome }}">
+    <figcaption>Tela do aplicativo, que roda no computador do usuário.</figcaption>
+  </figure>
+  {% endif %}
   <section class="dupla">
     <h2>Como funciona</h2>
     <ol class="passos">{% for t, d in p.passos %}<li><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ol>
   </section>
+  {% if p.barras %}
+  {% set maximo = p.barras["itens"]|map(attribute=1)|max %}
   <section class="dupla">
     <h2>O resultado</h2>
     <div>
@@ -37,16 +45,19 @@
       <p class="leitura">{{ "Quanto menor, melhor." if p.barras.melhor == "menor" else "Quanto maior, melhor." }}</p>
       <ul class="barras" aria-labelledby="barras-titulo">
         {% for nome, v in p.barras["itens"] %}
-        <li{% if loop.last %} class="nosso"{% endif %}><span class="nome">{{ nome }}</span><span class="trilho"><span style="width:{{ (v / maximo * 100)|round(1) }}%"></span></span><span class="valor">{{ v|numero }}{{ p.barras.unidade }}</span></li>
+        <li{% if loop.last and p.barras.destaque|default(true) %} class="nosso"{% endif %}><span class="nome">{{ nome }}</span><span class="trilho"><span style="width:{{ (v / maximo * 100)|round(1) }}%"></span></span><span class="valor">{{ v|numero }}{{ p.barras.unidade }}</span></li>
         {% endfor %}
       </ul>
       <p class="nota">{{ p.barras.nota }}</p>
     </div>
   </section>
+  {% endif %}
+  {% if p.figura %}
   <figure class="figura">
     <div class="rolagem"><img src="/img/figuras/{{ p.slug }}.webp" loading="lazy" alt="{{ p.figura }}"></div>
     <figcaption>{{ p.figura }}</figcaption>
   </figure>
+  {% endif %}
   <section class="dupla limites">
     <h2>O que ele não faz</h2>
     <ul>{% for t in p.limites %}<li>{{ t }}</li>{% endfor %}</ul>

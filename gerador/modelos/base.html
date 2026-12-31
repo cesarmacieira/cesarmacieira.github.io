@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v={{ versao }}">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -26,6 +26,7 @@
   <a class="marca" href="/">{{ perfil.nome }}</a>
   <nav aria-label="Principal">
     <a href="/projetos/"{% if url.startswith('/projetos') %} aria-current="page"{% endif %}>Projetos</a>
+    <a href="/inteligencia-artificial/"{% if url.startswith('/inteligencia') %} aria-current="page"{% endif %}><span class="longo">Inteligência artificial</span><abbr class="curto" title="Inteligência artificial">IA</abbr></a>
     {% if tem_trajetoria %}<a href="/trajetoria/"{% if url.startswith('/trajetoria') %} aria-current="page"{% endif %}>Trajetória</a>{% endif %}
     <a href="#contato">Contato</a>
   </nav>
@@ -36,12 +37,13 @@
 <footer class="faixa rodape" id="contato">
   <div>
     <h2>Contato</h2>
-    <p>O código dos projetos está aberto no GitHub.</p>
+    <p>Escreva para conversar sobre projetos, dados e inteligência artificial.</p>
   </div>
   <ul class="contatos">
+    {% if perfil.email %}<li><a href="mailto:{{ perfil.email }}">{{ perfil.email }}</a></li>{% endif %}
     {% if perfil.linkedin %}<li><a href="{{ perfil.linkedin }}">LinkedIn</a></li>{% endif %}
     <li><a href="{{ github }}">GitHub</a></li>
-    {% if perfil.email %}<li><a href="mailto:{{ perfil.email }}">{{ perfil.email }}</a></li>{% endif %}
+    {% if perfil.lattes %}<li><a href="{{ perfil.lattes }}">Lattes</a></li>{% endif %}
   </ul>
   <p class="assinatura">{{ perfil.nome }}, {{ perfil.cidade }}, {{ ano }}</p>
 </footer>

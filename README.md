@@ -2,11 +2,11 @@
 
 Endereço: https://cesarmacieira.github.io
 
-O site mostra projetos de ciência de dados com aplicativo, código e relatório abertos.
+O site reúne projetos de ciência de dados e inteligência artificial, trajetória, publicações e contato.
 
 ## Como editar
 
-Todo o texto está em [`gerador/conteudo.py`](gerador/conteudo.py): perfil, trajetória e projetos. A página Trajetória só aparece quando há conteúdo nela. Depois de editar:
+Todo o texto está em [`gerador/conteudo.py`](gerador/conteudo.py): perfil, trajetória, métodos de inteligência artificial e projetos. Depois de editar:
 
 ```bash
 pip install jinja2
@@ -31,3 +31,7 @@ Em `gerador/conteudo.py`, preencha `DOMINIO`, troque `ENDERECO` e gere o site de
 ## Fonte do mapa da abertura
 
 Domicílios do Censo 2022 (IBGE) e estimativas do projeto [contagem-domicilios](https://github.com/cesarmacieira/contagem-domicilios), feitas com dados do Google Open Buildings, da BDGD (ANEEL) e do IBGE. A grade em `docs/js/mapa.json` é distribuída sob a licença ODbL 1.0.
+
+## Fonte da foto de contagem de gado
+
+Institut de l'Elevage e projeto ICAERUS, [Zenodo 11048412](https://zenodo.org/records/11048412), licença CC BY 4.0. As marcações em volta dos animais foram acrescentadas.

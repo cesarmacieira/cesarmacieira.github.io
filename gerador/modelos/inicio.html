@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_cartao.html" import cartao %}
-{% block titulo %}{{ perfil.nome }}, cientista de dados{% endblock %}
-{% block descricao %}Projetos de aprendizado de máquina, visão computacional e otimização, com aplicativo, código e relatório abertos.{% endblock %}
+{% block titulo %}{{ perfil.nome }}, cientista de dados e IA{% endblock %}
+{% block descricao %}Inteligência artificial, aprendizado de máquina e visão computacional em projetos com código aberto e erro medido. Trajetória, formação e contato.{% endblock %}
 {% block conteudo %}
 <section class="abertura">
   <div class="faixa apresentacao">
@@ -28,10 +28,21 @@
 <section class="faixa">
   <div class="titulo-secao">
     <h2>Projetos</h2>
-    <p>Cada um responde a uma pergunta de negócio com dados reais e públicos. Todos podem ser abertos e testados agora.</p>
+    <p>Cada um responde a uma pergunta de negócio com dados reais e públicos. Os oito abaixo podem ser abertos e testados agora.</p>
   </div>
   <ul class="cartoes">
-    {% for p in projetos %}{{ cartao(p) }}{% endfor %}
+    {% for p in projetos if p.app %}{{ cartao(p) }}{% endfor %}
+  </ul>
+  <p class="mais"><a class="botao cheio" href="/projetos/">Ver os {{ projetos|length }} projetos</a></p>
+</section>
+
+<section class="faixa clara">
+  <div class="titulo-secao">
+    <h2>Inteligência artificial</h2>
+    <p>O que faço com cada método e em que projeto ele foi usado. <a href="/inteligencia-artificial/">Ver métodos e resultados</a></p>
+  </div>
+  <ul class="areas-curtas">
+    {% for a in ia.areas %}<li><h3>{{ a.nome }}</h3><p>{{ a.metodos|join(", ") }}</p></li>{% endfor %}
   </ul>
 </section>
 
@@ -54,5 +65,18 @@
     {% endfor %}
   </dl>
 </section>
+
+{% if tem_trajetoria %}
+<section class="faixa clara">
+  <div class="titulo-secao">
+    <h2>Trajetória</h2>
+    <p>{{ perfil.sobre|last }} <a href="/trajetoria/">Ver a trajetória completa</a></p>
+  </div>
+  <div class="resumo-trajetoria">
+    <div><h3>Experiência</h3><ul>{% for e in perfil.experiencia[:4] %}<li><strong>{{ e.cargo }}</strong><span>{{ e.empresa }}</span></li>{% endfor %}</ul></div>
+    <div><h3>Formação</h3><ul>{% for f in perfil.formacao %}<li><strong>{{ f.curso }}</strong><span>{{ f.instituicao }}</span></li>{% endfor %}</ul></div>
+  </div>
+</section>
+{% endif %}
 {% endblock %}
 {% block script %}<script src="/js/mapa.js" defer></script>{% endblock %}

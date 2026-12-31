@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise de sobrevivência, por César Macieira</title>
+<meta name="description" content="Um guia em português, da definição ao modelo, com clientes de uma empresa de telefonia.">
+<link rel="canonical" href="https://cesarmacieira.github.io/projetos/analise-de-sobrevivencia/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Análise de sobrevivência, por César Macieira">
+<meta property="og:description" content="Um guia em português, da definição ao modelo, com clientes de uma empresa de telefonia.">
+<meta property="og:url" content="https://cesarmacieira.github.io/projetos/analise-de-sobrevivencia/">
+<meta property="og:image" content="https://cesarmacieira.github.io/img/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3bd1">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=c4f7806c">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="faixa topo">
+  <a class="marca" href="/">César Macieira</a>
+  <nav aria-label="Principal">
+    <a href="/projetos/" aria-current="page">Projetos</a>
+    <a href="/inteligencia-artificial/"><span class="longo">Inteligência artificial</span><abbr class="curto" title="Inteligência artificial">IA</abbr></a>
+<a href="/trajetoria/">Trajetória</a>    <a href="#contato">Contato</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="faixa cabeca">
+  <p class="trilha"><a href="/projetos/">Projetos</a> / Clientes</p>
+  <h1>Quanto tempo um cliente fica antes de cancelar</h1>
+  <p>Análise de sobrevivência. Um guia em português, da definição ao modelo, com clientes de uma empresa de telefonia.</p>
+  <p class="acoes">
+    <a class="botao" href="https://github.com/cesarmacieira/analise-de-sobrevivencia">Ver o estudo</a>
+  </p>
+</section>
+<ul class="faixa numeros">
+<li><strong>7.032</strong><span>clientes acompanhados por até 72 meses</span></li><li><strong>1.869</strong><span>cancelamentos no período</span></li><li><strong>4</strong><span>modelos explicados e comparados</span></li></ul>
+<div class="faixa corpo">
+  <section class="dupla">
+    <h2>O problema</h2>
+    <div><p>Quem ainda não cancelou pode cancelar depois. Ignorar esses clientes, ou tratá-los como fiéis para sempre, distorce a conta.</p><p>A análise de sobrevivência usa também a informação de quem continua ativo. O estudo explica os conceitos, a notação e a aplicação completa.</p></div>
+  </section>
+  <section class="dupla">
+    <h2>Como funciona</h2>
+    <ol class="passos"><li><h3>Conceitos</h3><p>Censura, desenho do estudo e função de sobrevivência, com exemplos.</p></li><li><h3>Curvas de permanência</h3><p>O método de Kaplan-Meier mostra a parte dos clientes que continua em cada mês.</p></li><li><h3>Modelos paramétricos</h3><p>Exponencial, Weibull e log-normal, com as características do cliente.</p></li><li><h3>Modelo de Cox</h3><p>A versão semiparamétrica, com a verificação das suposições.</p></li></ol>
+  </section>
+  <section class="dupla">
+    <h2>O resultado</h2>
+    <div>
+      <h3 id="barras-titulo">Clientes que continuam depois de 24 meses</h3>
+      <p class="leitura">Quanto maior, melhor.</p>
+      <ul class="barras" aria-labelledby="barras-titulo">
+        <li><span class="nome">Contrato mensal</span><span class="trilho"><span style="width:58.6%"></span></span><span class="valor">58,6%</span></li>
+        <li><span class="nome">Contrato de um ano</span><span class="trilho"><span style="width:97.8%"></span></span><span class="valor">97,8%</span></li>
+        <li><span class="nome">Contrato de dois anos</span><span class="trilho"><span style="width:100.0%"></span></span><span class="valor">100%</span></li>
+      </ul>
+      <p class="nota">Estimativa de Kaplan-Meier. Quem escolhe contrato longo pode já pretender ficar, então a diferença não é só efeito do contrato.</p>
+    </div>
+  </section>
+  <figure class="figura">
+    <div class="rolagem"><img src="/img/figuras/analise-de-sobrevivencia.webp" loading="lazy" alt="Parte dos clientes que continua ativa, por mês e tipo de contrato."></div>
+    <figcaption>Parte dos clientes que continua ativa, por mês e tipo de contrato.</figcaption>
+  </figure>
+  <section class="dupla limites">
+    <h2>O que ele não faz</h2>
+    <ul><li>O objetivo é ensinar o método, e não entregar um sistema de previsão.</li><li>Um dos dados usados, o total já cobrado, cresce com o tempo de casa. Isso facilita a previsão nesta base e não vale para clientes novos.</li></ul>
+  </section>
+  <section class="ficha">
+    <div><h2>Dados</h2><ul><li>Telco Customer Churn, base pública da IBM</li></ul></div>
+    <div><h2>Técnicas</h2><ul><li>Análise de sobrevivência</li></ul></div>
+    <div><h2>Ferramentas</h2><ul><li>Python</li><li>lifelines</li><li>pandas</li></ul></div>
+  </section>
+</div>
+<nav class="faixa vizinhos" aria-label="Outros projetos">
+  <a href="/projetos/precos-imoveis-bh-kaggle/"><span>Projeto anterior</span>Preços de imóveis em BH</a>
+  <a href="/projetos/catalogo-carros/"><span>Próximo projeto</span>Catálogo de carros 0 km</a>
+</nav>
+</main>
+<footer class="faixa rodape" id="contato">
+  <div>
+    <h2>Contato</h2>
+    <p>Escreva para conversar sobre projetos, dados e inteligência artificial.</p>
+  </div>
+  <ul class="contatos">
+<li><a href="mailto:macieiracesar@gmail.com">macieiracesar@gmail.com</a></li><li><a href="https://www.linkedin.com/in/cesarmacieira/">LinkedIn</a></li>    <li><a href="https://github.com/cesarmacieira">GitHub</a></li>
+<li><a href="http://lattes.cnpq.br/5789298041489860">Lattes</a></li>  </ul>
+  <p class="assinatura">César Macieira, Belo Horizonte, 2026</p>
+</footer>
+</body>
+</html>

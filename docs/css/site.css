@@ -122,18 +122,51 @@ figcaption,.nota,.leitura{font-size:15px;color:var(--suave)}
 .onde{color:var(--suave);margin-top:4px}
 .linha ul{list-style:disc;padding-left:1.1em;margin-top:10px;display:grid;gap:6px}
 
-.rodape{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end;background:var(--noite);color:#fff}
+.rodape{display:grid;gap:24px;background:var(--noite);color:#fff}
 .rodape h2{margin-bottom:10px}
 .contatos{display:flex;flex-wrap:wrap;gap:12px}
 .contatos a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid #fff;color:#fff;font-weight:700;text-decoration:none}
 .contatos a:hover{background:#fff;color:var(--noite)}
 .assinatura{grid-column:1/-1;font-size:15px;color:#cdd4f7}
 
-@media(max-width:1000px){.principios{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.clara{background:var(--claro)}
+.clara+.clara{padding-top:0}
+.curto{display:none;text-decoration:none}
+.botao.cheio{background:var(--azul);color:#fff;border-color:var(--azul)}
+.botao.cheio:hover{background:var(--noite);border-color:var(--noite)}
+.mais{margin-top:40px}
+.areas-curtas,.etapas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}
+.areas-curtas li,.etapas li{display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:8px;align-content:start}
+.areas-curtas p{color:var(--suave)}
+.areas-curtas h3{border-top:3px solid var(--azul);padding-top:14px}
+.etapas{margin-top:36px}
+.etapas p{color:#cdd4f7}
+.resumo-trajetoria{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px}
+.resumo-trajetoria h3{margin-bottom:12px;color:var(--azul)}
+.resumo-trajetoria li{border-top:1px solid var(--linha);padding-block:12px}
+.resumo-trajetoria :is(strong,span){display:block}
+.resumo-trajetoria span{color:var(--suave)}
+.duelos>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px;align-items:center;border-top:1px solid var(--linha);padding-block:20px}
+.duelos .quem p{color:var(--suave);font-size:15px;margin-top:6px}
+.duelos .barras{margin:0;gap:8px}
+.duelos .trilho{height:22px}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:36px}
+.areas li{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:12px;background:#fff;padding:28px}
+.areas h3{font-size:24px}
+.areas .metodos{font-weight:600;color:var(--coral-texto)}
+.onde-usei{display:flex;flex-wrap:wrap;gap:4px 20px;align-content:start}
+.onde-usei a{padding-block:4px}
+.competencias>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 24px;border-top:1px solid var(--linha);padding-block:14px}
+.competencias dt{font-weight:700}
+.corpo .dupla li h3+p{margin-top:6px;color:var(--suave)}
+
+@media(max-width:1000px){.areas-curtas,.etapas{grid-template-columns:repeat(2,minmax(0,1fr))}.principios{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
- .apresentacao,.titulo-secao,.dupla,.tecnicas>div,.rodape{grid-template-columns:minmax(0,1fr)}
+ .apresentacao,.titulo-secao,.dupla,.tecnicas>div{grid-template-columns:minmax(0,1fr)}
  .mapa figcaption{flex-direction:column}
- .cartoes{grid-template-columns:minmax(0,1fr)}
+ .cartoes,.areas,.resumo-trajetoria,.duelos>li{grid-template-columns:minmax(0,1fr)}
+ .longo{display:none}
+ .curto{display:inline}
  .ficha{grid-template-columns:minmax(0,1fr);padding:24px}
  .barras li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
  .barras .trilho{grid-column:1/-1;grid-row:2;height:22px}
@@ -143,8 +176,13 @@ figcaption,.nota,.leitura{font-size:15px;color:var(--suave)}
 @media(max-width:560px){
  .numeros{grid-template-columns:minmax(0,1fr);gap:20px}
  .numeros li{grid-row:auto;grid-template-rows:none;gap:4px}
- .passos,.principios{grid-template-columns:minmax(0,1fr)}
- .passos li,.principios li{grid-row:auto;grid-template-rows:none}
+ .topo{flex-wrap:wrap;gap:0 16px;padding-block:8px}
+ .topo nav{width:100%;justify-content:space-between}
+ .passos,.principios,.areas-curtas,.etapas,.competencias>div{grid-template-columns:minmax(0,1fr)}
+ .areas li{padding:22px}
+ .contatos,.contatos li,.contatos a{width:100%}
+ .contatos a{justify-content:center}
+ .passos li,.principios li,.areas-curtas li,.etapas li{grid-row:auto;grid-template-rows:none}
  .vizinhos,.linha>li{grid-template-columns:minmax(0,1fr)}
  .acoes .botao{width:100%}
  .rotulo{font-size:14px}
